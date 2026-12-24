@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة السبورات التفاعلية — المراقبة الطبية، علم النفس النمو، النظريات التربوية</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='50%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 42c6-4 12-4 16 0 4-4 10-4 16 0V20c-6-4-12-4-16 0-4-4-10-4-16 0v22z' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M18 32h6l3-6 5 12 4-8 3 2h7' fill='none' stroke='%23fde047' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       1. CSS VARIABLES & THEMES (Light / Warm / Dark)
+       ============================================================ */
+    :root {
+      --font-scale: 1;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #eef2f6;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 6px 24px -8px rgba(15, 23, 42, 0.08);
+      --brand-med: #2563eb;
+      --brand-psy: #0d9488;
+      --brand-edu: #6d28d9;
+      --ok: #059669;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+      --bad-text: #991b1b;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --badge-nb-bg: #e0f2fe;
+      --badge-nb-text: #0369a1;
+      --badge-add-bg: #fef3c7;
+      --badge-add-text: #b45309;
+      --badge-cor-bg: #ffe4e6;
+      --badge-cor-text: #be123c;
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    body.theme-warm {
+      --bg: #faf6f0;
+      --surface: #fffdf9;
+      --surface-2: #f4eee4;
+      --surface-3: #eae0d1;
+      --text: #2c241b;
+      --text-muted: #625343;
+      --border: #e2d5bf;
+      --shadow: 0 6px 22px -8px rgba(44, 36, 27, 0.1);
+    }
+
+    body.theme-dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #172133;
+      --surface-3: #283548;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --border: #334155;
+      --shadow: 0 8px 26px -8px rgba(0, 0, 0, 0.5);
+      --ok-bg: #064e3b;
+      --ok-text: #d1fae5;
+      --bad-bg: #7f1d1d;
+      --bad-text: #fee2e2;
+      --warn-bg: #451a03;
+      --warn-border: #f59e0b;
+      --warn-text: #fde68a;
+      --badge-nb-bg: #0c4a6e;
+      --badge-nb-text: #bae6fd;
+      --badge-add-bg: #78350f;
+      --badge-add-text: #fde68a;
+      --badge-cor-bg: #881337;
+      --badge-cor-text: #fecdd3;
+    }
+
+    /* ============================================================
+       2. RESET & NORMAL DOCUMENT FLOW (NO OVERFLOW HIDDEN!)
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.72;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    img, svg { max-width: 100%; }
+
+    /* ============================================================
+       3. LAYOUT & STICKY HEADER
+       ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      background: transparent;
+      padding: 2px 0;
+      text-align: right;
+    }
+    .brand svg { width: 40px; height: 40px; flex-shrink: 0; }
+    .brand-title { font-size: 1rem; font-weight: 900; line-height: 1.2; color: var(--text); }
+    .brand-sub { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+
+    .primary-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover { border-color: var(--brand-psy); }
+    .nav-btn.is-active {
+      background: linear-gradient(135deg, #059669, #0d9488, #4f46e5);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .topbar-utils {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      flex: 1;
+      max-width: 390px;
+      justify-content: flex-end;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 150px;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 12px 6px 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--brand-med); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; pointer-events: none; opacity: 0.65; }
+    .search-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: min(92vw, 390px);
+      max-height: 65vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      padding: 6px;
+      z-index: 60;
+    }
+    .search-dropdown.is-open { display: block; }
+    .search-item {
+      width: 100%;
+      text-align: right;
+      border: 0;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 10px;
+      display: block;
+    }
+    .search-item:hover { background: var(--surface-2); }
+    .search-item-title { font-size: 0.84rem; font-weight: 800; color: var(--text); }
+    .search-item-snippet { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    .util-btn, .theme-select {
+      min-height: 40px;
+      min-width: 38px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* Views switching — instant & zero teardown */
+    .app-view { display: none; padding: 20px 0 48px; }
+    .app-view.is-active { display: block; }
+
+    /* ============================================================
+       4. SHARED COMPONENTS (Cards, Pills, Grids, Badges, Tables)
+       ============================================================ */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .soft-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .stack > * + * { margin-top: 16px; }
+    .stack-sm > * + * { margin-top: 10px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+
+    .hero {
+      border-radius: 22px;
+      padding: 28px 22px;
+      color: #fff;
+      background: linear-gradient(135deg, #065f46 0%, #0d9488 48%, #4338ca 100%);
+      box-shadow: 0 14px 34px -10px rgba(13, 148, 136, 0.35);
+    }
+    .hero-flex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .hero-title { font-size: clamp(1.45rem, 3.2vw, 2.25rem); font-weight: 900; margin: 6px 0; line-height: 1.3; }
+    .hero-sub { font-size: 0.95rem; opacity: 0.92; margin: 0 0 14px; max-width: 650px; }
+
+    .progress-wrap {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #059669, #0d9488, #4f46e5);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+    .hero .progress-wrap { background: rgba(255, 255, 255, 0.24); }
+    .hero .progress-fill { background: #fde047; }
+
+    .subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+    .pill-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pill-btn:hover { border-color: var(--brand-med); }
+    .pill-btn.is-active { background: var(--brand-edu); color: #fff; border-color: transparent; }
+    .pill-btn.med-accent { background: var(--brand-med); color: #fff; border-color: transparent; }
+    .pill-btn.psy-accent { background: var(--brand-psy); color: #fff; border-color: transparent; }
+    .pill-btn.edu-accent { background: var(--brand-edu); color: #fff; border-color: transparent; }
+    .pill-btn.warn-accent { background: #f59e0b; color: #111827; border-color: transparent; }
+
+    .btn-primary {
+      min-height: 44px;
+      width: 100%;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-done {
+      min-height: 38px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .btn-done.is-done { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+    .badge-notebook { background: var(--badge-nb-bg); color: var(--badge-nb-text); }
+    .badge-addition { background: var(--badge-add-bg); color: var(--badge-add-text); }
+    .badge-correction { background: var(--badge-cor-bg); color: var(--badge-cor-text); }
+    .badge-med { background: #dbeafe; color: #1e40af; }
+    .badge-psy { background: #ccfbf1; color: #0f766e; }
+    .badge-edu { background: #ede9fe; color: #5b21b6; }
+    body.theme-dark .badge-med { background: #1e3a8a; color: #bfdbfe; }
+    body.theme-dark .badge-psy { background: #134e4a; color: #99f6e4; }
+    body.theme-dark .badge-edu { background: #4c1d95; color: #ddd6fe; }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-right-width: 5px;
+      color: var(--warn-text);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .callout-danger {
+      background: var(--bad-bg);
+      border: 1px solid var(--bad);
+      border-right-width: 5px;
+      color: var(--bad-text);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .callout-ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok);
+      border-right-width: 5px;
+      color: var(--ok-text);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title { margin: 0; font-size: 1.18rem; font-weight: 900; }
+
+    /* Accordions */
+    details.acc {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    details.acc > summary {
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+    }
+    details.acc > summary::-webkit-details-marker { display: none; }
+    details.acc > summary::after { content: '▾'; font-size: 0.95rem; transition: transform 0.2s; opacity: 0.75; }
+    details.acc[open] > summary::after { transform: rotate(180deg); }
+    .acc-body { padding: 4px 14px 14px; font-size: 0.9rem; border-top: 1px solid var(--border); }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 0.86rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+    th { background: var(--surface-3); font-weight: 800; }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Search Flash Highlight */
+    .search-flash {
+      outline: 4px solid #facc15 !important;
+      outline-offset: 4px;
+      transition: outline-color 0.4s;
+    }
+
+    /* Timeline interactive cards */
+    .tl-card {
+      text-align: right;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .tl-card.is-selected { border-color: var(--brand-med); background: var(--surface); box-shadow: var(--shadow); }
+
+    /* CPR Metronome */
+    .cpr-box {
+      border-radius: var(--radius);
+      padding: 20px;
+      background: linear-gradient(135deg, #991b1b, #e11d48);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .cpr-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #fff;
+      color: #b91c1c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    @keyframes cprPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.65); }
+      45% { transform: scale(1.1); box-shadow: 0 0 0 18px rgba(255,255,255,0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    }
+    .cpr-circle.is-beating { animation: cprPulse 0.545s infinite; }
+
+    /* Freehand whiteboard (contained ONLY inside its card) */
+    .wb-wrap {
+      width: 100%;
+      height: 310px;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      overflow: hidden;
+    }
+    #freeCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+
+    /* Flashcards 3D Flip */
+    .fc-scene { perspective: 1000px; min-height: 220px; }
+    .fc-card {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease;
+      cursor: pointer;
+    }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .fc-front { background: linear-gradient(135deg, #1d4ed8, #0d9488); color: #fff; }
+    .fc-back { background: var(--surface); border: 2px solid var(--ok); color: var(--text); transform: rotateY(180deg); }
+
+    /* Quizzes */
+    .quiz-q {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+    .quiz-opt {
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--brand-med); }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-opt.is-correct { background: var(--ok) !important; border-color: var(--ok) !important; color: #fff !important; }
+    .quiz-opt.is-wrong { background: var(--bad) !important; border-color: var(--bad) !important; color: #fff !important; }
+    .quiz-exp { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; }
+    .quiz-exp.is-correct { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok); }
+    .quiz-exp.is-wrong { background: var(--bad-bg); color: var(--bad-text); border: 1px solid var(--bad); }
+
+    /* Modal Dialog */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Sticky TTS Bar (shows ONLY during speech) */
+    .tts-bar {
+      display: none;
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--surface);
+      border: 2px solid var(--brand-psy);
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      padding: 7px 14px;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 95vw;
+    }
+    .tts-bar.is-open { display: flex; }
+
+    /* Form inputs inside report */
+    .field label { display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 4px; color: var(--text-muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 40px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.85rem;
+    }
+
+    /* Mind-map header banner for Psychology lectures */
+    .psy-banner {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .psy-note-card {
+      background: #fef08a;
+      color: #422006;
+      border: 1px solid #facc15;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .psy-note-card textarea {
+      width: 100%;
+      min-height: 76px;
+      border: 0;
+      background: transparent;
+      color: #422006;
+      font-size: 0.86rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      .no-print, .topbar, .subnav, .tts-bar, .modal-backdrop { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+      body.print-report-only .app-view { display: none !important; }
+      body.print-report-only #view-med { display: block !important; }
+      body.print-report-only #view-med > *:not(#printableReport) { display: none !important; }
+      body.print-report-only #printableReport { display: block !important; border: 1px solid #000 !important; box-shadow: none !important; }
+      .card, .soft-box, details.acc { box-shadow: none !important; break-inside: avoid; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-utils { max-width: 100%; width: 100%; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body class="theme-light">
+
+  <!-- ============================================================
+       UNIFIED STICKY HEADER
+       ============================================================ -->
+  <header class="topbar no-print">
+    <div class="container">
+      <div class="topbar-inner">
+        <button type="button" class="brand" data-go-view="home" aria-label="الرئيسية">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#059669"/>
+                <stop offset="0.5" stop-color="#0d9488"/>
+                <stop offset="1" stop-color="#4f46e5"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
+            <path d="M15 43c6-4 12-4 17 0 5-4 11-4 17 0V19c-6-4-12-4-17 0-5-4-11-4-17 0v24z" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M17 32h6l3-6 5 12 4-8 3 2h9" stroke="#fde047" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="13" r="2.7" fill="#fde047"/>
+          </svg>
+          <div>
+            <div class="brand-title">منصة السبورات التفاعلية</div>
+            <div class="brand-sub">المراقبة الطبية • علم النفس النمو • النظريات التربوية</div>
+          </div>
+        </button>
+
+        <nav class="primary-nav" aria-label="التنقل الرئيسي">
+          <button type="button" class="nav-btn is-active" data-go-view="home">الرئيسية</button>
+          <button type="button" class="nav-btn" data-go-view="med">المراقبة الطبية</button>
+          <button type="button" class="nav-btn" data-go-view="psy">علم النفس النمو</button>
+          <button type="button" class="nav-btn" data-go-view="edu">النظريات التربوية</button>
+        </nav>
+
+        <div class="topbar-utils">
+          <div class="search-box">
+            <input id="globalSearch" type="search" class="search-input" placeholder="ابحث في السبورات الثلاث..." autocomplete="off" />
+            <span class="search-icon">🔍</span>
+            <div id="searchDropdown" class="search-dropdown"></div>
+          </div>
+          <button type="button" class="util-btn" id="fontDec" title="تصغير الخط">A-</button>
+          <button type="button" class="util-btn" id="fontInc" title="تكبير الخط">A+</button>
+          <select id="themeSelect" class="theme-select" aria-label="اختيار السمة">
+            <option value="theme-light">فاتح</option>
+            <option value="theme-warm">دافئ</option>
+            <option value="theme-dark">داكن</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ============================================================
+         VIEW 0: HOME HUB
+         ============================================================ -->
+    <section id="view-home" class="app-view is-active">
+      <div class="stack">
+        <div class="hero">
+          <div class="hero-flex">
+            <div style="flex:1; min-width:250px;">
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.18)"/>
+                  <path d="M15 43c6-4 12-4 17 0 5-4 11-4 17 0V19c-6-4-12-4-17 0-5-4-11-4-17 0v24z" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M17 32h6l3-6 5 12 4-8 3 2h9" stroke="#fde047" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="32" cy="13" r="2.7" fill="#fde047"/>
+                </svg>
+                <span style="background:rgba(255,255,255,0.18); padding:4px 12px; border-radius:999px; font-size:0.78rem; font-weight:800;">إصدار موحّد فائق السرعة • 2026-2027</span>
+              </div>
+              <h1 class="hero-title">منصة السبورات التفاعلية الشاملة</h1>
+              <p class="hero-sub">دليلك المنظم والموحد للمحاضرات والمخططات والاختبارات التفاعلية</p>
+              <div style="max-width:440px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:800; margin-bottom:6px;">
+                  <span>التقدم الدراسي الإجمالي المجمّع</span>
+                  <span id="homeProgressText">0 / 35 (0%)</span>
+                </div>
+                <div class="progress-wrap"><div id="homeProgressBar" class="progress-fill"></div></div>
+              </div>
+            </div>
+            <div class="grid-2" style="min-width:260px; flex:0 1 360px;">
+              <div style="background:rgba(255,255,255,0.14); padding:12px; border-radius:14px; text-align:center;">
+                <div style="font-size:1.5rem; font-weight:900;">3</div>
+                <div style="font-size:0.76rem;">سبورات مدمجة</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.14); padding:12px; border-radius:14px; text-align:center;">
+                <div style="font-size:1.5rem; font-weight:900;">15</div>
+                <div style="font-size:0.76rem;">محاضرة ومخطط</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.14); padding:12px; border-radius:14px; text-align:center;">
+                <div style="font-size:1.5rem; font-weight:900;">30</div>
+                <div style="font-size:0.76rem;">سؤال اختبار تفاعلي</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.14); padding:12px; border-radius:14px; text-align:center;">
+                <div style="font-size:1.25rem; font-weight:900;">🔊 + 🗂️</div>
+                <div style="font-size:0.76rem;">قراءة صوتية وبطاقات</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- Card 1: Medical -->
+          <article class="card stack-sm" style="border-top:5px solid var(--brand-med); display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+              <div>
+                <span class="badge badge-med">السبورة الأولى</span>
+                <h2 style="margin:6px 0 2px; font-size:1.2rem; font-weight:900;">المراقبة الطبية الرياضية</h2>
+                <div style="font-size:0.8rem; color:var(--text-muted);">أ. محمد بشير • 6 محاضرات + CPR + تقرير + 8 بطاقات + 20 سؤالاً</div>
+              </div>
+              <span style="font-size:2rem;">🩺</span>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.76rem; font-weight:800; margin-bottom:4px;"><span>التقدم</span><span id="hubMedStat">0 / 6</span></div>
+              <div class="progress-wrap"><div id="hubMedBar" class="progress-fill" style="background:var(--brand-med);"></div></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+              <button class="pill-btn" data-jump="med:med-s1">1. التعريف</button>
+              <button class="pill-btn" data-jump="med:med-s2">2. الأهمية (م3)</button>
+              <button class="pill-btn" data-jump="med:med-s3">3. التقييم (م4)</button>
+              <button class="pill-btn" data-jump="med:med-s4">4. الصحة (م5)</button>
+              <button class="pill-btn" data-jump="med:med-s5">5. الإسعاف (م8)</button>
+              <button class="pill-btn" data-jump="med:med-s6">6. الطرق (م9)</button>
+              <button class="pill-btn" data-jump="med:med-cpr">مترونوم CPR</button>
+              <button class="pill-btn" data-jump="med:med-board">السبورة الحرة</button>
+              <button class="pill-btn" data-jump="med:med-flashcards">البطاقات (8)</button>
+              <button class="pill-btn warn-accent" data-jump="med:med-quiz">الاختبار (20)</button>
+            </div>
+            <button class="btn-primary" style="background:var(--brand-med); margin-top:auto;" data-go-view="med">فتح السبورة ←</button>
+          </article>
+
+          <!-- Card 2: Psychology -->
+          <article class="card stack-sm" style="border-top:5px solid var(--brand-psy); display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+              <div>
+                <span class="badge badge-psy">السبورة الثانية</span>
+                <h2 style="margin:6px 0 2px; font-size:1.2rem; font-weight:900;">علم النفس النمو</h2>
+                <div style="font-size:0.8rem; color:var(--text-muted);">4 محاضرات (24 محوراً) • خرائط ذهنية • TTS • ملاحظات • 10 أسئلة</div>
+              </div>
+              <span style="font-size:2rem;">🧠</span>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.76rem; font-weight:800; margin-bottom:4px;"><span>التقدم</span><span id="hubPsyStat">0 / 24</span></div>
+              <div class="progress-wrap"><div id="hubPsyBar" class="progress-fill" style="background:var(--brand-psy);"></div></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+              <button class="pill-btn" data-psy-jump="lec2">م2: علم النفس النمو</button>
+              <button class="pill-btn" data-psy-jump="lec4">م4: إريك إريكسون</button>
+              <button class="pill-btn" data-psy-jump="lec5">م5: جان بياجيه</button>
+              <button class="pill-btn" data-psy-jump="lec6">م6: ليف فيجوتسكي</button>
+              <button class="pill-btn" data-psy-jump="notes">ملاحظاتي</button>
+              <button class="pill-btn warn-accent" data-psy-jump="quiz">الاختبار (10)</button>
+            </div>
+            <button class="btn-primary" style="background:var(--brand-psy); margin-top:auto;" data-go-view="psy">فتح السبورة ←</button>
+          </article>
+
+          <!-- Card 3: Education Theories -->
+          <article class="card stack-sm" style="border-top:5px solid var(--brand-edu); display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+              <div>
+                <span class="badge badge-edu">السبورة الثالثة</span>
+                <h2 style="margin:6px 0 2px; font-size:1.2rem; font-weight:900;">النظريات التربوية</h2>
+                <div style="font-size:0.8rem; color:var(--text-muted);">5 مخططات بصرية مصحّحة مع تمييز الدفتر والإضافات والتصحيحات</div>
+              </div>
+              <span style="font-size:2rem;">📚</span>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.76rem; font-weight:800; margin-bottom:4px;"><span>التقدم</span><span id="hubEduStat">0 / 5</span></div>
+              <div class="progress-wrap"><div id="hubEduBar" class="progress-fill" style="background:var(--brand-edu);"></div></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+              <button class="pill-btn" data-edu-jump="d1">1. مدخل وأهداف</button>
+              <button class="pill-btn" data-edu-jump="d2">2. الغربية</button>
+              <button class="pill-btn" data-edu-jump="d3">3. البنائية</button>
+              <button class="pill-btn" data-edu-jump="d4">4. السلوكية والجشطالت</button>
+              <button class="pill-btn" data-edu-jump="d5">5. المعرفية والجامعة</button>
+            </div>
+            <button class="btn-primary" style="background:var(--brand-edu); margin-top:auto;" data-go-view="edu">فتح السبورة ←</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 1: BOARD 1 — MEDICAL SUPERVISION
+         ============================================================ -->
+    <section id="view-med" class="app-view">
+      <div class="stack">
+        <div class="card" style="background:linear-gradient(135deg,#1e40af,#0d9488); color:#fff; border:0;">
+          <h1 style="margin:0 0 4px; font-size:1.5rem; font-weight:900;">🩺 سبورة المراقبة الطبية الرياضية</h1>
+          <p style="margin:0 0 12px; opacity:0.92; font-size:0.9rem;">أ. محمد بشير • سنة ثانية ملمح أستاذ تعليم متوسط / ثانوي • 2026-2027</p>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:800; margin-bottom:5px;">
+            <span>إنجاز المحاضرات الست</span>
+            <span id="medProgressText">0 / 6</span>
+          </div>
+          <div class="progress-wrap" style="background:rgba(255,255,255,0.22);"><div id="medProgressBar" class="progress-fill" style="background:#fde047;"></div></div>
+        </div>
+
+        <nav class="subnav no-print" aria-label="أقسام المراقبة الطبية">
+          <button class="pill-btn med-accent" data-scroll="med-s1">1. تعريف المرافقة</button>
+          <button class="pill-btn" data-scroll="med-s2">2. أهمية المرافقة (م3)</button>
+          <button class="pill-btn" data-scroll="med-s3">3. التقييم الطبي (م4)</button>
+          <button class="pill-btn" data-scroll="med-s4">4. التربية الصحية (م5)</button>
+          <button class="pill-btn" data-scroll="med-s5">5. الإسعافات الأولية (م8)</button>
+          <button class="pill-btn" data-scroll="med-s6">6. طرق الإسعافات (م9)</button>
+          <button class="pill-btn" data-scroll="med-board">السبورة الحرة</button>
+          <button class="pill-btn" data-scroll="med-flashcards">البطاقات التعليمية</button>
+          <button class="pill-btn warn-accent" data-scroll="med-quiz">الاختبار (20 سؤال)</button>
+        </nav>
+
+        <!-- Section 1 -->
+        <article id="med-s1" class="card searchable" data-board="med" data-title="القسم 1: تعريف المرافقة الطبية الرياضية">
+          <div class="sec-head">
+            <h2 class="sec-title">القسم 1: تعريف المرافقة الطبية الرياضية (تتمة المحاضرة السابقة)</h2>
+            <button type="button" class="btn-done" data-med-done="s1">☐ تحديد كمكتملة</button>
+          </div>
+          <div class="soft-box" style="margin-bottom:14px; font-weight:600;">
+            يمكن تعريف المرافقة الطبية الرياضية بأنها مجموعة من الإجراءات والتدابير المنظمة التي تهدف إلى متابعة الحالة الصحية للممارسة الرياضية، والتأكد من ملاءمة النشاط البدني لحالتهم الصحية، وكشف المؤشرات التي قد تدل على وجود خطر، والوقاية من الإصابات والمضاعفات المرتبطة بممارسة الرياضة.
+          </div>
+          <div class="grid-3" id="medTimeline">
+            <button type="button" class="tl-card is-selected">
+              <div style="color:var(--brand-med); font-weight:900; font-size:0.84rem; margin-bottom:4px;">1. قبل ممارسة النشاط</div>
+              <div style="font-size:0.86rem;">التقييم الصحي الأولي للتأكد من جاهزية الجسم وملاءمة النشاط.</div>
+            </button>
+            <button type="button" class="tl-card">
+              <div style="color:var(--ok); font-weight:900; font-size:0.84rem; margin-bottom:4px;">2. أثناء الممارسة</div>
+              <div style="font-size:0.86rem;">متابعة الاستجابة للجهد البدني وكشف أي مؤشرات خطر مبكراً.</div>
+            </button>
+            <button type="button" class="tl-card">
+              <div style="color:var(--brand-edu); font-weight:900; font-size:0.84rem; margin-bottom:4px;">3. بعد الانتهاء</div>
+              <div style="font-size:0.86rem;">ملاحظة الحالة الصحية وإحالة الحالات التي تستدعي ذلك إلى مختصين طبيين.</div>
+            </button>
+          </div>
+        </article>
+
+        <!-- Section 2 -->
+        <article id="med-s2" class="card searchable" data-board="med" data-title="القسم 2: المحاضرة الثالثة — أهمية المرافقة الطبية الرياضية">
+          <div class="sec-head">
+            <h2 class="sec-title">القسم 2: المحاضرة الثالثة — أهمية المرافقة الطبية الرياضية</h2>
+            <button type="button" class="btn-done" data-med-done="s2">☐ تحديد كمكتملة</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="soft-box">
+              <h3 style="margin:0 0 6px; font-size:1rem; color:var(--brand-med);">المحور الأول (التقييم الشامل)</h3>
+              <p style="margin:0; font-size:0.9rem;">تقييم الحالة الصحية والبدنية للرياضي عبر اختبارات وفحوصات خاصة تُحدد حالته من نواحٍ مختلفة (صحية، وظيفية، تشريحية، نفسية) ومقارنتها بما يجب أن يكون عليه وفق متطلبات الأنشطة الرياضية.</p>
+            </div>
+            <div class="soft-box">
+              <h3 style="margin:0 0 6px; font-size:1rem; color:var(--ok);">المحور الثاني (التوجيه والانتقاء)</h3>
+              <p style="margin:0; font-size:0.9rem;">توجيه وإقناع وتحسيس الفرد لإجراء اختبارات سيكولوجية وقائية ووظيفية؛ ومن خلالها يتم توجيه الممارسين إلى الرياضات التي تتناسب مع إمكانياتهم.</p>
+            </div>
+          </div>
+          <div class="grid-4">
+            <div class="soft-box" style="text-align:center;"><div style="font-size:1.7rem;">🩺</div><strong>البعد الصحي</strong><p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">خلو الجسم من الأمراض والموانع الطبية.</p></div>
+            <div class="soft-box" style="text-align:center;"><div style="font-size:1.7rem;">🫁</div><strong>البعد الوظيفي</strong><p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">كفاءة القلب والرئتين والأجهزة الحيوية.</p></div>
+            <div class="soft-box" style="text-align:center;"><div style="font-size:1.7rem;">🦴</div><strong>البعد التشريحي</strong><p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">بنية العظام والعضلات والمفاصل والقوام.</p></div>
+            <div class="soft-box" style="text-align:center;"><div style="font-size:1.7rem;">🧠</div><strong>البعد النفسي</strong><p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">الاستعداد السيكولوجي والدافعية والثبات.</p></div>
+          </div>
+        </article>
+
+        <!-- Section 3 -->
+        <article id="med-s3" class="card searchable stack-sm" data-board="med" data-title="القسم 3: المحاضرة الرابعة — التقييم الطبي قبل ممارسة الرياضة">
+          <div class="sec-head">
+            <h2 class="sec-title">القسم 3: المحاضرة الرابعة — التقييم الطبي قبل ممارسة الرياضة</h2>
+            <button type="button" class="btn-done" data-med-done="s3">☐ تحديد كمكتملة</button>
+          </div>
+          <p class="soft-box" style="margin:0;">عمل دقيق لمعرفة مدى ملائمة تلك الرياضة للرياضي، والوقاية من متطلبات الرياضة ومنع الإصابة بأمراض أو حالات تؤدي لإصابة الرياضي أو توقفه أو وفاته، ووضع استراتيجيات لمنع الإصابة.</p>
+          <div class="callout-warn">تنبيه منهجي: عبارة «التقليل من الأمراض» التي وردت في الكراس يُقصد بها علمياً «التحقق منها وكشفها» قبل ممارسة الرياضة.</div>
+          <div>
+            <h3 style="margin:8px 0; font-size:1rem;">أهداف التقييم الطبي (6 نقاط كاملة):</h3>
+            <ol class="grid-2" style="margin:0; padding-right:20px; font-size:0.88rem; gap:8px;">
+              <li class="soft-box">توعية الرياضيين حول كيفية الحفاظ على سلامتهم وصحتهم.</li>
+              <li class="soft-box">تحديد المخاطر التي تسبب مشاكل القلب.</li>
+              <li class="soft-box">فحص وتقييم الرياضيين لمعرفة مشاكل صحية أو حالة العظام والعضلات.</li>
+              <li class="soft-box">تعزيز صحة وسلامة الرياضيين.</li>
+              <li class="soft-box">اختيار رياضة مناسبة مبنية على التقييم الطبي.</li>
+              <li class="soft-box">تحديد نظام غذائي مناسب للفرد للتقليل من حدوث إصابات رياضية.</li>
+            </ol>
+          </div>
+          <div class="stack-sm">
+            <h3 style="margin:8px 0 4px; font-size:1rem;">مراحل الكشف الأولي والأعراض:</h3>
+            <details class="acc" open><summary>أ) التاريخ الشخصي</summary><div class="acc-body"><ul style="margin:6px 0 0; padding-right:18px;"><li>ارتفاع ضغط الدم.</li><li>ضيق التنفس وتعب شديد أثناء ممارسة الرياضة.</li><li>ألم وعدم راحة في الصدر أثناء ممارسة الرياضة.</li></ul></div></details>
+            <details class="acc"><summary>ب) العلامات الحيوية + اختبار قياس التنفس (Spirometry)</summary><div class="acc-body"><ul style="margin:6px 0 0; padding-right:18px;"><li>قياس درجة حرارة الجسد، ضغط الدم، نبض القلب، والتشبع بالأكسجين أثناء الراحة أو الجهد.</li><li>اختبار قياس التنفس (Spirometry): اختبار شائع لمعرفة مدى عمل الرئتين بشكل جيد عبر قياس كمية الهواء المستنشق والمخرج عن طريق الزفير وسرعة خروجه.</li></ul></div></details>
+            <details class="acc"><summary>ج) الاختبار الروتيني / السريري</summary><div class="acc-body"><p style="margin:6px 0 0;">ذُكر كعنوان في الكراس دون تفاصيل إضافية.</p></div></details>
+            <details class="acc"><summary>د) تقصي أمراض القلب</summary><div class="acc-body">
+              <p style="margin:6px 0 4px;"><strong>(1) تصوير الأوعية (نوعان):</strong></p>
+              <ul style="margin:0 0 8px; padding-right:18px;">
+                <li>تصوير الأوعية الطبقي المحوري للشريان التاجي (CT Angiography): يعطي صورة ثلاثية الأبعاد لحجرات القلب والشرايين المغذية له.</li>
+                <li>تصوير الأوعية التاجية أو قسطرة القلب (Coronary Angiography): يُجرى خلال النوبة القلبية أو بعدها مباشرة أو عن بعد، ويساعد على تحديد العلاج المناسب للمصاب.</li>
+              </ul>
+              <p style="margin:0;"><strong>(2) فحوصات الدم الخاصة بأمراض القلب:</strong> عند تعرض القلب لنوبة قلبية يصاب بالتلف ويطلق مواد في مجرى الدم؛ فحصها يساعد في معرفة درجة التلف الذي لحق بالقلب (توضيح إضافي: مثل مؤشر التروبونين Troponin).</p>
+            </div></details>
+            <details class="acc"><summary>هـ) التاريخ العائلي</summary><div class="acc-body"><ul style="margin:6px 0 0; padding-right:18px;"><li>وجود أمراض وراثية كالضغط أو السكري.</li><li>الموت المبكر (أقل من 50 سنة نتيجة مرض قلب).</li><li>العجز نتيجة أمراض القلب لدى أقارب أقل من 50 سنة.</li></ul></div></details>
+          </div>
+          <div class="callout-ok">الخلاصة: يحصل الرياضي بعد انتهاء المراحل على تقرير مفصل للحالة الصحية ونصائح مهمة لتعزيز الصحة وتفادي المشاكل والمخاطر.</div>
+          <div>
+            <h3 style="margin:8px 0; font-size:1rem;">الفحوصات الضرورية التسعة (انقر على أي فحص لعرض التفاصيل):</h3>
+            <div id="medTestsGrid" class="grid-3"></div>
+          </div>
+        </article>
+
+        <!-- Section 4 -->
+        <article id="med-s4" class="card searchable stack-sm" data-board="med" data-title="القسم 4: المحاضرة الخامسة — التربية الصحية ودور أستاذ التربية البدنية والرياضية">
+          <div class="sec-head">
+            <h2 class="sec-title">القسم 4: المحاضرة الخامسة — التربية الصحية ودور أستاذ التربية البدنية والرياضية</h2>
+            <button type="button" class="btn-done" data-med-done="s4">☐ تحديد كمكتملة</button>
+          </div>
+          <p class="soft-box" style="margin:0;">تُعد الصحة من أهم المقومات الأساسية في حياة الإنسان والمجتمع؛ فهي تعني السلامة البدنية والنفسية والاجتماعية وليس فقط خلو الجسد من الأمراض. المدرسة فضاء لاكتساب المعارف والسلوكيات الصحية. ودور أستاذ التربية البدنية يتعدى تعليم المهارات الحركية والمنافسات إلى المحافظة على الصحة وتعليم ممارسة النشاط البدني بطريقة سليمة وآمنة والتوعية بمخاطر السلوكيات غير السليمة.</p>
+          <div class="grid-2">
+            <div class="callout-ok"><strong>تعريف الرعاية الصحية:</strong> مجموعة أنشطة وخدمات للحفاظ على الصحة والوقاية من الأمراض.</div>
+            <div class="soft-box"><strong>تعريف التربية الصحية:</strong> تنمية المعرفة والسلوكيات الصحية لدى الفرد.</div>
+          </div>
+          <div class="grid-2">
+            <div class="soft-box"><strong>الأهمية:</strong><ul style="margin:6px 0 0; padding-right:18px;"><li>تعزيز العادات الصحية وحماية الجسم من الأمراض.</li><li>تحسين جودة الحياة.</li></ul></div>
+            <div class="soft-box"><strong>الأهداف (5 نقاط):</strong><ul style="margin:6px 0 0; padding-right:18px;"><li>تعزيز الصحة العامة للفرد والمجتمع.</li><li>الوقاية من الأمراض والإصابات.</li><li>تحسين اللياقة البدنية والقوة العضلية والتحمل.</li><li>تعزيز الوعي بأسلوب الحياة الصحي.</li><li>تنمية القدرات النفسية والاجتماعية.</li></ul></div>
+          </div>
+          <div class="soft-box"><strong>علاقة التربية البدنية والتربية الصحية بالرعاية الصحية:</strong>
+            <ul style="margin:6px 0 0; padding-right:18px;">
+              <li>النشاط البدني يحسن اللياقة والقوة والتحمل.</li>
+              <li>يقلل مخاطر الأمراض المزمنة مثل السمنة والسكري.</li>
+              <li>يساهم في الوقاية من الإصابات عند تعلم تقنيات حركية سليمة.</li>
+              <li>التربية البدنية أداة لتحقيق أهداف الرعاية الصحية عبر برامج منظمة ومتدرجة حسب العمر والحالة الصحية للتلاميذ.</li>
+            </ul>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الرعاية الصحية</th><th>التربية الصحية</th></tr></thead>
+              <tbody>
+                <tr><td>تهتم بالخدمات والتدابير الصحية</td><td>تهتم بالتعليم والتوعية</td></tr>
+                <tr><td>تهدف للمحافظة على الصحة والوقاية والعلاج</td><td>تهدف لتغيير السلوكيات غير الصحية</td></tr>
+                <tr><td>تعتمد على فحص ومتابعة وتدخل صحي (مثال: فحص التلميذ طبياً قبل الرياضة)</td><td>تعتمد على تثقيف وتوجيه (مثال: توعية التلميذ بأهمية الإحماء)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3 style="margin:6px 0; font-size:1rem;">واجبات ومسؤوليات أستاذ التربية البدنية (5 محاور):</h3>
+            <div class="grid-3">
+              <div class="soft-box"><strong>1. تعزيز الصحة البدنية</strong><p style="margin:4px 0 0; font-size:0.84rem;">تنظيم برامج رياضية، تطوير اللياقة والقوة العضلية.</p></div>
+              <div class="soft-box"><strong>2. الوقاية من الإصابات</strong><p style="margin:4px 0 0; font-size:0.84rem;">تعليم تقنيات الحركة، مراقبة البيئة الرياضية، تقديم الإسعافات الأولية.</p></div>
+              <div class="soft-box"><strong>3. تقويم صحة التلاميذ</strong><p style="margin:4px 0 0; font-size:0.84rem;">قياس الوزن والطول، متابعة اللياقة البدنية، تحديد نقاط القوة والضعف.</p></div>
+              <div class="soft-box"><strong>4. التوعية الصحية والتثقيف الرياضي</strong><p style="margin:4px 0 0; font-size:0.84rem;">التغذية السليمة، النوم الكافي، العادات الصحية اليومية.</p></div>
+              <div class="soft-box"><strong>5. دعم الصحة النفسية والاجتماعية</strong><p style="margin:4px 0 0; font-size:0.84rem;">تقليل التوتر، تعزيز الروح الجماعية، بناء الثقة بالنفس والانضباط.</p></div>
+            </div>
+          </div>
+          <div class="callout-ok">الخلاصة: تتكامل التربية البدنية والتربية الصحية والرعاية الصحية في بناء جيل صحي وقوي وتحقيق رفاهية الإنسان وصحته الشاملة.</div>
+        </article>
+
+        <!-- Section 5 -->
+        <article id="med-s5" class="card searchable stack-sm" data-board="med" data-title="القسم 5: المحاضرة الثامنة — الإسعافات الأولية (د. لعزري نصر الدين)">
+          <div class="sec-head">
+            <h2 class="sec-title">القسم 5: المحاضرة الثامنة — الإسعافات الأولية (د. لعزري نصر الدين)</h2>
+            <button type="button" class="btn-done" data-med-done="s5">☐ تحديد كمكتملة</button>
+          </div>
+          <div class="grid-2">
+            <div class="soft-box"><strong>1. تعريف الإسعافات الأولية:</strong> العناية الفورية والمؤقتة التي تُقدم للمصاب في موقع الحادث قبل وصول الخدمات الطبية المتخصصة بهدف إنقاذ الحياة، الحد من تفاقم الإصابة، وتسهيل عملية الشفاء (مثل إيقاف النزيف، تثبيت الكسور، الإنعاش القلبي الرئوي).</div>
+            <div class="soft-box"><strong>2. تعريف المسعف:</strong> الشخص الذي وجد نفسه في موضع مسؤولية عن حياة شخص آخر وتوجب عليه استخدام معرفته البسيطة (أنا أو أنت أو أي شخص آخر).</div>
+          </div>
+          <div class="grid-2">
+            <div class="soft-box"><strong>3. شروط تقديم الإسعافات الأولية (5 شروط):</strong>
+              <ul style="margin:6px 0 0; padding-right:18px; font-size:0.86rem;">
+                <li>أ) التأكد من سلامة المكان: خلو الموقع من نار، أسلاك كهربائية، مرور سيارات.</li>
+                <li>ب) تقييم حالة المصاب: مستوى الوعي، التنفس، النزيف، نبض القلب.</li>
+                <li>ج) طلب المساعدة الطبية المتخصصة فوراً.</li>
+                <li>د) عدم التسبب في مضاعفات: ضمن حدود المعرفة والتدريب وعدم تحريك المشتبه بإصابته في العمود الفقري دون تثبيت.</li>
+                <li>هـ) الهدوء والثقة بالنفس: لتطمين المصاب وتجنب الخوف والقلق.</li>
+              </ul>
+            </div>
+            <div class="soft-box"><strong>4. مبادئ الإسعافات الأولية (7 مبادئ):</strong>
+              <ul style="margin:6px 0 0; padding-right:18px; font-size:0.86rem;">
+                <li>السيطرة التامة على موقع الحدث.</li>
+                <li>اعتبار المصاب ميتاً بمجرد زوال ظواهر الحياة كتوقف التنفس أو النبض (تنبيه: يجب البدء بالإنعاش الفوري لحين تأكيد الوفاة طبياً).</li>
+                <li>إبعاد المصاب عن مصدر الخطر.</li>
+                <li>الاهتمام بالتنفس الاصطناعي وإنعاش القلب والنزيف والصدمة.</li>
+                <li>العناية بالمصاب قبل نقله للمستشفى.</li>
+                <li>الاهتمام براحة المصاب.</li>
+                <li>حفظ وتدوين كافة المعلومات عن الحادث والإجراءات التي اتبعت.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- DRSABCD -->
+          <div class="soft-box" style="border-color:var(--bad);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <strong style="color:var(--bad);">5. أداة DRSABCD التفاعلية المتسلسلة</strong>
+              <span id="drsCounter" class="badge badge-correction">خطوة 1 من 7</span>
+            </div>
+            <div id="drsButtons" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+            <div id="drsDisplay" class="card" style="padding:14px;"></div>
+            <div style="display:flex; justify-content:space-between; margin-top:10px;">
+              <button type="button" class="pill-btn" id="drsPrev">→ السابق</button>
+              <button type="button" class="pill-btn" id="drsNext" style="background:var(--bad); color:#fff; border:0;">التالي ←</button>
+            </div>
+          </div>
+
+          <!-- Kit 10 -->
+          <div class="soft-box">
+            <strong>6 و7. صندوق الإسعافات الأولية ومحتوياته العشرة:</strong>
+            <p style="margin:4px 0 8px; font-size:0.82rem; color:var(--text-muted);">شروط الحفظ: منظم، سهل الحمل، محمي من الرطوبة والحرارة، محكم الغلق، مكتوب عليه، في مكان ظاهر، وفحص دوري للصلاحية.</p>
+            <div id="medKit8" class="grid-2"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="soft-box"><strong>10. الهدف من الإسعافات الأولية:</strong><ul style="margin:6px 0 0; padding-right:18px;"><li>إنقاذ الحياة بإذن الله.</li><li>علاج الصدمة.</li><li>تخفيف أو إزالة الألم.</li><li>منع حدوث مضاعفات ومزيد من الإصابة.</li></ul></div>
+            <div class="soft-box"><strong>11. أهمية التدريب على الإسعافات الأولية:</strong><ul style="margin:6px 0 0; padding-right:18px;"><li>الحفاظ على حياة المصاب وتسهيل عمل الطبيب والإسراع بالشفاء.</li><li>تأهيل الفرد لتقديم المساعدة لنفسه أثناء الطوارئ.</li><li>ممارسة حب المساعدة بمعرفة ودراية علمية.</li></ul></div>
+          </div>
+
+          <div class="soft-box"><strong>12. الوظائف الحيوية والإسعافات الأولية:</strong>
+            <div class="grid-3" style="margin-top:8px;">
+              <div class="card" style="padding:12px;"><strong>لون الجلد:</strong><br/>الأحمر: التوتر الشرياني وجلطات المخ.<br/>الشاحب الباهت: النزيف ونقص الدم والجلطة.<br/>الأزرق: نقص الأكسجين والاختناق.</div>
+              <div class="card" style="padding:12px;"><strong>التنفس والنبض والحرارة:</strong><br/>التنفس: وجوده، عدد المرات بالدقيقة (سريع/بطيء)، رائحة الفم.<br/>النبض: عند الرسغ أو الرقبة، عد النبض ومدى انتظامه.<br/>الحرارة: بارد أم ساخن + ملاحظة التعرق.</div>
+              <div class="card" style="padding:12px;"><strong>فحص فاقد الوعي والفرز:</strong><br/>ملاحظة التنفس والبدء بالتنفس الصناعي عند عدمه؛ فحص أسفل المصاب لعدم وجود دم ووقفه فوراً مع ملاحظة اللون والنبضات؛ فحص حدقتي العين. وعند وجود أكثر من مصاب: تحديد سريع لمن يحتاج العناية أولاً (الفرز).</div>
+            </div>
+          </div>
+
+          <div class="soft-box"><strong>13. واجبات أستاذ التربية الرياضية المسؤول عن الإسعافات الأولية (6 نقاط):</strong>
+            <ol class="grid-2" style="margin:6px 0 0; padding-right:20px; gap:6px;">
+              <li>تقديم النصح والإرشاد للتلاميذ.</li><li>تقديم المساعدة للتلاميذ عند تعرضهم للإصابة والحوادث.</li>
+              <li>إجراء عمليات الإسعافات الأولية للإصابات الرياضية.</li><li>صيانة محتويات حقيبة الإسعافات الأولية.</li>
+              <li>الاحتفاظ بالسجلات والإحصائيات والمعلومات الضرورية.</li><li>تقديم تقرير طبي إلى الطبيب أو الممرضة حول ظروف الإصابة.</li>
+            </ol>
+          </div>
+          <div class="callout-ok">خاتمة المحاضرة الثامنة: فهم وتطبيق مبادئ الإسعافات الأولية عنصر محوري في منظومة الصحة والسلامة العامة؛ فكل فرد مدرب يمكن أن يكون حلقة إنقاذ فعالة في سلسلة الحياة.</div>
+        </article>
+
+        <!-- Printable Report (#printableReport) -->
+        <section id="printableReport" class="card stack-sm" style="border:2px solid var(--brand-med);">
+          <div class="sec-head">
+            <h2 class="sec-title" style="color:var(--brand-med);">8. نموذج تفاعلي لتقرير الإسعافات الأولية (قابل للملء والطباعة)</h2>
+            <button type="button" class="pill-btn med-accent no-print" id="btnPrintReport">🖨️ طباعة التقرير فقط</button>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>التاريخ</label><input type="date" /></div>
+            <div class="field"><label>الوقت</label><input type="time" /></div>
+            <div class="field"><label>اسم المسعف / الأستاذ / المدرب</label><input type="text" /></div>
+            <div class="field"><label>اسم المريض المصاب</label><input type="text" /></div>
+            <div class="field"><label>تاريخ الميلاد</label><input type="date" /></div>
+            <div class="field"><label>العمر</label><input type="number" /></div>
+            <div class="field"><label>الجنس</label><select><option>ذكر</option><option>أنثى</option></select></div>
+            <div class="field"><label>عنوان / عمل المريض</label><input type="text" /></div>
+            <div class="field"><label>مكان الحادث</label><input type="text" /></div>
+            <div class="field"><label>وقت الحادث</label><input type="time" /></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+              <strong style="font-size:0.86rem;">جدول الملاحظات (تُسجل كل 10 دقائق على الأقل)</strong>
+              <button type="button" class="pill-btn no-print" id="addReportRowBtn">+ إضافة صف (10 دقائق)</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>سلّم درجة الوعي (0-6)</th><th>حالة الاستجابة</th><th>معدل النبض (نبضة/د)</th><th>معدل التنفس (نفس/د)</th><th>الوقت</th></tr></thead>
+                <tbody id="reportObsBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>العلامات والأعراض</label><textarea rows="2"></textarea></div>
+            <div class="field"><label>الحساسية</label><textarea rows="2"></textarea></div>
+            <div class="field"><label>الأدوية</label><textarea rows="2"></textarea></div>
+            <div class="field"><label>التاريخ الطبي</label><textarea rows="2"></textarea></div>
+            <div class="field"><label>آخر ما تناوله المريض</label><input type="text" /></div>
+            <div class="field"><label>الأحداث التي أدت للإصابة</label><input type="text" /></div>
+            <div class="field"><label>ملاحظات العلاج</label><textarea rows="2"></textarea></div>
+            <div class="field"><label>ماذا حصل بعد ذلك؟</label><select><option>ذهب إلى المنزل</option><option>نُقل إلى المشفى</option><option>الطبيب العام في سيارة إسعاف</option><option>عائداً إلى العمل / الدراسة</option></select></div>
+            <div class="field" style="grid-column:1 / -1;"><label>تفاصيل أخرى</label><textarea rows="2"></textarea></div>
+            <div class="field"><label>توقيع المسعف</label><input type="text" /></div>
+            <div class="field"><label>تاريخ التوقيع</label><input type="date" /></div>
+          </div>
+        </section>
+
+        <!-- Section 6 -->
+        <article id="med-s6" class="card searchable stack-sm" data-board="med" data-title="القسم 6: المحاضرة التاسعة — طرق الإسعافات الأولية (د. لعزري نصر الدين)">
+          <div class="sec-head">
+            <h2 class="sec-title">القسم 6: المحاضرة التاسعة — طرق الإسعافات الأولية (د. لعزري نصر الدين)</h2>
+            <button type="button" class="btn-done" data-med-done="s6">☐ تحديد كمكتملة</button>
+          </div>
+          <div class="grid-2">
+            <div class="soft-box"><strong>1. الإصابات الحادة:</strong><ul style="margin:6px 0 0; padding-right:18px;"><li>الالتواءات (Sprains): إصابات في الأربطة.</li><li>التمزقات العضلية (Strains): إصابات في العضلات أو الأوتار.</li><li>الكسور (Fractures): كسر في العظم.</li><li>الخلوع (Dislocations): خروج المفصل من مكانه الطبيعي.</li></ul></div>
+            <div class="soft-box"><strong>الإصابات المزمنة:</strong><ul style="margin:6px 0 0; padding-right:18px;"><li>إجهاد العضلات المتكرر (Overuse injuries): نتيجة النشاط المتكرر والمفرط.</li><li>التهاب الأوتار (Tendinitis): التهاب بسبب الاستخدام الزائد.</li></ul></div>
+          </div>
+          <div class="soft-box stack-sm">
+            <strong>2. التقييم الأولي وقاعدة R.I.C.E</strong>
+            <div>خطوات التقييم الأولي: تقييم الوعي والاستجابة ← التأكد من التنفس والدورة الدموية ← تحديد مكان الإصابة ← طلب المساعدة الطبية عند الضرورة.</div>
+            <div class="callout-warn">ملاحظة: وردت في الملف R.L.C.E كخطأ مطبعي، والصحيح R.I.C.E</div>
+            <div class="grid-4">
+              <div style="background:#2563eb; color:#fff; padding:12px; border-radius:12px; text-align:center;"><div style="font-size:1.5rem; font-weight:900;">R</div><strong>Rest — الراحة</strong><div style="font-size:0.8rem;">إيقاف النشاط وإراحة العضو المصاب.</div></div>
+              <div style="background:#0891b2; color:#fff; padding:12px; border-radius:12px; text-align:center;"><div style="font-size:1.5rem; font-weight:900;">I</div><strong>Ice — الثلج</strong><div style="font-size:0.8rem;">التبريد لتقليل التورم والألم.</div></div>
+              <div style="background:#0d9488; color:#fff; padding:12px; border-radius:12px; text-align:center;"><div style="font-size:1.5rem; font-weight:900;">C</div><strong>Compression — الضغط</strong><div style="font-size:0.8rem;">رباط مرن للضغط على المنطقة المصابة.</div></div>
+              <div style="background:#059669; color:#fff; padding:12px; border-radius:12px; text-align:center;"><div style="font-size:1.5rem; font-weight:900;">E</div><strong>Elevation — الرفع</strong><div style="font-size:0.8rem;">رفع العضو المصاب لتقليل التورم.</div></div>
+            </div>
+          </div>
+
+          <!-- 5 Emergency Tabs -->
+          <div>
+            <h3 style="margin:6px 0; font-size:1rem;">3. حالات الطوارئ الشائعة (5 تبويبات):</h3>
+            <div id="medEmgTabs" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;"></div>
+            <div id="medEmgContent" class="soft-box"></div>
+          </div>
+
+          <!-- CPR Metronome -->
+          <div id="med-cpr" class="cpr-box">
+            <div>
+              <h3 style="margin:0 0 4px; font-size:1.15rem; font-weight:900;">مترونوم الإنعاش القلبي الرئوي (CPR للبالغين)</h3>
+              <p style="margin:0 0 12px; font-size:0.85rem; opacity:0.92;">30 ضغطة صدرية + 2 نفس إنقاذ بسرعة 100–120 ضغطة/دقيقة (مضبوط على 110 ضغطة/دقيقة)</p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <button type="button" id="cprToggle" class="pill-btn" style="background:#fff; color:#b91c1c; border:0;">▶ تشغيل</button>
+                <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:800; background:rgba(255,255,255,0.18); padding:7px 12px; border-radius:999px; cursor:pointer;">
+                  <input type="checkbox" id="cprSound" checked /> صوت الإيقاع
+                </label>
+              </div>
+            </div>
+            <div id="cprCircle" class="cpr-circle">
+              <span id="cprCount" style="font-size:1.7rem; line-height:1;">0</span>
+              <span style="font-size:0.72rem;">ضغطة</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:6px 0; font-size:1rem;">4. إصابات رياضية محددة:</h3>
+            <div class="grid-4">
+              <div class="soft-box"><strong>التواء المفاصل:</strong> إراحة المفصل، تبريد بالثلج 20 دقيقة كل ساعتين، الضغط برباط مرن، الرفع فوق مستوى القلب.</div>
+              <div class="soft-box"><strong>التمزق العضلي:</strong> عدم استعمال العضلة المصابة، تطبيق الثلج، استخدام ضمادات ضاغطة، التوجه للرعاية الطبية لتحديد درجة التمزق.</div>
+              <div class="soft-box"><strong>الكسور:</strong> تثبيت العضو المصاب، عدم محاولة إرجاع العظم لوضعه الطبيعي، تغطية الكسر إن كان مفتوحاً، طلب سيارة إسعاف فورية.</div>
+              <div class="soft-box"><strong>الخلع:</strong> عدم تحريك المفصل، تثبيت الوضع، عدم محاولة الإرجاع، وضع الثلج لتقليل التورم.</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="callout-warn"><strong>5. تحذير: إصابات الرأس:</strong> التأكد من وعي المصاب، مراقبة التنفس، منع الحركة الزائدة، طلب المساعدة الطبية فوراً.</div>
+            <div class="callout-danger"><strong>تحذير شديد: إصابات العمود الفقري:</strong> عدم تحريك المصاب إطلاقاً، تثبيت الرأس والرقبة، انتظار الطاقم الطبي المؤهل.</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="soft-box"><strong>7. الإنهاك الحراري وضربة الشمس:</strong> نقل المصاب لمكان بارد، تقديم الماء، تطبيق كمادات باردة.</div>
+            <div class="soft-box"><strong>انخفاض درجة الحرارة (Hypothermia):</strong> نقل لمكان دافئ، إزالة الملابس المبللة، تقديم مشروبات دافئة (إن كان المصاب واعياً).</div>
+          </div>
+
+          <div class="soft-box">
+            <strong>8. حقيبة الإسعافات الأولية للرياضيين (7 محتويات قائمة تفقد محفوظة):</strong>
+            <div id="medKit9" class="grid-2" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="callout-ok">9. خاتمة المحاضرة التاسعة: الإلمام بالإسعافات الأولية ركيزة أساسية في الوقاية وتقليل مضاعفات الإصابات الرياضية؛ كل دقيقة مهمة في حالات الطوارئ.</div>
+          <div class="soft-box" style="font-size:0.82rem; color:var(--text-muted); text-align:center;">ملاحظة: المحاضرتان السادسة والسابعة لم تكونا ضمن الملفات المرفوعة، وجميع المحاضرات الست المتوفرة (التعريف السابق، 3، 4، 5، 8، 9) مدمجة بالكامل.</div>
+        </article>
+
+        <!-- Freehand Whiteboard -->
+        <section id="med-board" class="card stack-sm no-print">
+          <div class="sec-head">
+            <h2 class="sec-title">🎨 السبورة الحرة المستقلة</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <button type="button" class="pill-btn med-accent" data-wb-tool="pen">قلم</button>
+              <button type="button" class="pill-btn" data-wb-tool="highlighter">تظليل</button>
+              <button type="button" class="pill-btn" data-wb-tool="eraser">ممحاة</button>
+              <input type="range" id="wbSize" min="2" max="20" value="4" style="width:70px;" title="سمك الخط" />
+              <button type="button" class="pill-btn" id="wbUndo">تراجع</button>
+              <button type="button" class="pill-btn" id="wbClear">مسح</button>
+              <button type="button" class="pill-btn psy-accent" id="wbSave">حفظ PNG</button>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <span style="font-size:0.8rem; font-weight:800;">الألوان:</span>
+            <button type="button" class="wb-color" data-color="#1d4ed8" style="width:28px;height:28px;border-radius:50%;background:#1d4ed8;border:2px solid #000;" aria-label="أزرق"></button>
+            <button type="button" class="wb-color" data-color="#dc2626" style="width:28px;height:28px;border-radius:50%;background:#dc2626;border:2px solid transparent;" aria-label="أحمر"></button>
+            <button type="button" class="wb-color" data-color="#059669" style="width:28px;height:28px;border-radius:50%;background:#059669;border:2px solid transparent;" aria-label="أخضر"></button>
+            <button type="button" class="wb-color" data-color="#eab308" style="width:28px;height:28px;border-radius:50%;background:#eab308;border:2px solid transparent;" aria-label="أصفر"></button>
+            <button type="button" class="wb-color" data-color="#7c3aed" style="width:28px;height:28px;border-radius:50%;background:#7c3aed;border:2px solid transparent;" aria-label="بنفسجي"></button>
+            <button type="button" class="wb-color" data-color="#0f172a" style="width:28px;height:28px;border-radius:50%;background:#0f172a;border:2px solid transparent;" aria-label="أسود"></button>
+          </div>
+          <div class="wb-wrap"><canvas id="freeCanvas"></canvas></div>
+        </section>
+
+        <!-- Flashcards -->
+        <section id="med-flashcards" class="card stack-sm">
+          <div class="sec-head">
+            <h2 class="sec-title">🗂️ البطاقات التعليمية (8 بطاقات قابلة للقلب 3D)</h2>
+            <div id="fcFilters" style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="pill-btn med-accent" data-fc-cat="all">جميع المحاضرات</button>
+              <button type="button" class="pill-btn" data-fc-cat="مرافقة">مرافقة</button>
+              <button type="button" class="pill-btn" data-fc-cat="تقييم">تقييم</button>
+              <button type="button" class="pill-btn" data-fc-cat="تربية">تربية</button>
+              <button type="button" class="pill-btn" data-fc-cat="إسعاف">إسعاف</button>
+            </div>
+          </div>
+          <div style="max-width:540px; margin:0 auto; width:100%;">
+            <div class="fc-scene">
+              <div id="fcCard" class="fc-card">
+                <div class="fc-face fc-front">
+                  <span id="fcCat" class="badge" style="background:rgba(255,255,255,0.22); color:#fff; margin-bottom:10px;"></span>
+                  <div id="fcQ" style="font-size:1.05rem; font-weight:800;"></div>
+                  <div style="font-size:0.75rem; opacity:0.85; margin-top:12px;">انقر على البطاقة لقلبها</div>
+                </div>
+                <div class="fc-face fc-back">
+                  <div style="font-size:0.78rem; font-weight:900; color:var(--ok); margin-bottom:6px;">الإجابة</div>
+                  <div id="fcA" style="font-size:0.95rem; font-weight:700;"></div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+              <button type="button" class="pill-btn" id="fcPrev">→ السابقة</button>
+              <span id="fcCounter" style="font-size:0.84rem; font-weight:800;">1 / 8</span>
+              <button type="button" class="pill-btn med-accent" id="fcNext">التالية ←</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Med Quiz (20 Qs) -->
+        <section id="med-quiz" class="card stack-sm">
+          <div class="sec-head">
+            <div>
+              <h2 class="sec-title">📝 الاختبار التفاعلي الشامل — المراقبة الطبية الرياضية (20 سؤالاً)</h2>
+              <div id="medQuizProgText" style="font-size:0.8rem; color:var(--text-muted);">تمت الإجابة على 0 من 20</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <span id="medQuizScore" class="badge badge-med" style="font-size:0.85rem; padding:6px 12px;">النتيجة: 0 / 20</span>
+              <button type="button" class="pill-btn" id="medQuizReset">↻ إعادة المحاولة</button>
+            </div>
+          </div>
+          <div class="progress-wrap"><div id="medQuizProgBar" class="progress-fill" style="background:var(--brand-med);"></div></div>
+          <div id="medQuizSummary"></div>
+          <div id="medQuizList" class="stack-sm"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 2: BOARD 2 — DEVELOPMENTAL PSYCHOLOGY
+         ============================================================ -->
+    <section id="view-psy" class="app-view">
+      <div class="stack">
+        <div class="card" style="background:linear-gradient(135deg,#0f766e,#4338ca); color:#fff; border:0;">
+          <h1 style="margin:0 0 4px; font-size:1.5rem; font-weight:900;">🧠 سبورة علم النفس النمو</h1>
+          <p style="margin:0 0 12px; opacity:0.92; font-size:0.9rem;">4 محاضرات أكاديمية كاملة (24 محوراً) • مخططات SVG • قراءة صوتية عربية (TTS) • ملاحظات لاصقة • اختبار 10 أسئلة</p>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:800; margin-bottom:5px;">
+            <span>إنجاز المحاور المقروءة</span>
+            <span id="psyProgressText">0 / 24</span>
+          </div>
+          <div class="progress-wrap" style="background:rgba(255,255,255,0.22);"><div id="psyProgressBar" class="progress-fill" style="background:#fde047;"></div></div>
+        </div>
+
+        <nav class="subnav no-print" id="psySubnav" aria-label="تبويبات علم النفس النمو">
+          <button type="button" class="pill-btn psy-accent" data-psy-filter="all">عرض الكل (ملخص البطاقات)</button>
+          <button type="button" class="pill-btn" data-psy-filter="lec2">م2: علم النفس النمو</button>
+          <button type="button" class="pill-btn" data-psy-filter="lec4">م4: إريك إريكسون</button>
+          <button type="button" class="pill-btn" data-psy-filter="lec5">م5: جان بياجيه</button>
+          <button type="button" class="pill-btn" data-psy-filter="lec6">م6: ليف فيجوتسكي</button>
+          <button type="button" class="pill-btn" data-scroll="psy-notes">ملاحظاتي اللاصقة</button>
+          <button type="button" class="pill-btn warn-accent" data-scroll="psy-quiz">الاختبار السريع (10 أسئلة)</button>
+        </nav>
+
+        <div id="psyLecturesContainer" class="stack"></div>
+
+        <!-- Sticky Notes -->
+        <section id="psy-notes" class="card stack-sm no-print">
+          <div class="sec-head">
+            <h2 class="sec-title">📝 ملاحظاتي اللاصقة</h2>
+            <button type="button" class="pill-btn psy-accent" id="psyAddNote">+ إضافة ملاحظة جديدة</button>
+          </div>
+          <div id="psyNotesGrid" class="grid-3"></div>
+        </section>
+
+        <!-- Psy Quiz (10 Qs) -->
+        <section id="psy-quiz" class="card stack-sm">
+          <div class="sec-head">
+            <div>
+              <h2 class="sec-title" style="color:var(--brand-psy);">📝 الاختبار السريع في علم النفس النمو (10 أسئلة)</h2>
+              <div id="psyQuizProgText" style="font-size:0.8rem; color:var(--text-muted);">تمت الإجابة على 0 من 10</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <span id="psyQuizScore" class="badge badge-psy" style="font-size:0.85rem; padding:6px 12px;">النتيجة: 0 / 10</span>
+              <button type="button" class="pill-btn" id="psyQuizReset">↻ إعادة الاختبار</button>
+            </div>
+          </div>
+          <div class="progress-wrap"><div id="psyQuizProgBar" class="progress-fill" style="background:var(--brand-psy);"></div></div>
+          <div id="psyQuizSummary"></div>
+          <div id="psyQuizList" class="stack-sm"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 3: BOARD 3 — EDUCATIONAL THEORIES
+         ============================================================ -->
+    <section id="view-edu" class="app-view">
+      <div class="stack">
+        <div class="card" style="background:linear-gradient(135deg,#5b21b6,#d97706); color:#fff; border:0;">
+          <h1 style="margin:0 0 4px; font-size:1.5rem; font-weight:900;">📚 المخططات البصرية التفاعلية — النظريات التربوية</h1>
+          <p style="margin:0 0 10px; opacity:0.92; font-size:0.9rem;">5 لوحات مراجعة شاملة ومصحّحة وجاهزة للطباعة مع تمييز الدفتر والإضافات التكميلية والتصحيحات</p>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:800; margin-bottom:5px;">
+            <span>المخططات المراجَعة</span>
+            <span id="eduProgressText">0 / 5</span>
+          </div>
+          <div class="progress-wrap" style="background:rgba(255,255,255,0.22);"><div id="eduProgressBar" class="progress-fill" style="background:#fde047;"></div></div>
+        </div>
+
+        <nav class="subnav no-print" id="eduSubnav" aria-label="تبويبات النظريات التربوية">
+          <button type="button" class="pill-btn edu-accent" data-edu-filter="all">جميع المخططات (1–5)</button>
+          <button type="button" class="pill-btn" data-edu-filter="d1">1. مدخل وأهداف</button>
+          <button type="button" class="pill-btn" data-edu-filter="d2">2. الغربية (ديوي وروسو)</button>
+          <button type="button" class="pill-btn" data-edu-filter="d3">3. البنائية وبياجيه</button>
+          <button type="button" class="pill-btn" data-edu-filter="d4">4. السلوكية والجشطالت</button>
+          <button type="button" class="pill-btn" data-edu-filter="d5">5. المعرفية والجامعة</button>
+          <button type="button" class="pill-btn" id="eduExpandAll">توسيع الكل</button>
+          <button type="button" class="pill-btn" id="eduCollapseAll">طي الكل</button>
+          <button type="button" class="pill-btn med-accent" id="eduPrintBtn">🖨️ طباعة / PDF</button>
+        </nav>
+
+        <div class="card no-print" style="padding:12px 16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <span style="font-size:0.8rem; font-weight:800;">مفتاح الألوان:</span>
+          <span class="badge badge-notebook">● من الدفتر</span>
+          <span class="badge badge-addition">● إضافة تكميلية (لسد النقص)</span>
+          <span class="badge badge-correction">● تصحيح للدفتر</span>
+        </div>
+
+        <div id="eduContainer" class="stack"></div>
+
+        <footer class="callout-warn" style="text-align:center;">
+          تنبيه للمراجعة: الإضافات المعلّمة بوسم «إضافة تكميلية» هي من الإنشاء التكميلي لسدّ الفراغ بين الصور المرسلة، وينبغي مراجعتها ومطابقتها مع مقرر أستاذك.
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal for the 9 Medical Tests -->
+  <div id="testModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="testModalTitle">
+    <div class="modal-box stack-sm">
+      <div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+        <div>
+          <div id="testModalEn" style="font-size:0.78rem; font-weight:800; color:var(--brand-med);"></div>
+          <h3 id="testModalTitle" style="margin:2px 0 0; font-size:1.15rem; font-weight:900;"></h3>
+        </div>
+        <button type="button" class="util-btn" id="testModalClose" aria-label="إغلاق">✕</button>
+      </div>
+      <p id="testModalDesc" style="margin:0; font-size:0.92rem;"></p>
+      <div id="testModalExtra" class="callout-warn" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Compact Bottom TTS Bar (Only visible during read-aloud) -->
+  <div id="ttsBar" class="tts-bar no-print">
+    <span style="font-size:0.8rem; font-weight:800; color:var(--brand-psy);" id="ttsStatus">🔊 جاهز</span>
+    <select id="ttsRate" class="theme-select" style="min-height:34px; font-size:0.76rem;">
+      <option value="0.75">0.75x</option>
+      <option value="1" selected>1x</option>
+      <option value="1.25">1.25x</option>
+      <option value="1.5">1.5x</option>
+      <option value="2">2x</option>
+    </select>
+    <button type="button" class="util-btn" id="ttsPrev" style="min-height:34px;">⏭</button>
+    <button type="button" class="util-btn" id="ttsPlay" style="min-height:34px; background:var(--brand-psy); color:#fff; border:0;">▶</button>
+    <button type="button" class="util-btn" id="ttsNext" style="min-height:34px;">⏮</button>
+    <button type="button" class="util-btn" id="ttsStop" style="min-height:34px;">■</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Safe localStorage helper */
+      const Store = {
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) { return fallback; }
+        },
+        set(key, val) {
+          try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+      };
+
+      /* ============================================================
+         DATASETS (100% Exact Scientific Content)
+         ============================================================ */
+      const MED_TESTS = [
+        { id: 1, title: 'فحوصات الدم', en: 'Blood Tests', desc: 'صفائح الدم، وظائف الكبد، وظائف الكلى، مخزون الحديد، فيتامين D، الكوليسترول.', extra: '' },
+        { id: 2, title: 'مراقبة ضغط الدم', en: '24h ABPM', desc: 'مراقبة قيم ضغط الدم وتغيراته خلال اليوم وأثناء ممارسة الأنشطة الرياضية لمدة 24 ساعة.', extra: '' },
+        { id: 3, title: 'تصوير الصدر', en: 'Chest X-Ray', desc: 'يُستخدم للكشف عن مشاكل القلب.', extra: '' },
+        { id: 4, title: 'تخطيط صدى القلب (الإيكو)', en: 'Echocardiogram (Echo)', desc: 'بالموجات فوق الصوتية للكشف عن مشاكل صمامات وحجرات القلب وقوة ضخ الدم.', extra: '' },
+        { id: 5, title: 'تخطيط كهربائية القلب', en: 'ECG', desc: 'دراسة إشارات القلب الكهربائية للمساعدة على تشخيص النوبات القلبية واضطرابات النظم القلبية.', extra: '' },
+        { id: 6, title: 'تخطيط صدى مع إجهاد', en: 'Stress Echo', desc: 'بالموجات فوق الصوتية أثناء ممارسة تمارين رياضية للكشف عن حالة الحجرات والصمامات وقوة ضخ الدم تحت الجهد.', extra: '' },
+        { id: 7, title: 'فحص الأسنان', en: 'Dental Exam', desc: 'عنوان ذُكر في الكراس دون تفاصيل إضافية.', extra: 'توضيح علمي مساعد: التهابات الأسنان واللثة ترفع خطر الإصابات العضلية والتهاب صمامات القلب لدى الرياضيين.' },
+        { id: 8, title: 'قياس كثافة العظام', en: 'Bone Density - DEXA', desc: 'عنوان ذُكر في الكراس دون تفاصيل إضافية.', extra: 'توضيح علمي مساعد: مثل فحص DEXA لتفادي هشاشة العظام والكسور الإجهادية.' },
+        { id: 9, title: 'تقييم العضلات / تقييم حركة', en: 'Isokinetic & Motion Capture', desc: 'تقييم عضلات الفخذ وأوتار الركبة باستخدام جهاز تقييم مقاومة حركة متغيرة (Isokinetic)، اختبار قوة عضلات الفخذ ومرونة الورك لمعرفة الاختلالات ونسبة الضعف، واختبارات حركات حيوية عبر نظام الالتقاط الحركي (Motion Capture).', extra: '' }
+      ];
+
+      const DRSABCD = [
+        { k: 'D', title: 'Danger — التحقق من الخطر', body: 'تأكد من سلامة المكان للمسعف وللمصاب والمارة قبل الاقتراب (إزالة أو تجنب مصادر الخطر كالنار أو الكهرباء أو حركة السير).' },
+        { k: 'R', title: 'Response — الاستجابة', body: 'افحص مستوى وعي المصاب بالتحدث إليه بصوت واضح وهز كتفيه بلطف للتأكد من استجابته.' },
+        { k: 'S', title: 'Send for help — طلب المساعدة', body: 'اطلب المساعدة الطبية المتخصصة والإسعاف فوراً إذا لم يستجب المصاب أو كانت الإصابة خطيرة.' },
+        { k: 'A', title: 'Airway — فتح مجرى الهواء', body: 'افتح مجرى الهواء بإمالة الرأس للخلف ورفع الذقن، وتأكد من خلو الفم من أي عائق.' },
+        { k: 'B', title: 'Breathing — التنفس', body: 'تحقق من وجود التنفس الطبيعي بالنظر إلى حركة الصدر، والاستماع، والإحساس بخروج الهواء لمدة لا تزيد عن 10 ثوانٍ.' },
+        { k: 'C', title: 'CPR — الإنعاش القلبي الرئوي', body: 'إذا لم يكن المصاب يتنفس طبيعياً، ابدأ فوراً بـ 30 ضغطة صدرية متبوعة بـ 2 نفس إنقاذ بمعدل 100–120 ضغطة/دقيقة.' },
+        { k: 'D', title: 'Defibrillation — مزيل الرجفان الآلي AED', body: 'استخدم جهاز مزيل الرجفان الآلي (AED) فور توفره واتبع تعليماته الصوتية بدقة.' }
+      ];
+
+      const MED_KIT8 = [
+        '1. ضمادات وشاش معقم', '2. شريط لاصق طبي', '3. مقص طبي', '4. ملقط',
+        '5. قفازات طبية معقمة', '6. محلول مطهر (يود/كحول طبي)', '7. قطن طبي', '8. رباط ضاغط (باندج)',
+        '9. ميزان حرارة (ترمومتر)', '10. كتيب إرشادات الإسعافات الأولية'
+      ];
+      const MED_KIT9 = [
+        '1. ضمادات وأربطة مرنة', '2. كمادات باردة فورية / أكياس ثلج', '3. شاش معقم ولاصق طبي',
+        '4. مطهر جروح', '5. قفازات طبية للاستخدام الواحد', '6. مقص وملقط', '7. بطانية طوارئ حرارية'
+      ];
+
+      const MED_EMG = [
+        { id: 'bleed', label: 'النزيف والجروح', text: 'الضغط المباشر على الجرح بضمادة نظيفة، رفع العضو المصاب فوق مستوى القلب إن أمكن، عدم إزالة الضمادة الأولى إذا تشبعت بالدم بل وضع أخرى فوقها، وطلب الرعاية الطبية في النزيف الشديد.' },
+        { id: 'burn', label: 'الحروق', text: 'إبعاد المصاب عن مصدر الحرق، تبريد المنطقة المصابة بماء جارٍ فاتر لمدة 10–20 دقيقة، تغطيتها بضمادة غير لاصقة، وعدم استخدام الثلج المباشر أو المعاجين.' },
+        { id: 'choke', label: 'الاختناق + Heimlich وCPR', text: 'إذا كان المصاب قادراً على السعال فشجّعه على السعال. إذا تعذّر التنفس والكلام طبّق 5 ضربات بين لوحي الكتف تليها 5 ضغطات بطنية (مناورة Heimlich). وإذا فقد الوعي ابدأ الإنعاش القلبي الرئوي (CPR) فوراً.' },
+        { id: 'faint', label: 'الإغماء وفقدان الوعي', text: 'تأكد من التنفس، استلقِ بالمصاب على ظهره وارفع ساقيه قليلاً إن كان يتنفس طبيعياً، وفك الملابس الضيقة ووفّر التهوية. لا تقدّم أي مشروبات حتى يستعيد وعيه الكامل.' },
+        { id: 'seiz', label: 'النوبات والتشنجات + وضع الإفاقة الجانبي', text: 'احمِ رأس المصاب وأبعد الأجسام الصلبة، لا تقيّد حركته ولا تضع شيئاً في فمه. بعد انتهاء النوبة ضعه في وضع الإفاقة الجانبي (Recovery Position) وراقب التنفس.' }
+      ];
+
+      const MED_FLASHCARDS = [
+        { cat: 'مرافقة', q: 'ما هي المراحل الثلاث للمرافقة الطبية الرياضية؟', a: 'قبل ممارسة النشاط (التقييم الأولي)، أثناء الممارسة (متابعة الاستجابة وكشف الخطر)، وبعد الانتهاء (ملاحظة الحالة والإحالة للمختصين).' },
+        { cat: 'مرافقة', q: 'ما هي الأبعاد الأربعة للتقييم الشامل في المحاضرة الثالثة؟', a: 'البعد الصحي، البعد الوظيفي، البعد التشريحي، والبعد النفسي.' },
+        { cat: 'تقييم', q: 'ما المقصود علمياً بعبارة «التقليل من الأمراض» في المحاضرة الرابعة؟', a: 'يُقصد بها علمياً «التحقق منها وكشفها» قبل ممارسة الرياضة.' },
+        { cat: 'تقييم', q: 'ما هو اختبار قياس التنفس (Spirometry)؟', a: 'اختبار شائع لمعرفة مدى عمل الرئتين عبر قياس كمية الهواء المستنشق والمخرج عن طريق الزفير وسرعة خروجه.' },
+        { cat: 'تربية', q: 'ما الفرق الجوهري بين الرعاية الصحية والتربية الصحية؟', a: 'الرعاية الصحية تهتم بالخدمات والتدابير والفحص الطبي، بينما التربية الصحية تهتم بالتعليم والتوعية وتغيير السلوكيات.' },
+        { cat: 'إسعاف', q: 'إلى ماذا ترمز قاعدة DRSABCD؟', a: 'Danger خطر، Response استجابة، Send مساعدة، Airway مجرى الهواء، Breathing تنفس، CPR إنعاش، Defibrillation مزيل الرجفان AED.' },
+        { cat: 'إسعاف', q: 'ما هو معدل ضغطات الإنعاش القلبي الرئوي للبالغين؟', a: '30 ضغطة صدرية + 2 نفس إنقاذ بسرعة 100–120 ضغطة/دقيقة.' },
+        { cat: 'إسعاف', q: 'ما هي قاعدة R.I.C.E في الإسعافات الأولية الرياضية؟', a: 'Rest الراحة، Ice الثلج، Compression الضغط، Elevation الرفع (تصحيح للخطأ المطبعي R.L.C.E).' }
+      ];
+
+      const MED_QUIZ = [
+        { q: 'ما هي المراحل الزمنية الثلاث للمرافقة الطبية الرياضية؟', o: ['قبل، أثناء، وبعد ممارسة النشاط', 'التسخين، اللعب، النوم', 'الفحص السنوي فقط', 'بعد الإصابة فقط'], a: 0, e: 'تشمل المرافقة الطبية الرياضية المتابعة قبل النشاط وأثناءه وبعد الانتهاء منه.' },
+        { q: 'أي بُعد من الأبعاد الأربعة يقيس كفاءة القلب والرئتين؟', o: ['التشريحي', 'الوظيفي', 'النفسي', 'الاجتماعي'], a: 1, e: 'البعد الوظيفي يهتم بكفاءة القلب والرئتين والأجهزة الحيوية.' },
+        { q: 'ما المقصود علمياً بعبارة «التقليل من الأمراض» التي وردت في الكراس؟', o: ['منع الرياضة نهائياً', 'التحقق منها وكشفها قبل ممارسة الرياضة', 'تناول الأدوية', 'تجاهل الفحوصات'], a: 1, e: 'نبهت المحاضرة الرابعة إلى أن المقصود العلمي هو التحقق منها وكشفها.' },
+        { q: 'كم عدد أهداف التقييم الطبي قبل ممارسة الرياضة المذكورة في المحاضرة الرابعة؟', o: ['3 أهداف', '4 أهداف', '6 أهداف', '10 أهداف'], a: 2, e: 'ذُكرت 6 أهداف كاملة للتقييم الطبي قبل ممارسة الرياضة.' },
+        { q: 'أي فحص يقيس كمية الهواء المستنشق والمخرج وسرعة خروجه؟', o: ['ECG', 'Spirometry', 'DEXA', 'ABPM'], a: 1, e: 'اختبار قياس التنفس (Spirometry) يقيم كفاءة عمل الرئتين.' },
+        { q: 'أي فحص يعطي صورة ثلاثية الأبعاد لحجرات القلب والشرايين التاجية؟', o: ['CT Angiography', 'X-Ray', 'Dental Exam', 'Spirometry'], a: 0, e: 'تصوير الأوعية الطبقي المحوري للشريان التاجي يعطي صورة ثلاثية الأبعاد.' },
+        { q: 'يُعد اختبار قسطرة القلب (Coronary Angiography) مفيداً في:', o: ['فحص الأسنان', 'تحديد العلاج المناسب للمصاب بعد النوبة القلبية', 'قياس كثافة العظام', 'تقييم مرونة الورك'], a: 1, e: 'يساعد في تحديد العلاج المناسب للمصاب أثناء النوبة أو بعدها.' },
+        { q: 'تُراقَب قيم ضغط الدم لمدة 24 ساعة في فحص:', o: ['ECG', '24h ABPM', 'Echo', 'DEXA'], a: 1, e: '24h ABPM هو جهاز مراقبة ضغط الدم المتنقل لمدة 24 ساعة.' },
+        { q: 'أي فحص يستخدم الموجات فوق الصوتية أثناء ممارسة تمارين رياضية؟', o: ['Chest X-Ray', 'Stress Echo', 'Blood Test', 'DEXA'], a: 1, e: 'تخطيط صدى القلب مع إجهاد (Stress Echo) يقيم القلب تحت الجهد.' },
+        { q: 'التربية الصحية تهدف أساساً إلى:', o: ['صرف الأدوية', 'تغيير السلوكيات غير الصحية وتنمية المعرفة', 'إجراء الجراحات', 'إلغاء الحصص الرياضية'], a: 1, e: 'التربية الصحية تركز على التثقيف والتوعية وتغيير السلوكيات.' },
+        { q: 'تعتمد الرعاية الصحية على:', o: ['التوعية فقط', 'الفحص والمتابعة والتدخل الصحي', 'المنافسات الرياضية', 'الكتب فقط'], a: 1, e: 'مثال ذلك فحص التلميذ طبياً قبل ممارسة الرياضة.' },
+        { q: 'ما هي الخطوة الأولى في قاعدة DRSABCD؟', o: ['الاستجابة (R)', 'التحقق من الخطر (D)', 'التنفس (B)', 'CPR (C)'], a: 1, e: 'السلامة أولاً: Danger — التحقق من خلو المكان من الخطر.' },
+        { q: 'ماذا يعني الحرف S في قاعدة DRSABCD؟', o: ['Sleep', 'Send for help طلب المساعدة', 'Stop', 'Sit'], a: 1, e: 'Send for help — طلب المساعدة الطبية المتخصصة فوراً.' },
+        { q: 'كل كم دقيقة على الأقل تُسجل ملاحظات المريض في نموذج تقرير الإسعافات الأولية؟', o: ['كل ساعة', 'كل 10 دقائق على الأقل', 'كل دقيقتين', 'مرة واحدة في اليوم'], a: 1, e: 'الجدول في المحاضرة الثامنة يحدد التسجيل كل 10 دقائق على الأقل.' },
+        { q: 'يدل اللون الأزرق للجلد في الإسعافات الأولية على:', o: ['التوتر الشرياني', 'نقص الأكسجين والاختناق', 'النزيف الشديد فقط', 'الشفاء التام'], a: 1, e: 'الازرقاق علامة على نقص الأكسجين والاختناق.' },
+        { q: 'الالتواءات (Sprains) هي إصابات تصيب:', o: ['الأربطة', 'العظام فقط', 'الجلد', 'الأسنان'], a: 0, e: 'الالتواءات تصيب الأربطة، أما التمزقات العضلية (Strains) فتصيب العضلات أو الأوتار.' },
+        { q: 'ما هو التصحيح الصحيح للخطأ المطبعي R.L.C.E؟', o: ['R.I.C.E', 'R.A.C.E', 'R.O.C.E', 'R.E.C.E'], a: 0, e: 'الصحيح هو R.I.C.E (Rest, Ice, Compression, Elevation).' },
+        { q: 'ما هو الإجراء الصحيح في إصابات العمود الفقري؟', o: ['تحريك المصاب بسرعة', 'عدم تحريك المصاب إطلاقاً وتثبيت الرأس والرقبة', 'إعطاؤه ماء', 'إجلاسه'], a: 1, e: 'يُمنع تحريك المصاب بإصابة العمود الفقري إطلاقاً حتى يصل الطاقم المؤهل.' },
+        { q: 'ما هي نسبة الضغطات إلى الأنفاس في الإنعاش القلبي الرئوي للبالغين؟', o: ['15 ضغطة + 1 نفس', '30 ضغطة + 2 نفس إنقاذ', '5 ضغطات + 5 أنفاس', '60 ضغطة بدون أنفاس'], a: 1, e: 'المعدل المعتمد هو 30 ضغطة صدرية + 2 نفس إنقاذ.' },
+        { q: 'أي إصابة تُصنف ضمن الإصابات المزمنة؟', o: ['الكسر', 'الخلع', 'التهاب الأوتار (Tendinitis)', 'الالتواء الحاد'], a: 2, e: 'التهاب الأوتار وإجهاد العضلات المتكرر من الإصابات المزمنة.' }
+      ];
+
+      const PSY_LECTURES = [
+        {
+          id: 'lec2', title: 'المحاضرة الثانية: علم النفس النمو', subtitle: '8 محاور شاملة • المفهوم، النشأة، الخصائص، المناهج، والتطبيقات الرياضية',
+          color: '#0f766e', icon: '🌱',
+          branches: [
+            { title: '1. المفهوم والتعريفات الثلاثة', html: '<p><strong>التعريفات الثلاثة:</strong> (1) دراسة التغيرات الجسمية والعقلية والانفعالية والاجتماعية عبر مراحل الحياة. (2) فهم كيفية نشوء السلوك الإنساني وتطوره وتفاعله مع البيئة. (3) فرع من فروع علم النفس يهتم بالانتظام الزمني للتحولات النمائية.</p><p><strong>المستخلصات الثلاثة:</strong> النمو عملية مستمرة؛ يشمل جميع جوانب الشخصية؛ يتأثر بالوراثة والبيئة معاً.</p><p><strong>نوعا التغيرات:</strong> <em>تغيرات كمية</em> (مثل الطول والوزن) و<em>تغيرات نوعية</em> (مثل تطور التفكير واللغة).</p><p><strong>العناصر الأربعة للتعريف:</strong> الدراسة العلمية، التغيرات المستمرة، التتابع والتكامل، وتعدد المجالات عبر العمر.</p>' },
+            { title: '2. المفاهيم والمصطلحات المرتبطة', html: '<div class="table-wrap"><table><thead><tr><th>المصطلح</th><th>المعنى العلمي</th></tr></thead><tbody><tr><td><strong>النمو</strong></td><td>التغيرات الكمية والنوعية المتتابعة عبر الزمن.</td></tr><tr><td><strong>التطور</strong></td><td>التقدم نحو مستويات أرقى من التكيف والكفاءة الوظيفية.</td></tr><tr><td><strong>النضج</strong></td><td>التغيرات البيولوجية الفطرية المبرمجة وراثياً.</td></tr><tr><td><strong>التعلم</strong></td><td>التغير شبه الدائم في السلوك نتيجة الخبرة والتدريب.</td></tr></tbody></table></div><p style="margin-top:8px;"><strong>الفرق بين النضج والتعلم:</strong> علاقة تكاملية؛ النضج يهيئ الإمكانية والتعلم يفعّلها (مثال رياضي: نضج العضلات والأعصاب يتيح تعلم مهارة التصويب أو القفز).</p><p><strong>مفاهيم إضافية:</strong> مراحل النمو، مطالب النمو، الفروق الفردية، الفترات الحرجة، والثبات والتغير.</p>' },
+            { title: '3. نشأته وتطوره (خط زمني)', html: '<ul><li><strong>1877 داروين و1882 بريير:</strong> ملاحظات سيرة الطفل وبداية الدراسة العلمية للنمو.</li><li><strong>1904 ستانلي هول:</strong> تأسيس دراسة المراهقة وتطوير أدوات المسح والاستبيان.</li><li><strong>القرن العشرون:</strong> ظهور النظريات الكبرى (التحليلية، السلوكية، المعرفية البنائية، الاجتماعية الثقافية).</li><li><strong>المرحلة المعاصرة:</strong> التوسع التدريجي نحو منظور النمو مدى الحياة (Life-Span).</li></ul>' },
+            { title: '4. موضوعه وأهدافه الأربعة', html: '<ol><li><strong>الوصف:</strong> رصد خصائص كل مرحلة عمرية ومظاهرها بدقة.</li><li><strong>التفسير:</strong> معرفة الأسباب والعوامل المفسرة للتغيرات النمائية.</li><li><strong>التنبؤ:</strong> توقع المسار النمائي المستقبلي في ضوء المؤشرات الحالية.</li><li><strong>الضبط والتأثير:</strong> توجيه البيئة والتربية لتحقيق أفضل نمو ممكن.</li></ol>' },
+            { title: '5. خصائص النمو الست والمبادئ الثمانية', html: '<p><strong>الخصائص الست:</strong> مستمر، متدرج، شامل، متكامل، يخضع للفروق الفردية، يتأثر بالوراثة والبيئة.</p><p><strong>المبادئ الثمانية:</strong> يسير من العام إلى الخاص، من البسيط إلى المركب، من الرأس إلى القدمين (طولي)، من الوسط إلى الأطراف (مستعرض)، يتباين في سرعته، فترات حرجة، تفاعل الجوانب، قابلية التوجيه.</p><div style="margin-top:10px;text-align:center;"><svg viewBox="0 0 360 120" style="max-width:340px;width:100%;"><rect x="4" y="4" width="352" height="112" rx="12" fill="none" stroke="#0f766e" stroke-dasharray="5,4"/><text x="180" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">الاتجاه الطولي (الرأس ← القدمين) والمستعرض (الوسط ← الأطراف)</text><circle cx="110" cy="48" r="10" fill="#0f766e"/><line x1="110" y1="58" x2="110" y2="96" stroke="#0f766e" stroke-width="3"/><text x="110" y="110" text-anchor="middle" font-size="10" fill="#0f766e">طولي ↓</text><circle cx="250" cy="70" r="8" fill="#4338ca"/><line x1="250" y1="70" x2="205" y2="70" stroke="#4338ca" stroke-width="3"/><line x1="250" y1="70" x2="295" y2="70" stroke="#4338ca" stroke-width="3"/><text x="250" y="102" text-anchor="middle" font-size="10" fill="#4338ca">← مستعرض →</text></svg></div>' },
+            { title: '6. مجالات النمو والعوامل والمراحل السبع', html: '<p><strong>المجالات الستة المتداخلة:</strong> الجسمي، الحركي، العقلي المعرفي، اللغوي، الانفعالي، والاجتماعي.</p><p><strong>العوامل المؤثرة:</strong> الوراثة، البيئة، الغدد الصماء، الغذاء المتوازن، وتفاعل الوراثة والبيئة.</p><p><strong>المراحل السبع الكبرى:</strong> (1) ما قبل الميلاد، (2) الرضاعة، (3) الطفولة المبكرة، (4) الطفولة الوسطى والمتأخرة، (5) المراهقة، (6) الرشد، (7) الشيخوخة.</p>' },
+            { title: '7. مناهج البحث السبعة وعلاقته بالعلوم', html: '<p><strong>مناهج البحث السبعة:</strong> الملاحظة الطبيعية، دراسة الحالة، الدراسة المسحية، الطريقة التجريبية، المنهج الطولي، المنهج المستعرض، الاختبارات والمقاييس.</p><p><strong>أهمية الدراسة وتقسيم عبد الرحمن عيسوي:</strong> تقسيم المراحل لدعم الفهم التربوي والنفسي، وارتباطه الوثيق بالطب والاجتماع والتربية والأنثروبولوجيا وعلوم الرياضة.</p>' },
+            { title: '8. علاقته بالأنشطة البدنية والرياضية', html: '<p><strong>أ. نتائج التدريب والنمو (4 نتائج):</strong> تحسين الكفاءة القلبية التنفسية، تقوية الجهاز العضلي الهيكلي، تطوير التوافق الحركي، وتعزيز الثقة بالنفس.</p><p><strong>ب. أهمية دراسة المربي الرياضي للنمو:</strong> اختيار الأنشطة الملائمة لكل عمر وتجنب الأحمال الزائدة.</p><p><strong>ج. تطبيق المبادئ في التخطيط والانتقاء:</strong> مراعاة الفروق الفردية، التدرج، والانتقاء الرياضي المبني على النضج الحقيقي لا العمر الزمني وحده.</p>' }
+          ]
+        },
+        {
+          id: 'lec4', title: 'المحاضرة الرابعة: نظرية النمو النفسي الاجتماعي لإريك إريكسون', subtitle: '5 محاور شاملة • 8 مراحل وأزمات وفضائل • حالات الهوية الأربع لجيمس مارسيا',
+          color: '#4338ca', icon: '🧭',
+          branches: [
+            { title: '1. التعريف بإريك إريكسون (1902–1994)', html: '<p>عالم نفس ألماني-أمريكي طوّر نظرية التحليل النفسي لتشمل البعد الاجتماعي والثقافي ومدى الحياة بأكمله. من أبرز مؤلفاته: <em>الطفولة والمجتمع</em> (1950)، و<em>الهوية: الشباب والأزمة</em> (1968).</p>' },
+            { title: '2. المرتكزات السبعة والافتراضات السبعة', html: '<p><strong>المرتكزات السبعة:</strong> استمرارية النمو مدى الحياة، دور الأنا الفاعل، التفاعل الاجتماعي والثقافي، المبدأ التخلقي (Epigenetic)، الأزمات النمائية، إمكانية التعويض اللاحق، وأهمية الهوية.</p><p><strong>الافتراضات السبعة:</strong> كل مرحلة لها أزمة قطبية (إيجابية/سلبية)، التوازن يحقق الفضيلة، البيئة الاجتماعية حاسمة، الأزمات غير المحلولة تؤثر لاحقاً، التكامل التدرجي، اختلاف الثقافات في أساليب التربية، ونشاط الفرد في بناء ذاته.</p>' },
+            { title: '3. المراحل الثماني والفضائل وحالات الهوية لمارسيا', html: '<div class="table-wrap"><table><thead><tr><th>المرحلة / العمر</th><th>الأزمة</th><th>الفضيلة</th><th>المؤثرون</th></tr></thead><tbody><tr><td>1. الرضاعة (0–1)</td><td>الثقة مقابل عدم الثقة</td><td>الأمل</td><td>الأم / مقدم الرعاية</td></tr><tr><td>2. الطفولة المبكرة (1–3)</td><td>الاستقلالية مقابل الخجل والشك</td><td>الإرادة</td><td>الوالدان</td></tr><tr><td>3. ما قبل المدرسة (3–6)</td><td>المبادرة مقابل الذنب</td><td>الهدف</td><td>الأسرة</td></tr><tr><td>4. المدرسة (6–12)</td><td>الاجتهاد مقابل الدونية</td><td>الكفاءة</td><td>المدرسة والأقران</td></tr><tr><td>5. المراهقة (12–18)</td><td>الهوية مقابل غموض الدور</td><td>الإخلاص</td><td>الأقران والقدوة</td></tr><tr><td>6. الرشد المبكر (18–40)</td><td>الألفة مقابل العزلة</td><td>الحب</td><td>الشريك والأصدقاء</td></tr><tr><td>7. منتصف العمر (40–65)</td><td>الإنتاجية مقابل الركود</td><td>الرعاية</td><td>العمل والمجتمع</td></tr><tr><td>8. الشيخوخة (65+)</td><td>التكامل مقابل اليأس</td><td>الحكمة</td><td>الذات والإنسانية</td></tr></tbody></table></div><p style="margin-top:8px;"><strong>حالات الهوية الأربع لجيمس مارسيا (1966):</strong> (1) تحقيق الهوية (استكشاف + التزام)، (2) تعليق الهوية/الموراهاتوريوم (استكشاف دون التزام)، (3) الانغلاق/الوراثة (التزام دون استكشاف)، (4) تشتت الهوية (لا استكشاف ولا التزام).</p>' },
+            { title: '4. الإسقاطات التربوية', html: '<ul><li><strong>الأسرة:</strong> توفير الأمان العاطفي وتشجيع الاستقلال التدريجي والمبادرة.</li><li><strong>المدرسة:</strong> دعم الشعور بالكفاءة عبر مهام واقعية، وتعزيز الانتماء والاحترام.</li><li><strong>الإرشاد النفسي:</strong> مساعدة المراهقين في استكشاف الهوية وبناء أهداف واضحة.</li></ul>' },
+            { title: '5. تقييم النظرية (7 نقاط قوة + 8 انتقادات)', html: '<p><strong>نقاط القوة (7):</strong> شمول مدى الحياة، إبراز البعد الاجتماعي، النظرة الإيجابية المتفائلة، القابلية للتطبيق التربوي، الاهتمام بأزمة الهوية، توسيع التحليل النفسي، ومرونة إمكانية الإصلاح.</p><p><strong>الانتقادات (8):</strong> غموض بعض المفاهيم، صعوبة القياس التجريبي، محدودية التعميم الثقافي، طابع الذكورية في الصياغات المبكرة، عدم وضوح آلية الانتقال بين المراحل، المبالغة في المثالية، التبسيط الثنائي للأزمات، والاعتماد على الملاحظات الإكلينيكية.</p>' }
+          ]
+        },
+        {
+          id: 'lec5', title: 'المحاضرة الخامسة: النظرية البنائية المعرفية لجان بياجيه', subtitle: '5 محاور شاملة • حلقة التوازن (SVG) • مراحل النمو الأربع ومهامها • التقييم',
+          color: '#b45309', icon: '🧩',
+          branches: [
+            { title: '1. التعريف بجان بياجيه (1896–1980)', html: '<p>عالم نفس وإبستيمولوجيا سويسري، عمل في <strong>مختبر بينيه</strong> بباريس فلاحظ أن أخطاء الأطفال تتبع أنماطاً منطقية مميزة لكل عمر. من مؤلفاته: <em>لغة الطفل وتفكيره</em>، <em>أصل الذكاء عند الطفل</em>. اعتمد المنهج الإكلينيكي والملاحظة الطبيعية.</p>' },
+            { title: '2. المرتكزات الثمانية + حلقة التوازن SVG', html: '<p><strong>المرتكزات الثمانية:</strong> الطفل بنّاء نشط للمعرفة، التفاعل مع البيئة، المخططات المعرفية، التمثل، المواءمة، التوازن، التنظيم، والتطور عبر مراحل نوعية متتابعة.</p><div style="text-align:center;margin:8px 0;"><svg viewBox="0 0 420 90" style="max-width:420px;width:100%;"><rect x="6" y="22" width="90" height="44" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="51" y="49" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">مخطط قائم</text><text x="108" y="49" text-anchor="middle" font-size="15" fill="#b45309">←</text><rect x="118" y="22" width="92" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="164" y="49" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">اختلال التوازن</text><text x="222" y="49" text-anchor="middle" font-size="15" fill="#b45309">←</text><rect x="232" y="22" width="88" height="44" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="276" y="49" text-anchor="middle" font-size="11" font-weight="800" fill="#075985">تمثل ومواءمة</text><text x="332" y="49" text-anchor="middle" font-size="15" fill="#b45309">←</text><rect x="340" y="22" width="74" height="44" rx="10" fill="#dcfce7" stroke="#059669" stroke-width="2"/><text x="377" y="49" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">توازن أرقى</text></svg></div><p><strong>عوامل النمو الأربعة:</strong> النضج العصبي، الخبرة المادية، التفاعل الاجتماعي، والتوازن المعرفي.</p><p><strong>أنواع المعرفة الثلاثة:</strong> الفيزيائية، المنطقية-الرياضية، والاجتماعية.</p>' },
+            { title: '3. الافتراضات السبعة', html: '<ol><li>الذكاء عملية تكيفية مستمرة.</li><li>التطور يمر بمراحل ثابتة الترتيب.</li><li>كل مرحلة تبني على سابقتها وتدمجها.</li><li>التفكير يتغير نوعياً لا كمياً فقط.</li><li>الأخطاء تكشف بنية التفكير.</li><li>النشاط الذاتي شرط للتعلم الحقيقي.</li><li>العمر الزمني تقريبي ومرتبط بالفروق الفردية.</li></ol>' },
+            { title: '4. مراحل النمو المعرفي الأربع والمهام', html: '<div class="table-wrap"><table><thead><tr><th>المرحلة</th><th>الإنجاز الأساسي</th><th>المهمة التجريبية</th></tr></thead><tbody><tr><td>1. الحسية الحركية (0–2)</td><td>بقاء/ديمومة الشيء</td><td>البحث عن اللعبة المخبأة</td></tr><tr><td>2. ما قبل العمليات (2–7)</td><td>التفكير الرمزي واللغة، التمركز حول الذات</td><td>الجبال الثلاثة وكأسا الماء (الاحتفاظ)</td></tr><tr><td>3. العمليات المادية (7–11)</td><td>الاحتفاظ، التصنيف، الترتيب، العكسية</td><td>ترتيب العصي حسب الطول</td></tr><tr><td>4. العمليات المجردة (11+)</td><td>التفكير الافتراضي الاستنباطي</td><td>تجربة البندول والسوائل</td></tr></tbody></table></div>' },
+            { title: '5. الإسقاطات التربوية (8) + التقييم (7 قوة + 5 نقد)', html: '<p><strong>الإسقاطات التربوية الثمانية:</strong> التعلم النشط بالاكتشاف، مراعاة مستوى الاستعداد، التدرج من المحسوس إلى المجرد، توظيف الصراع المعرفي، تقبّل الأخطاء، التعلم التعاوني مع الأقران، التقويم التكويني، وتنويع الوسائل الحسية.</p><p><strong>نقاط القوة (7):</strong> دقة الوصف، ثورة في التربية الحديثة، ربط المعرفة بالنشاط، مفاهيم التمثل والمواءمة، التجريب الإكلينيكي، التأكيد على دور الطفل، وتأثيرها العالمي.</p><p><strong>الانتقادات (5):</strong> التقليل من قدرات الأطفال الصغار، إغفال الدور الثقافي والاجتماعي (فيجوتسكي)، صرامة المراحل، إهمال الدافعية والانفعال، وعدم شمول تطور الراشدين.</p>' }
+          ]
+        },
+        {
+          id: 'lec6', title: 'المحاضرة السادسة: نظرية النمو المعرفي الاجتماعي عند ليف فيجوتسكي', subtitle: '6 محاور شاملة • منطقة النمو القريب ZPD (SVG) • مقارنة بياجيه وفيجوتسكي (8 أوجه)',
+          color: '#be123c', icon: '🤝',
+          branches: [
+            { title: '1. التعريف بليف فيجوتسكي (1896–1934) والفرضيات الخمس', html: '<p>عالم نفس روسي بارز ومن أبرز أعماله <em>التفكير واللغة</em> و<em>العقل في المجتمع</em>.</p><p><strong>الفرضيات الخمس المترابطة:</strong> (1) المعرفة تُبنى اجتماعياً. (2) الثقافة تحدد أدوات التفكير. (3) اللغة أداة رئيسية للتطور المعرفي. (4) التعلم يسبق النمو ويقوده. (5) التفاعل مع الأكثر خبرة (MKO) محور النمو.</p>' },
+            { title: '2. الوظائف الدنيا مقابل العليا + القانون العام', html: '<p><strong>الوظائف الدنيا (الأولية):</strong> فطرية وبيولوجية كالانتباه غير الإرادي والذاكرة الحسية. <strong>الوظائف العليا:</strong> ثقافية وإرادية كالانتباه الانتقائي والذاكرة المنطقية والتفكير المجرد.</p><p><strong>القانون العام للنمو الثقافي:</strong> تظهر كل وظيفة مرتين: أولاً على المستوى الاجتماعي (بين الأفراد)، ثم على المستوى الفردي (داخل الذات) عبر <strong>الاستبطان</strong>.</p><p><strong>الوسائط الثلاثة:</strong> الأدوات المادية، الرموز واللغة، والتفاعل البشري.</p>' },
+            { title: '3. منطقة النمو القريب (ZPD) والتسقيل', html: '<div style="text-align:center;margin:8px 0;"><svg viewBox="0 0 260 190" style="max-width:250px;width:100%;"><circle cx="130" cy="95" r="88" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/><text x="130" y="25" text-anchor="middle" font-size="10" font-weight="800" fill="#881337">خارج القدرة الحالية</text><circle cx="130" cy="95" r="60" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="130" y="53" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">ZPD (بمساعدة MKO)</text><circle cx="130" cy="95" r="32" fill="#dcfce7" stroke="#059669" stroke-width="2"/><text x="130" y="99" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">يُنجزه بمفرده</text></svg></div><p><strong>التقييم الدينامي:</strong> قياس ما يمكن للمتعلم إنجازه بمساعدة وليس بمفرده فقط. <strong>التسقيل (برونر ورفاقه 1976 — الخطوات الخمس):</strong> (1) جذب الانتباه، (2) تبسيط المهمة، (3) الحفاظ على التوجيه، (4) إبراز الفروق الأساسية، (5) تقليص الدعم تدريجياً حتى الاستقلال.</p>' },
+            { title: '4. اللغة والتفكير والمفاهيم واللعب', html: '<p><strong>مراحل الكلام الثلاث:</strong> الاجتماعي (الخارجي)، المتمركز حول الذات (الكلام الخاص)، والداخلي (الصامت).</p><p><strong>مراحل تكوين المفاهيم الثلاث:</strong> الكوم العشوائية، التفكير المركّب (العقد)، والمفاهيم العلمية الحقيقية.</p><p><strong>اللعب:</strong> يخلق منطقة نمو قريب افتراضية تساعد الطفل على ضبط سلوكه وفصل المعنى عن الشيء المادي.</p>' },
+            { title: '5. جدول المقارنة: بياجيه مقابل فيجوتسكي (8 أوجه)', html: '<div class="table-wrap"><table><thead><tr><th>وجه المقارنة</th><th>جان بياجيه</th><th>ليف فيجوتسكي</th></tr></thead><tbody><tr><td>1. مصدر المعرفة</td><td>التفاعل الفردي مع البيئة المادية</td><td>التفاعل الاجتماعي والثقافي</td></tr><tr><td>2. علاقة التعلم بالنمو</td><td>النمو يسبق التعلم</td><td>التعلم يسبق النمو ويقوده</td></tr><tr><td>3. دور اللغة</td><td>نتاج للتطور المعرفي</td><td>أداة رئيسية ومحرك للتفكير</td></tr><tr><td>4. مراحل النمو</td><td>مراحل عالمية محددة وثابتة</td><td>لا مراحل جامدة، مسارات مرنة</td></tr><tr><td>5. دور الثقافة</td><td>محدود مقارنة بالنضج</td><td>جوهري وحاسم في تشكيل العقل</td></tr><tr><td>6. دور المعلم / MKO</td><td>مهيّئ للبيئة وميسّر</td><td>مرشد نشط ومقدّم للتسقيل</td></tr><tr><td>7. الكلام الخاص</td><td>علامة تمركز حول الذات وتزول</td><td>أداة تنظيم ذاتي تتحول لكلام داخلي</td></tr><tr><td>8. التقويم</td><td>قياس الإنجاز الفردي الحالي</td><td>التقييم الدينامي لمنطقة النمو القريب</td></tr></tbody></table></div><p style="margin-top:8px;"><strong>الخلاصة التكاملية:</strong> يتكامل المنظوران؛ فالبناء الفردي (بياجيه) والدعم الثقافي الاجتماعي (فيجوتسكي) معاً يفسران التعلم العميق.</p>' },
+            { title: '6. التطبيقات التربوية (5) والرياضية (8) والتقييم', html: '<p><strong>التطبيقات التربوية (5):</strong> التعلم التعاوني، التسقيل التعليمي، الحوار والمناقشة، التقييم الدينامي، والربط بالثقافة المحلية.</p><p><strong>الممارسات الرياضية (8):</strong> التعلم من الأقران المهرة، التغذية الراجعة المتدرجة، النمذجة الحركية، التوجيه اللفظي الداخلي، تقسيم المهارات المركبة، تقليل المساعدة تدريجياً، العمل الجماعي، واللعب التنافسي المنظم.</p><p><strong>التقييم والخاتمة:</strong> قدّمت النظرية فهماً ثورياً لدور المجتمع واللغة، رغم محدودية تفصيل دور النضج البيولوجي وموت فيجوتسكي المبكر الذي لم يسمح بإتمام تجاربه.</p>' }
+          ]
+        }
+      ];
+
+      const PSY_QUIZ = [
+        { q: 'ما الفرق الأساسي بين النضج والتعلم؟', o: ['النضج بيولوجي فطري والتعلم نتيجة الخبرة والتدريب', 'لا يوجد فرق بينهما', 'التعلم وراثي فقط', 'النضج يحدث في المدرسة فقط'], a: 0, e: 'النضج مبرمج وراثياً وبيولوجياً، بينما التعلم يحدث بالخبرة والتدريب وتتكامل العمليتان.' },
+        { q: 'من هو مؤسس دراسة المراهقة عام 1904؟', o: ['داروين', 'ستانلي هول', 'فيجوتسكي', 'بريير'], a: 1, e: 'يُعد ستانلي هول (1904) مؤسس دراسة المراهقة في علم النفس النمو.' },
+        { q: 'ما الاتجاه الطولي للنمو؟', o: ['من الأطراف للوسط', 'من الرأس إلى القدمين', 'من القدمين للرأس', 'من اليسار لليمين'], a: 1, e: 'الاتجاه الطولي (Cephalocaudal) يسير من الرأس إلى القدمين.' },
+        { q: 'في نظرية إريكسون، ما هي الفضيلة الناتجة عن مرحلة المراهقة (الهوية مقابل غموض الدور)؟', o: ['الأمل', 'الإرادة', 'الإخلاص', 'الحكمة'], a: 2, e: 'الفضيلة الناتجة عن حل أزمة الهوية في المراهقة هي الإخلاص (Fidelity).' },
+        { q: 'في حالات الهوية لجيمس مارسيا، ما الحالة التي يوجد فيها التزام دون استكشاف؟', o: ['تحقيق الهوية', 'الانغلاق / الوراثة (Foreclosure)', 'الموراهاتوريوم', 'تشتت الهوية'], a: 1, e: 'الانغلاق يعني تبني التزامات وهوية دون مرور بمرحلة استكشاف حقيقية.' },
+        { q: 'في نظرية بياجيه، أي مرحلة تتميز بإنجاز "ديمومة الشيء"؟', o: ['الحسية الحركية (0–2)', 'ما قبل العمليات', 'العمليات المادية', 'العمليات المجردة'], a: 0, e: 'تظهر ديمومة/بقاء الشيء في المرحلة الحسية الحركية (البحث عن اللعبة المخبأة).' },
+        { q: 'ما هي المهمة التجريبية المميزة لمرحلة العمليات المجردة عند بياجيه؟', o: ['الجبال الثلاثة', 'تجربة البندول والسوائل', 'البحث عن اللعبة', 'كأسا الماء فقط'], a: 1, e: 'تجربة البندول والسوائل تختبر التفكير الافتراضي الاستنباطي.' },
+        { q: 'ماذا يُقصد بـ ZPD عند ليف فيجوتسكي؟', o: ['منطقة النمو القريب', 'مخطط التوازن', 'الهوية المتكاملة', 'النضج الوراثي'], a: 0, e: 'ZPD هي المسافة بين ما ينجزه المتعلم بمفرده وما ينجزه بمساعدة أكثر خبرة (MKO).' },
+        { q: 'كيف ينظر فيجوتسكي إلى علاقة التعلم بالنمو؟', o: ['النمو يسبق التعلم', 'التعلم يسبق النمو ويقوده', 'لا علاقة بينهما', 'التعلم يمنع النمو'], a: 1, e: 'على عكس بياجيه، يرى فيجوتسكي أن التعلم الجيد يسبق النمو ويقوده.' },
+        { q: 'من صاغ مفهوم "التسقيل التعليمي" (Scaffolding) عام 1976؟', o: ['برونر ورفاقه', 'بياجيه', 'إريكسون', 'داروين'], a: 0, e: 'قدّم برونر ورفاقه (1976) خطوات التسقيل الخمس في إطار نظرية فيجوتسكي.' }
+      ];
+
+      const EDU_DIAGRAMS = [
+        {
+          id: 'd1', tab: '1. مدخل وأهداف', title: 'المخطط 1: مدخل إلى النظريات التربوية', color: '#4f46e5',
+          blocks: [
+            { tag: 'من الدفتر', cls: 'badge-notebook', h: 'أ) الاشتقاق اللغوي من «نَظَرَ» (4 خطوات)', b: 'العقدة المركزية: <strong>النظرية التربوية</strong>. تتدرج في 4 خطوات: (1) التأمل في قضية، (2) تقويم معالمها، (3) تحديد كيفية حدوثها، (4) تجريب واختبار.' },
+            { tag: 'من الدفتر', cls: 'badge-notebook', h: 'ب) التعريف الاصطلاحي (4 عناصر رئيسية + غايتها)', b: 'مجموعة من المبادئ والقواعد والمفاهيم المترابطة التي تفسر العملية التربوية، وغايتها توجيه الممارسة التربوية وتحسينها. <em>(ملاحظة الصورة الأصلية: تم الاحتفاظ بترتيب العناصر كما وردت في الدفتر)</em>.' },
+            { tag: 'تصحيح للدفتر', cls: 'badge-correction', h: 'ج) وظيفتها (بول هيرست)', b: 'التسلسل الصحيح عند بول هيرست (Paul Hirst): <strong>التفسير ← التوجيه ← إمكانية تطوير الممارسة</strong>. فهي ليست نظرية علمية بحتة للتفسير فقط، بل نظرية عملية توجّه الفعل التربوي.' },
+            { tag: 'من الدفتر', cls: 'badge-notebook', h: 'د) الأهداف الستة للنظريات التربوية (1–6)', b: '<ol><li>تفسير الظواهر والمشكلات التربوية.</li><li>توجيه الممارسة اليومية للمعلمين.</li><li>التنبؤ بنتائج الطرق والأساليب التعليمية.</li><li>تطوير المناهج والبرامج الدراسية.</li><li>ترشيد اتخاذ القرار التربوي.</li><li>بناء جسور بين البحث العلمي والميدان التطبيقي.</li></ol>' }
+          ]
+        },
+        {
+          id: 'd2', tab: '2. الغربية (ديوي وروسو)', title: 'المخطط 2: النظريات التربوية الغربية وروادها', color: '#0369a1',
+          blocks: [
+            { tag: 'من الدفتر', cls: 'badge-notebook', h: '1) ماهية النظريات التربوية الغربية ونقدها', b: 'تعريفها: تصورات تربوية نشأت في السياق الغربي الحديث. سمتها: التركيز على الفرد والتجربة والحرية. النقاط الأربع للنقد: (1) إغفال البعد الروحي، (2) المبالغة في الفردانية، (3) تباينها عن السياقات الثقافية الأخرى، (4) أحياناً طغيان النفعية المادية.' },
+            { tag: 'تصحيح للدفتر', cls: 'badge-correction', h: '2) جون ديوي (1859م–1952م)', b: '<strong>تصحيح تاريخ الدفتر:</strong> الصحيح هو <strong>1859م–1952م</strong> (وليس 1852–1959). <em>إضافة تكميلية:</em> رائد البراغماتية (الذرائعية)، شعاره «التعلم عن طريق العمل» (Learning by Doing)، منهجه حل المشكلات، ويرى المعلم مرشداً والمتعلم فاعلاً نشطاً.' },
+            { tag: 'إضافة تكميلية (لسد النقص)', cls: 'badge-addition', h: '3) جان جاك روسو — المذهب الطبيعي', b: 'شعاره: «العودة إلى الطبيعة». <strong>التربية السلبية (5–12 سنة):</strong> حماية الطفل من الشرور دون تلقين قسري. موقفه من الزمن: «القاعدة العظمى ليست كسب الوقت بل خسارته». الغاية السامية: تكوين إنسان حر وسعيد. مبادئه التكميلية الثلاثة: احترام مراحل النمو، التعلم من الطبيعة والخبرة، الحرية المسؤولة.' }
+          ]
+        },
+        {
+          id: 'd3', tab: '3. البنائية وبياجيه', title: 'المخطط 3: النظرية البنائية (التكوينية) وجان بياجيه', color: '#b45309',
+          blocks: [
+            { tag: 'إضافة تكميلية (لسد النقص)', cls: 'badge-addition', h: '1) التعريف والأسس والمبادئ الأربعة (سد الصفحة الناقصة بين الصورتين 4 و5)', b: 'المتعلم يبني معرفته بنفسه عبر النشاط والتفاعل. المبادئ الأربعة: (1) المعرفة بناء نشط لا تلقين سلبي، (2) التعلم عملية فردية اجتماعية متكاملة، (3) المعرفة السابقة أساس الجديدة، (4) الصراع المعرفي يدفع للفهم الأعمق.' },
+            { tag: 'من الدفتر', cls: 'badge-notebook', h: '2) دورة التكيف والاتزان المعرفي (رسم SVG)', b: '<div style="text-align:center;margin:8px 0;"><svg viewBox="0 0 420 90" style="max-width:410px;width:100%;"><rect x="8" y="22" width="90" height="44" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="53" y="49" text-anchor="middle" font-size="11" font-weight="800" fill="#075985">البنية المعرفية</text><text x="110" y="49" text-anchor="middle" font-size="14" fill="#b45309">←</text><rect x="120" y="22" width="88" height="44" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="164" y="49" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">استيعاب/تمثل</text><text x="220" y="49" text-anchor="middle" font-size="14" fill="#b45309">←</text><rect x="230" y="22" width="86" height="44" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/><text x="273" y="49" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">مواءمة</text><text x="328" y="49" text-anchor="middle" font-size="14" fill="#b45309">←</text><rect x="336" y="22" width="76" height="44" rx="10" fill="#dcfce7" stroke="#059669" stroke-width="2"/><text x="374" y="49" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">تكيّف/اتزان</text></svg></div><p>البنية المعرفية: القوالب الذهنية الحالية. الاستيعاب (التمثل): دمج الجديد في القديم. المواءمة: تعديل القديم ليناسب الجديد. التكيف: التوازن الدينامي بينهما.</p>' },
+            { tag: 'من الدفتر', cls: 'badge-notebook', h: '3) الخط الزمني لمراحل النمو المعرفي الأربع + الخلاصة التربوية', b: '(1) الولادة–سنتين (الحسية الحركية، مع ملاحظة الهامش). (2) 2–7 سنوات (ما قبل العمليات). (3) 7–11 سنة (العمليات المادية). (4) 11–سن الرشد (العمليات المجردة). <strong>الخلاصة التربوية:</strong> مواءمة المنهج مع المرحلة النمائية للطفل وعدم فرض التجريد مبكراً.' }
+          ]
+        },
+        {
+          id: 'd4', tab: '4. السلوكية والجشطالت', title: 'المخطط 4: مقارنة السلوكية والبنائية + النظرية الجشطالتية', color: '#be123c',
+          blocks: [
+            { tag: 'تصحيح للدفتر', cls: 'badge-correction', h: '1) جدول المقارنة المباشر: السلوكية مقابل البنائية', b: '<div class="table-wrap"><table><thead><tr><th>وجه المقارنة</th><th>السلوكية</th><th>البنائية</th></tr></thead><tbody><tr><td>مجال الاهتمام</td><td>السلوك الظاهري القابل للقياس</td><td>العمليات العقلية الداخلية وبناء المعنى</td></tr><tr><td>تهيئة بيئة التعلم</td><td>تقديم مثيرات وتعزيزات خارجية</td><td>توفير أنشطة استكشافية ومشكلات</td></tr><tr><td>ارتباط التعلم</td><td>المثير ← الاستجابة ← التعزيز</td><td>الخبرة السابقة + النشاط الذاتي</td></tr></tbody></table></div><p style="margin-top:6px;"><em>تصحيح زمن الخمسينات:</em> بلغت السلوكية ذروتها في الثلاثينات–الخمسينات (واطسون وسكينر)، وفي أواخر الخمسينات بدأت الثورة المعرفية.</p>' },
+            { tag: 'تصحيح للدفتر', cls: 'badge-correction', h: '2) خريطة الجشطالتية (ألمانيا 1920م ← أمريكا ← الثورة المعرفية)', b: '<strong>المعنى:</strong> «الكل أكبر من مجموع أجزائه». <strong>الأسس والمبادئ الثلاثة:</strong> الاستبصار، التنظيم الإدراكي (التقارب/التشابه/الإغلاق)، والتعلم بالفهم مقابل الحفظ الآلي. <strong>تصحيح:</strong> يجب التمييز بين «الاستثارة الخارجية» السلوكية والاستبصار الجشطالتي، وربط «الطريقة الكلية في التدريس» بالجشطالتية بصورة دقيقة.' }
+          ]
+        },
+        {
+          id: 'd5', tab: '5. المعرفية والجامعة', title: 'المخطط 5: النظرية النفسية المعرفية + الخريطة الجامعة للمراجعة', color: '#6d28d9',
+          blocks: [
+            { tag: 'تصحيح للدفتر', cls: 'badge-correction', h: '1) تعريفها وأبرز الرواد ومحاور اهتمامها الأربعة', b: 'تدرس كيفية اكتساب المعلومات ومعالجتها <strong>وتخزينها</strong> (تصحيح لكلمة «وتجريبها» في الدفتر) واسترجاعها. أبرز الرواد: جان بياجيه (إلى جانب برونر وأوزوبل). المحاور الأربعة: الانتباه، الإدراك، الذاكرة، وحل المشكلات.' },
+            { tag: 'من الدفتر', cls: 'badge-notebook', h: '2) مخطط انسيابي للمعالجة العقلية', b: '<div style="text-align:center;font-weight:800;padding:10px;background:var(--surface);border-radius:10px;border:1px solid var(--border);">إحساس خام ← الإدراك ← التفكير (فهم المواقف، اتخاذ القرار، حل المشكلات)</div>' },
+            { tag: 'إضافة تكميلية (لسد النقص)', cls: 'badge-addition', h: '3) مفاتيح الحفظ السريعة الجامعة للمدارس الست', b: '<ul><li><strong>الطبيعية (روسو):</strong> العودة للطبيعة والتربية السلبية.</li><li><strong>البراغماتية (ديوي):</strong> التعلم بالعمل وحل المشكلات.</li><li><strong>السلوكية (واطسون/سكينر):</strong> مثير واستجابة وتعزيز.</li><li><strong>الجشطالتية (فرتهايمر/كوهلر):</strong> الكل والإدراك والاستبصار.</li><li><strong>البنائية (بياجيه):</strong> التمثل والمواءمة والتوازن.</li><li><strong>المعرفية:</strong> استقبال المعلومات وتخزينها ومعالجتها.</li></ul>' },
+            { tag: 'تصحيح للدفتر', cls: 'badge-correction', h: '4) صندوق مرجعي لجميع التصحيحات والانتباهات قبل الامتحان (6 نقاط)', b: '<ol><li>تصحيح تاريخ جون ديوي: 1859م–1952م.</li><li>ترتيب وظيفة النظرية عند بول هيرست: تفسير ← توجيه ← تطوير الممارسة.</li><li>سد الصفحة الناقصة بين الصورتين 4 و5 (تعريف ومبادئ البنائية).</li><li>تصحيح زمن ذروة السلوكية (الثلاثينات–الخمسينات).</li><li>تصحيح «الاستثارة الخارجية» وربط الطريقة الكلية بالجشطالتية.</li><li>تصحيح كلمة «وتجريبها» إلى «وتخزينها» في تعريف النظرية المعرفية.</li></ol>' }
+          ]
+        }
+      ];
+
+      /* ============================================================
+         MODULE 1: APP CORE (Routing, Theme, Font, Global Search, Progress)
+         ============================================================ */
+      const App = {
+        currentView: 'home',
+        fontScale: 1,
+        searchIndex: [],
+
+        init() {
+          // Load theme & font
+          const savedTheme = Store.get('unified_theme', 'theme-light');
+          document.body.className = savedTheme;
+          const sel = document.getElementById('themeSelect');
+          if (sel) {
+            sel.value = savedTheme;
+            sel.addEventListener('change', () => {
+              document.body.className = sel.value;
+              Store.set('unified_theme', sel.value);
+            });
+          }
+
+          this.fontScale = Store.get('unified_font_scale', 1);
+          document.documentElement.style.setProperty('--font-scale', this.fontScale);
+          document.getElementById('fontInc')?.addEventListener('click', () => this.setFont(0.08));
+          document.getElementById('fontDec')?.addEventListener('click', () => this.setFont(-0.08));
+
+          // Global event delegation for navigation & jumps
+          document.addEventListener('click', (e) => {
+            const go = e.target.closest('[data-go-view]');
+            if (go) { this.showView(go.dataset.goView); return; }
+
+            const jmp = e.target.closest('[data-jump]');
+            if (jmp) {
+              const [view, id] = jmp.dataset.jump.split(':');
+              this.jumpTo(view, id);
+              return;
+            }
+
+            const scr = e.target.closest('[data-scroll]');
+            if (scr) { this.scrollToEl(scr.dataset.scroll); return; }
+
+            const pj = e.target.closest('[data-psy-jump]');
+            if (pj) {
+              this.showView('psy');
+              const target = pj.dataset.psyJump;
+              if (target === 'notes') this.scrollToEl('psy-notes');
+              else if (target === 'quiz') this.scrollToEl('psy-quiz');
+              else PsyBoard.filter(target);
+              return;
+            }
+
+            const ej = e.target.closest('[data-edu-jump]');
+            if (ej) {
+              this.showView('edu');
+              EduBoard.filter(ej.dataset.eduJump);
+              return;
+            }
+          });
+
+          this.initSearch();
+        },
+
+        setFont(delta) {
+          this.fontScale = Math.max(0.85, Math.min(1.25, +(this.fontScale + delta).toFixed(2)));
+          document.documentElement.style.setProperty('--font-scale', this.fontScale);
+          Store.set('unified_font_scale', this.fontScale);
+        },
+
+        showView(name) {
+          this.currentView = name;
+          document.querySelectorAll('.app-view').forEach(v => v.classList.toggle('is-active', v.id === `view-${name}`));
+          document.querySelectorAll('.primary-nav .nav-btn').forEach(b => b.classList.toggle('is-active', b.dataset.goView === name));
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          if (name === 'med') setTimeout(() => MedBoard.resizeCanvas(), 30);
+        },
+
+        scrollToEl(id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const det = el.closest('details');
+          if (det) det.open = true;
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.classList.add('search-flash');
+          setTimeout(() => el.classList.remove('search-flash'), 1800);
+        },
+
+        jumpTo(view, id) {
+          this.showView(view);
+          setTimeout(() => this.scrollToEl(id), 40);
+        },
+
+        buildSearchIndex() {
+          this.searchIndex = [];
+          document.querySelectorAll('.searchable').forEach(el => {
+            this.searchIndex.push({
+              id: el.id,
+              board: el.dataset.board,
+              title: el.dataset.title || '',
+              text: (el.textContent || '').replace(/\s+/g, ' ').trim()
+            });
+          });
+        },
+
+        initSearch() {
+          const input = document.getElementById('globalSearch');
+          const dd = document.getElementById('searchDropdown');
+          if (!input || !dd) return;
+          const badgeMap = {
+            med: '<span class="badge badge-med">الطبية</span>',
+            psy: '<span class="badge badge-psy">النمو</span>',
+            edu: '<span class="badge badge-edu">التربوية</span>'
+          };
+          input.addEventListener('input', () => {
+            const q = input.value.trim().toLowerCase();
+            if (!q) { dd.classList.remove('is-open'); return; }
+            const hits = this.searchIndex.filter(x => x.title.toLowerCase().includes(q) || x.text.toLowerCase().includes(q)).slice(0, 12);
+            if (!hits.length) {
+              dd.innerHTML = '<div style="padding:10px;font-size:0.82rem;color:var(--text-muted);">لا توجد نتائج مطابقة</div>';
+            } else {
+              dd.innerHTML = hits.map(h => {
+                const idx = h.text.toLowerCase().indexOf(q);
+                const snip = idx >= 0 ? h.text.slice(Math.max(0, idx - 25), idx + 65) : h.text.slice(0, 75);
+                return `<button type="button" class="search-item" data-sjump="${h.board}:${h.id}"><div class="search-item-title">${badgeMap[h.board] || ''} ${h.title}</div><div class="search-item-snippet">...${snip}...</div></button>`;
+              }).join('');
+            }
+            dd.classList.add('is-open');
+          });
+          dd.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-sjump]');
+            if (!btn) return;
+            const [b, id] = btn.dataset.sjump.split(':');
+            dd.classList.remove('is-open');
+            input.value = '';
+            if (b === 'psy') PsyBoard.filter('all');
+            if (b === 'edu') EduBoard.filter('all');
+            this.jumpTo(b, id);
+          });
+          document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-box')) dd.classList.remove('is-open');
+          });
+        },
+
+        updateGlobalProgress() {
+          const medDone = Object.values(MedBoard.done).filter(Boolean).length;
+          const psyDone = Object.values(PsyBoard.reads).filter(Boolean).length;
+          const eduDone = Object.values(EduBoard.done).filter(Boolean).length;
+          const total = medDone + psyDone + eduDone;
+          const pct = Math.round((total / 35) * 100);
+          document.getElementById('homeProgressText').textContent = `${total} / 35 (${pct}%)`;
+          document.getElementById('homeProgressBar').style.width = pct + '%';
+          document.getElementById('hubMedStat').textContent = `${medDone} / 6`;
+          document.getElementById('hubMedBar').style.width = Math.round((medDone / 6) * 100) + '%';
+          document.getElementById('hubPsyStat').textContent = `${psyDone} / 24`;
+          document.getElementById('hubPsyBar').style.width = Math.round((psyDone / 24) * 100) + '%';
+          document.getElementById('hubEduStat').textContent = `${eduDone} / 5`;
+          document.getElementById('hubEduBar').style.width = Math.round((eduDone / 5) * 100) + '%';
+        }
+      };
+
+      /* ============================================================
+         MODULE 2: MED BOARD
+         ============================================================ */
+      const MedBoard = {
+        done: Store.get('unified_med_done', {}),
+        quizAns: Store.get('unified_med_quiz', {}),
+        kit8: Store.get('unified_med_kit8', {}),
+        kit9: Store.get('unified_med_kit9', {}),
+        drsIdx: 0,
+        fcIdx: 0,
+        fcList: MED_FLASHCARDS,
+        cprTimer: null,
+        cprCount: 0,
+
+        init() {
+          // Timeline highlight
+          document.getElementById('medTimeline')?.addEventListener('click', (e) => {
+            const c = e.target.closest('.tl-card');
+            if (!c) return;
+            document.querySelectorAll('#medTimeline .tl-card').forEach(x => x.classList.remove('is-selected'));
+            c.classList.add('is-selected');
+          });
+
+          // Done toggles
+          document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-med-done]');
+            if (!btn) return;
+            const k = btn.dataset.medDone;
+            this.done[k] = !this.done[k];
+            Store.set('unified_med_done', this.done);
+            this.syncDone();
+          });
+          this.syncDone();
+
+          // 9 Tests Grid & Modal
+          const tg = document.getElementById('medTestsGrid');
+          if (tg) {
+            tg.innerHTML = MED_TESTS.map(t => `<button type="button" class="tl-card" data-test-id="${t.id}"><div style="font-size:0.74rem;font-weight:800;color:var(--brand-med);">${t.en}</div><div style="font-weight:900;font-size:0.95rem;margin-top:2px;">${t.id}. ${t.title}</div><div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">انقر للتفاصيل ←</div></button>`).join('');
+            tg.addEventListener('click', (e) => {
+              const b = e.target.closest('[data-test-id]');
+              if (!b) return;
+              const t = MED_TESTS.find(x => x.id === Number(b.dataset.testId));
+              document.getElementById('testModalEn').textContent = t.en;
+              document.getElementById('testModalTitle').textContent = t.title;
+              document.getElementById('testModalDesc').textContent = t.desc;
+              const ex = document.getElementById('testModalExtra');
+              if (t.extra) { ex.textContent = t.extra; ex.style.display = 'block'; } else ex.style.display = 'none';
+              document.getElementById('testModal').classList.add('is-open');
+            });
+          }
+          document.getElementById('testModalClose')?.addEventListener('click', () => document.getElementById('testModal').classList.remove('is-open'));
+          document.getElementById('testModal')?.addEventListener('click', (e) => { if (e.target.id === 'testModal') e.currentTarget.classList.remove('is-open'); });
+
+          // DRSABCD
+          this.renderDrs();
+          document.getElementById('drsPrev')?.addEventListener('click', () => { this.drsIdx = (this.drsIdx + 6) % 7; this.renderDrs(); });
+          document.getElementById('drsNext')?.addEventListener('click', () => { this.drsIdx = (this.drsIdx + 1) % 7; this.renderDrs(); });
+
+          // Checklists
+          this.renderKit('medKit8', MED_KIT8, this.kit8, 'unified_med_kit8');
+          this.renderKit('medKit9', MED_KIT9, this.kit9, 'unified_med_kit9');
+
+          // Report table + print
+          this.addReportRow();
+          document.getElementById('addReportRowBtn')?.addEventListener('click', () => this.addReportRow());
+          document.getElementById('btnPrintReport')?.addEventListener('click', () => {
+            document.body.classList.add('print-report-only');
+            window.print();
+            setTimeout(() => document.body.classList.remove('print-report-only'), 300);
+          });
+
+          // Emergency tabs
+          this.renderEmg('bleed');
+
+          // CPR Metronome
+          this.initCpr();
+
+          // Freehand canvas
+          this.initCanvas();
+
+          // Flashcards
+          this.initFlashcards();
+
+          // Quiz (20 Qs)
+          this.renderQuiz();
+          document.getElementById('medQuizReset')?.addEventListener('click', () => {
+            this.quizAns = {};
+            Store.set('unified_med_quiz', {});
+            this.renderQuiz();
+          });
+        },
+
+        syncDone() {
+          let cnt = 0;
+          document.querySelectorAll('[data-med-done]').forEach(btn => {
+            const ok = !!this.done[btn.dataset.medDone];
+            if (ok) cnt++;
+            btn.classList.toggle('is-done', ok);
+            btn.textContent = ok ? '✓ مكتملة' : '☐ تحديد كمكتملة';
+          });
+          document.getElementById('medProgressText').textContent = `${cnt} / 6`;
+          document.getElementById('medProgressBar').style.width = Math.round((cnt / 6) * 100) + '%';
+          App.updateGlobalProgress();
+        },
+
+        renderDrs() {
+          const btns = document.getElementById('drsButtons');
+          btns.innerHTML = DRSABCD.map((s, i) => `<button type="button" class="pill-btn ${i === this.drsIdx ? 'med-accent' : ''}" data-drs="${i}">${s.k}</button>`).join('');
+          btns.onclick = (e) => {
+            const b = e.target.closest('[data-drs]');
+            if (!b) return;
+            this.drsIdx = Number(b.dataset.drs);
+            this.renderDrs();
+          };
+          const cur = DRSABCD[this.drsIdx];
+          document.getElementById('drsCounter').textContent = `خطوة ${this.drsIdx + 1} من 7`;
+          document.getElementById('drsDisplay').innerHTML = `<div style="font-weight:900;color:var(--bad);margin-bottom:4px;">${cur.title}</div><div>${cur.body}</div>`;
+        },
+
+        renderKit(elId, items, stateObj, storeKey) {
+          const el = document.getElementById(elId);
+          if (!el) return;
+          el.innerHTML = items.map((t, i) => `<label style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:0.84rem;"><input type="checkbox" data-ki="${i}" ${stateObj[i] ? 'checked' : ''} /><span>${t}</span></label>`).join('');
+          el.addEventListener('change', (e) => {
+            const i = e.target.dataset.ki;
+            if (i === undefined) return;
+            stateObj[i] = e.target.checked;
+            Store.set(storeKey, stateObj);
+          });
+        },
+
+        addReportRow() {
+          const tb = document.getElementById('reportObsBody');
+          if (!tb) return;
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td><input type="text" style="width:100%;border:1px solid var(--border);border-radius:6px;padding:4px;" /></td><td><input type="text" style="width:100%;border:1px solid var(--border);border-radius:6px;padding:4px;" /></td><td><input type="text" style="width:100%;border:1px solid var(--border);border-radius:6px;padding:4px;" /></td><td><input type="text" style="width:100%;border:1px solid var(--border);border-radius:6px;padding:4px;" /></td><td><input type="time" style="width:100%;border:1px solid var(--border);border-radius:6px;padding:4px;" /></td>';
+          tb.appendChild(tr);
+        },
+
+        renderEmg(activeId) {
+          const tabs = document.getElementById('medEmgTabs');
+          tabs.innerHTML = MED_EMG.map(t => `<button type="button" class="pill-btn ${t.id === activeId ? 'med-accent' : ''}" data-emg="${t.id}">${t.label}</button>`).join('');
+          tabs.onclick = (e) => {
+            const b = e.target.closest('[data-emg]');
+            if (b) this.renderEmg(b.dataset.emg);
+          };
+          const item = MED_EMG.find(x => x.id === activeId);
+          document.getElementById('medEmgContent').innerHTML = `<strong>${item.label}:</strong> ${item.text}`;
+        },
+
+        initCpr() {
+          const btn = document.getElementById('cprToggle');
+          const circle = document.getElementById('cprCircle');
+          const cntEl = document.getElementById('cprCount');
+          const soundChk = document.getElementById('cprSound');
+          let audioCtx = null;
+
+          const beep = () => {
+            if (!soundChk.checked) return;
+            try {
+              if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.connect(g); g.connect(audioCtx.destination);
+              o.frequency.value = 880;
+              g.gain.setValueAtTime(0.15, audioCtx.currentTime);
+              g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+              o.start(); o.stop(audioCtx.currentTime + 0.09);
+            } catch (e) {}
+          };
+
+          btn?.addEventListener('click', () => {
+            if (this.cprTimer) {
+              clearInterval(this.cprTimer);
+              this.cprTimer = null;
+              circle.classList.remove('is-beating');
+              btn.textContent = '▶ تشغيل';
+            } else {
+              this.cprCount = 0;
+              cntEl.textContent = '0';
+              circle.classList.add('is-beating');
+              btn.textContent = '■ إيقاف';
+              this.cprTimer = setInterval(() => {
+                this.cprCount = (this.cprCount % 30) + 1;
+                cntEl.textContent = String(this.cprCount);
+                beep();
+              }, 545);
+            }
+          });
+        },
+
+        initCanvas() {
+          const canvas = document.getElementById('freeCanvas');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          let tool = 'pen', color = '#1d4ed8', drawing = false, history = [];
+
+          this.resizeCanvas = () => {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const snap = canvas.toDataURL();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0);
+            img.src = snap;
+          };
+
+          const getPt = (e) => {
+            const r = canvas.getBoundingClientRect();
+            const pt = e.touches ? e.touches[0] : e;
+            return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+          };
+          const start = (e) => {
+            e.preventDefault();
+            if (history.length > 15) history.shift();
+            history.push(canvas.toDataURL());
+            drawing = true;
+            const p = getPt(e);
+            ctx.beginPath(); ctx.moveTo(p.x, p.y);
+          };
+          const move = (e) => {
+            if (!drawing) return;
+            e.preventDefault();
+            const p = getPt(e);
+            const sz = Number(document.getElementById('wbSize').value || 4);
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            if (tool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = sz * 3; }
+            else if (tool === 'highlighter') { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = color + '55'; ctx.lineWidth = sz * 3; }
+            else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = color; ctx.lineWidth = sz; }
+            ctx.lineTo(p.x, p.y); ctx.stroke();
+          };
+          const end = () => { drawing = false; };
+
+          canvas.addEventListener('mousedown', start);
+          canvas.addEventListener('mousemove', move);
+          window.addEventListener('mouseup', end);
+          canvas.addEventListener('touchstart', start, { passive: false });
+          canvas.addEventListener('touchmove', move, { passive: false });
+          canvas.addEventListener('touchend', end);
+
+          document.querySelectorAll('[data-wb-tool]').forEach(b => b.addEventListener('click', () => {
+            tool = b.dataset.wbTool;
+            document.querySelectorAll('[data-wb-tool]').forEach(x => x.classList.remove('med-accent'));
+            b.classList.add('med-accent');
+          }));
+          document.querySelectorAll('.wb-color').forEach(b => b.addEventListener('click', () => {
+            color = b.dataset.color;
+            document.querySelectorAll('.wb-color').forEach(x => x.style.borderColor = 'transparent');
+            b.style.borderColor = '#000';
+          }));
+          document.getElementById('wbUndo')?.addEventListener('click', () => {
+            if (!history.length) return;
+            const img = new Image();
+            img.onload = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); };
+            img.src = history.pop();
+          });
+          document.getElementById('wbClear')?.addEventListener('click', () => {
+            history.push(canvas.toDataURL());
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          });
+          document.getElementById('wbSave')?.addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.download = 'سبورة-المراقبة-الطبية.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+          });
+        },
+
+        initFlashcards() {
+          const card = document.getElementById('fcCard');
+          const show = () => {
+            const item = this.fcList[this.fcIdx];
+            card.classList.remove('is-flipped');
+            document.getElementById('fcCat').textContent = item.cat;
+            document.getElementById('fcQ').textContent = item.q;
+            document.getElementById('fcA').textContent = item.a;
+            document.getElementById('fcCounter').textContent = `${this.fcIdx + 1} / ${this.fcList.length}`;
+          };
+          card?.addEventListener('click', () => card.classList.toggle('is-flipped'));
+          document.getElementById('fcPrev')?.addEventListener('click', () => { this.fcIdx = (this.fcIdx + this.fcList.length - 1) % this.fcList.length; show(); });
+          document.getElementById('fcNext')?.addEventListener('click', () => { this.fcIdx = (this.fcIdx + 1) % this.fcList.length; show(); });
+          document.getElementById('fcFilters')?.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-fc-cat]');
+            if (!b) return;
+            document.querySelectorAll('[data-fc-cat]').forEach(x => x.classList.remove('med-accent'));
+            b.classList.add('med-accent');
+            const c = b.dataset.fcCat;
+            this.fcList = c === 'all' ? MED_FLASHCARDS : MED_FLASHCARDS.filter(x => x.cat === c);
+            this.fcIdx = 0;
+            show();
+          });
+          show();
+        },
+
+        renderQuiz() {
+          const list = document.getElementById('medQuizList');
+          if (!list) return;
+          let answered = 0, score = 0;
+          list.innerHTML = MED_QUIZ.map((item, qi) => {
+            const picked = this.quizAns[qi];
+            const isAns = picked !== undefined;
+            if (isAns) { answered++; if (picked === item.a) score++; }
+            const opts = item.o.map((opt, oi) => {
+              let cls = 'quiz-opt', ic = '';
+              if (isAns) {
+                if (oi === item.a) { cls += ' is-correct'; ic = '✓'; }
+                else if (oi === picked) { cls += ' is-wrong'; ic = '✗'; }
+              }
+              return `<button type="button" class="${cls}" data-mq="${qi}" data-mo="${oi}" ${isAns ? 'disabled' : ''}><span>${opt}</span><span>${ic}</span></button>`;
+            }).join('');
+            const exp = isAns ? `<div class="quiz-exp ${picked === item.a ? 'is-correct' : 'is-wrong'}">${picked === item.a ? '✓ صحيح: ' : '✗ خطأ: '}${item.e}</div>` : '';
+            return `<div class="quiz-q"><div style="font-weight:800;font-size:0.92rem;">${qi + 1}. ${item.q}</div><div class="quiz-opts">${opts}</div>${exp}</div>`;
+          }).join('');
+          list.onclick = (e) => {
+            const b = e.target.closest('[data-mq]');
+            if (!b) return;
+            const qi = Number(b.dataset.mq), oi = Number(b.dataset.mo);
+            if (this.quizAns[qi] !== undefined) return;
+            this.quizAns[qi] = oi;
+            Store.set('unified_med_quiz', this.quizAns);
+            this.renderQuiz();
+          };
+          document.getElementById('medQuizScore').textContent = `النتيجة: ${score} / ${MED_QUIZ.length}`;
+          document.getElementById('medQuizProgText').textContent = `تمت الإجابة على ${answered} من ${MED_QUIZ.length}`;
+          document.getElementById('medQuizProgBar').style.width = Math.round((answered / MED_QUIZ.length) * 100) + '%';
+          document.getElementById('medQuizSummary').innerHTML = answered === MED_QUIZ.length
+            ? `<div class="callout-ok" style="text-align:center;">🎉 اكتمل الاختبار! نتيجتك النهائية: <strong>${score} / ${MED_QUIZ.length} (${Math.round((score / MED_QUIZ.length) * 100)}%)</strong></div>` : '';
+        }
+      };
+
+      /* ============================================================
+         MODULE 3: PSYCHOLOGY BOARD (Mind-Map Flow + TTS + Notes + Quiz)
+         ============================================================ */
+      const PsyBoard = {
+        reads: Store.get('unified_psy_reads', {}),
+        notes: Store.get('unified_psy_notes', [{ text: 'اكتب ملاحظاتك السريعة هنا وستُحفظ تلقائياً.' }]),
+        quizAns: Store.get('unified_psy_quiz', {}),
+        activeFilter: 'all',
+        ttsChunks: [],
+        ttsIdx: 0,
+
+        init() {
+          this.renderLectures();
+          this.renderNotes();
+          this.renderQuiz();
+          this.initTTS();
+
+          document.getElementById('psySubnav')?.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-psy-filter]');
+            if (b) this.filter(b.dataset.psyFilter);
+          });
+          document.getElementById('psyAddNote')?.addEventListener('click', () => {
+            this.notes.push({ text: '' });
+            Store.set('unified_psy_notes', this.notes);
+            this.renderNotes();
+          });
+          document.getElementById('psyQuizReset')?.addEventListener('click', () => {
+            this.quizAns = {};
+            Store.set('unified_psy_quiz', {});
+            this.renderQuiz();
+          });
+          this.syncReads();
+        },
+
+        filter(id) {
+          this.activeFilter = id;
+          document.querySelectorAll('#psySubnav [data-psy-filter]').forEach(b => b.classList.toggle('psy-accent', b.dataset.psyFilter === id));
+          this.renderLectures();
+        },
+
+        renderLectures() {
+          const box = document.getElementById('psyLecturesContainer');
+          const list = this.activeFilter === 'all' ? PSY_LECTURES : PSY_LECTURES.filter(l => l.id === this.activeFilter);
+          box.innerHTML = list.map(lec => `
+            <article id="psy-${lec.id}" class="card stack-sm searchable" data-board="psy" data-title="${lec.title}" style="border-top:5px solid ${lec.color};">
+              <div class="psy-banner" style="background:${lec.color};">
+                <div>
+                  <h2 style="margin:0;font-size:1.25rem;font-weight:900;">${lec.icon} ${lec.title}</h2>
+                  <div style="font-size:0.82rem;opacity:0.92;">${lec.subtitle}</div>
+                </div>
+                <button type="button" class="pill-btn" style="background:#fff;color:${lec.color};border:0;" data-tts-lec="${lec.id}">🔊 استماع للمحاضرة</button>
+              </div>
+              <div class="grid-2">
+                ${lec.branches.map((br, bi) => {
+                  const key = `${lec.id}_${bi}`;
+                  const isDone = !!this.reads[key];
+                  return `
+                    <details class="acc" ${this.activeFilter !== 'all' ? 'open' : ''}>
+                      <summary>${br.title}</summary>
+                      <div class="acc-body">
+                        <div style="margin-top:8px;">${br.html}</div>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);">
+                          <button type="button" class="btn-done ${isDone ? 'is-done' : ''}" data-psy-read="${key}">${isDone ? '✓ مقروء' : '☐ تحديد كمقروء'}</button>
+                          <button type="button" class="pill-btn" style="min-height:36px;" data-tts-br="${lec.id}:${bi}">🔊 استماع</button>
+                        </div>
+                      </div>
+                    </details>`;
+                }).join('')}
+              </div>
+            </article>`).join('');
+
+          box.onclick = (e) => {
+            const rb = e.target.closest('[data-psy-read]');
+            if (rb) {
+              const k = rb.dataset.psyRead;
+              this.reads[k] = !this.reads[k];
+              Store.set('unified_psy_reads', this.reads);
+              rb.classList.toggle('is-done', !!this.reads[k]);
+              rb.textContent = this.reads[k] ? '✓ مقروء' : '☐ تحديد كمقروء';
+              this.syncReads();
+              return;
+            }
+            const tl = e.target.closest('[data-tts-lec]');
+            if (tl) {
+              const l = PSY_LECTURES.find(x => x.id === tl.dataset.ttsLec);
+              const txt = l.title + '. ' + l.branches.map(b => b.title + '. ' + b.html.replace(/<[^>]+>/g, ' ')).join('. ');
+              this.speak(txt);
+              return;
+            }
+            const tb = e.target.closest('[data-tts-br]');
+            if (tb) {
+              const [lid, bi] = tb.dataset.ttsBr.split(':');
+              const l = PSY_LECTURES.find(x => x.id === lid);
+              const br = l.branches[Number(bi)];
+              this.speak(br.title + '. ' + br.html.replace(/<[^>]+>/g, ' '));
+            }
+          };
+        },
+
+        syncReads() {
+          const cnt = Object.values(this.reads).filter(Boolean).length;
+          document.getElementById('psyProgressText').textContent = `${cnt} / 24`;
+          document.getElementById('psyProgressBar').style.width = Math.round((cnt / 24) * 100) + '%';
+          App.updateGlobalProgress();
+        },
+
+        renderNotes() {
+          const g = document.getElementById('psyNotesGrid');
+          if (!g) return;
+          g.innerHTML = this.notes.map((n, i) => `<div class="psy-note-card"><div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:800;margin-bottom:4px;"><span>ملاحظة ${i + 1}</span><button type="button" data-del-note="${i}" style="border:0;background:transparent;color:#991b1b;font-weight:900;">✕</button></div><textarea data-edit-note="${i}" placeholder="اكتب هنا...">${n.text}</textarea></div>`).join('');
+          g.oninput = (e) => {
+            if (e.target.dataset.editNote !== undefined) {
+              this.notes[e.target.dataset.editNote].text = e.target.value;
+              Store.set('unified_psy_notes', this.notes);
+            }
+          };
+          g.onclick = (e) => {
+            const d = e.target.closest('[data-del-note]');
+            if (!d) return;
+            this.notes.splice(Number(d.dataset.delNote), 1);
+            Store.set('unified_psy_notes', this.notes);
+            this.renderNotes();
+          };
+        },
+
+        initTTS() {
+          const bar = document.getElementById('ttsBar');
+          const status = document.getElementById('ttsStatus');
+          const rate = document.getElementById('ttsRate');
+
+          const playChunk = () => {
+            try {
+              window.speechSynthesis.cancel();
+              if (!this.ttsChunks.length || this.ttsIdx >= this.ttsChunks.length) {
+                status.textContent = 'انتهت القراءة';
+                return;
+              }
+              const u = new SpeechSynthesisUtterance(this.ttsChunks[this.ttsIdx]);
+              u.lang = 'ar-SA';
+              u.rate = Number(rate.value || 1);
+              const ar = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('ar'));
+              if (ar) u.voice = ar;
+              status.textContent = `🔊 ${this.ttsIdx + 1} / ${this.ttsChunks.length}`;
+              u.onend = () => { this.ttsIdx++; playChunk(); };
+              window.speechSynthesis.speak(u);
+            } catch (e) { status.textContent = 'الصوت غير مدعوم'; }
+          };
+
+          this.speak = (raw) => {
+            const clean = raw.replace(/[\u{1F300}-\u{1FAFF}]/gu, '').replace(/\s+/g, ' ').trim();
+            this.ttsChunks = clean.split(/[.؟!]+/).map(s => s.trim()).filter(s => s.length > 2);
+            this.ttsIdx = 0;
+            bar.classList.add('is-open');
+            playChunk();
+          };
+
+          document.getElementById('ttsPlay')?.addEventListener('click', () => {
+            try {
+              if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+              else if (window.speechSynthesis.speaking) window.speechSynthesis.pause();
+              else playChunk();
+            } catch (e) {}
+          });
+          document.getElementById('ttsPrev')?.addEventListener('click', () => { this.ttsIdx = Math.max(0, this.ttsIdx - 1); playChunk(); });
+          document.getElementById('ttsNext')?.addEventListener('click', () => { this.ttsIdx = Math.min(this.ttsChunks.length - 1, this.ttsIdx + 1); playChunk(); });
+          document.getElementById('ttsStop')?.addEventListener('click', () => {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            bar.classList.remove('is-open');
+          });
+        },
+
+        renderQuiz() {
+          const list = document.getElementById('psyQuizList');
+          if (!list) return;
+          let answered = 0, score = 0;
+          list.innerHTML = PSY_QUIZ.map((item, qi) => {
+            const picked = this.quizAns[qi];
+            const isAns = picked !== undefined;
+            if (isAns) { answered++; if (picked === item.a) score++; }
+            const opts = item.o.map((opt, oi) => {
+              let cls = 'quiz-opt', ic = '';
+              if (isAns) {
+                if (oi === item.a) { cls += ' is-correct'; ic = '✓'; }
+                else if (oi === picked) { cls += ' is-wrong'; ic = '✗'; }
+              }
+              return `<button type="button" class="${cls}" data-pq="${qi}" data-po="${oi}" ${isAns ? 'disabled' : ''}><span>${opt}</span><span>${ic}</span></button>`;
+            }).join('');
+            const exp = isAns ? `<div class="quiz-exp ${picked === item.a ? 'is-correct' : 'is-wrong'}">${picked === item.a ? '✓ صحيح: ' : '✗ خطأ: '}${item.e}</div>` : '';
+            return `<div class="quiz-q"><div style="font-weight:800;font-size:0.92rem;">${qi + 1}. ${item.q}</div><div class="quiz-opts">${opts}</div>${exp}</div>`;
+          }).join('');
+          list.onclick = (e) => {
+            const b = e.target.closest('[data-pq]');
+            if (!b) return;
+            const qi = Number(b.dataset.pq), oi = Number(b.dataset.po);
+            if (this.quizAns[qi] !== undefined) return;
+            this.quizAns[qi] = oi;
+            Store.set('unified_psy_quiz', this.quizAns);
+            this.renderQuiz();
+          };
+          document.getElementById('psyQuizScore').textContent = `النتيجة: ${score} / ${PSY_QUIZ.length}`;
+          document.getElementById('psyQuizProgText').textContent = `تمت الإجابة على ${answered} من ${PSY_QUIZ.length}`;
+          document.getElementById('psyQuizProgBar').style.width = Math.round((answered / PSY_QUIZ.length) * 100) + '%';
+          document.getElementById('psyQuizSummary').innerHTML = answered === PSY_QUIZ.length
+            ? `<div class="callout-ok" style="text-align:center;">🎉 اكتمل الاختبار! نتيجتك النهائية: <strong>${score} / ${PSY_QUIZ.length} (${Math.round((score / PSY_QUIZ.length) * 100)}%)</strong></div>` : '';
+        }
+      };
+
+      /* ============================================================
+         MODULE 4: EDUCATION THEORIES BOARD
+         ============================================================ */
+      const EduBoard = {
+        done: Store.get('unified_edu_done', {}),
+        activeFilter: 'all',
+
+        init() {
+          this.render();
+          document.getElementById('eduSubnav')?.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-edu-filter]');
+            if (b) this.filter(b.dataset.eduFilter);
+          });
+          document.getElementById('eduExpandAll')?.addEventListener('click', () => document.querySelectorAll('#eduContainer details').forEach(d => d.open = true));
+          document.getElementById('eduCollapseAll')?.addEventListener('click', () => document.querySelectorAll('#eduContainer details').forEach(d => d.open = false));
+          document.getElementById('eduPrintBtn')?.addEventListener('click', () => window.print());
+        },
+
+        filter(id) {
+          this.activeFilter = id;
+          document.querySelectorAll('#eduSubnav [data-edu-filter]').forEach(b => b.classList.toggle('edu-accent', b.dataset.eduFilter === id));
+          this.render();
+        },
+
+        render() {
+          const box = document.getElementById('eduContainer');
+          const list = this.activeFilter === 'all' ? EDU_DIAGRAMS : EDU_DIAGRAMS.filter(d => d.id === this.activeFilter);
+          box.innerHTML = list.map(d => {
+            const isDone = !!this.done[d.id];
+            return `
+              <article id="edu-${d.id}" class="card stack-sm searchable" data-board="edu" data-title="${d.title}" style="border-top:5px solid ${d.color};">
+                <div class="sec-head">
+                  <h2 class="sec-title">${d.title}</h2>
+                  <button type="button" class="btn-done ${isDone ? 'is-done' : ''}" data-edu-done="${d.id}">${isDone ? '✓ تمت المراجعة' : '☐ تمّت المراجعة'}</button>
+                </div>
+                <div class="stack-sm">
+                  ${d.blocks.map(bl => `<details class="acc" open><summary><span>${bl.h}</span><span class="badge ${bl.cls}">${bl.tag}</span></summary><div class="acc-body"><div style="margin-top:8px;">${bl.b}</div></div></details>`).join('')}
+                </div>
+              </article>`;
+          }).join('');
+          box.onclick = (e) => {
+            const btn = e.target.closest('[data-edu-done]');
+            if (!btn) return;
+            const k = btn.dataset.eduDone;
+            this.done[k] = !this.done[k];
+            Store.set('unified_edu_done', this.done);
+            btn.classList.toggle('is-done', !!this.done[k]);
+            btn.textContent = this.done[k] ? '✓ تمت المراجعة' : '☐ تمّت المراجعة';
+            this.syncDone();
+          };
+          this.syncDone();
+        },
+
+        syncDone() {
+          const cnt = Object.values(this.done).filter(Boolean).length;
+          document.getElementById('eduProgressText').textContent = `${cnt} / 5`;
+          document.getElementById('eduProgressBar').style.width = Math.round((cnt / 5) * 100) + '%';
+          App.updateGlobalProgress();
+        }
+      };
+
+      /* Boot cleanly once DOM is ready */
+      document.addEventListener('DOMContentLoaded', () => {
+        MedBoard.init();
+        PsyBoard.init();
+        EduBoard.init();
+        App.init();
+        App.buildSearchIndex();
+        App.updateGlobalProgress();
+      });
+    })();
+  </script>
+</body>
+</html>
