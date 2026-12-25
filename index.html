@@ -1822,6 +1822,191 @@
       .prac-fc-card { min-height: 260px; }
       .prac-home-card .btn-primary { width: 100%; }
     }
+
+    /* ============================================================
+       6. MODULE PDF DOWNLOAD CARDS & HOME PDF LIBRARY
+       ============================================================ */
+    .pdf-dl-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 22px;
+      border-top: 3.5px solid var(--ens-gold);
+      border-right: 4px solid var(--pdf-accent, var(--ens-navy));
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      padding: 20px 22px;
+    }
+    .pdf-dl-card.is-med { --pdf-accent: var(--brand-med); --pdf-soft: var(--brand-med-soft); }
+    .pdf-dl-card.is-psy { --pdf-accent: var(--brand-psy); --pdf-soft: var(--brand-psy-soft); }
+    .pdf-dl-card.is-edu { --pdf-accent: var(--brand-edu); --pdf-soft: var(--brand-edu-soft); }
+
+    .pdf-dl-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1 1 310px;
+      min-width: 0;
+    }
+    .pdf-icon-badge {
+      width: 54px;
+      height: 62px;
+      border-radius: 8px;
+      background: var(--pdf-soft, var(--surface-3));
+      border: 1.5px solid color-mix(in srgb, var(--pdf-accent, var(--ens-navy)) 28%, transparent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      flex-shrink: 0;
+      color: var(--pdf-accent, var(--ens-navy));
+      box-shadow: 0 3px 8px -4px rgba(15, 36, 61, 0.18);
+    }
+    .pdf-icon-badge svg { width: 22px; height: 22px; stroke: currentColor; fill: none; }
+    .pdf-icon-badge span {
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: var(--pdf-accent, var(--ens-navy));
+      color: #fffdf7;
+      padding: 1px 6px;
+      border-radius: 3px;
+      line-height: 1.3;
+    }
+    body.theme-dark .pdf-icon-badge span { color: #0a1420; }
+
+    .pdf-dl-info { min-width: 0; flex: 1; }
+    .pdf-dl-title {
+      margin: 5px 0 3px;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .pdf-dl-desc {
+      margin: 0 0 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .pdf-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pdf-meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .pdf-dl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .pdf-btn-dl, .pdf-btn-view {
+      min-height: 42px;
+      padding: 8px 18px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.18s var(--ease), box-shadow 0.2s, filter 0.18s, border-color 0.18s;
+      white-space: nowrap;
+    }
+    .pdf-btn-dl {
+      background: var(--pdf-accent, var(--ens-navy));
+      color: #fffdf7 !important;
+      border: 1px solid rgba(207, 168, 87, 0.38);
+      box-shadow: 0 5px 14px -6px rgba(15, 36, 61, 0.45);
+    }
+    body.theme-dark .pdf-btn-dl { color: #0a1420 !important; }
+    .pdf-btn-dl:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .pdf-btn-view {
+      background: var(--surface);
+      color: var(--text) !important;
+      border: 1.5px solid var(--border-strong);
+    }
+    .pdf-btn-view:hover { border-color: var(--ens-gold); transform: translateY(-1px); }
+    .pdf-btn-dl svg, .pdf-btn-view svg { width: 17px; height: 17px; flex-shrink: 0; stroke: currentColor; fill: none; }
+
+    .pdf-library-card {
+      border-top: 4px solid var(--ens-gold);
+      border-right: 4px solid var(--ens-navy);
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+    }
+    body.theme-dark .pdf-lib-heading { color: #f2ead7 !important; }
+    .pdf-lib-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pdf-lib-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--pdf-accent, var(--ens-navy));
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s, border-color 0.2s;
+    }
+    .pdf-lib-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--ens-gold-line);
+    }
+    .pdf-lib-item.is-med { --pdf-accent: var(--brand-med); --pdf-soft: var(--brand-med-soft); }
+    .pdf-lib-item.is-psy { --pdf-accent: var(--brand-psy); --pdf-soft: var(--brand-psy-soft); }
+    .pdf-lib-item.is-edu { --pdf-accent: var(--brand-edu); --pdf-soft: var(--brand-edu-soft); }
+    .pdf-lib-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .pdf-lib-actions .pdf-btn-dl,
+    .pdf-lib-actions .pdf-btn-view {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.79rem;
+      flex: 1;
+    }
+
+    @media (max-width: 640px) {
+      .pdf-dl-card { padding: 16px; }
+      .pdf-dl-actions { width: 100%; }
+      .pdf-dl-actions .pdf-btn-dl,
+      .pdf-dl-actions .pdf-btn-view { flex: 1; }
+    }
+    @media (max-width: 420px) {
+      .pdf-dl-main { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .pdf-dl-actions { flex-direction: column; }
+      .pdf-dl-actions .pdf-btn-dl,
+      .pdf-dl-actions .pdf-btn-view { width: 100%; }
+    }
   </style>
 </head>
 <body class="theme-light">
@@ -1957,7 +2142,7 @@
               <div>
                 <span class="badge badge-med">المقياس الأول</span>
                 <h2 class="course-title">المراقبة الطبية الرياضية</h2>
-                <div class="course-meta">أ. محمد بشير • 6 محاضرات + CPR + تقرير + 30 بطاقة + 30 سؤالاً</div>
+                <div class="course-meta">أ. محمد بشير • 6 محاضرات + CPR + تقرير + 30 بطاقة + 30 سؤالاً + PDF</div>
               </div>
               <div class="course-icon-box" aria-hidden="true">🩺</div>
             </div>
@@ -1976,6 +2161,7 @@
               <button class="pill-btn" data-jump="med:med-board">لوحة الرسم</button>
               <button class="pill-btn" data-practice-jump="med:fc">البطاقات 3D (30)</button>
               <button class="pill-btn warn-accent" data-practice-jump="med:quiz">الاختبار (30)</button>
+              <a class="pill-btn" href="./%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9.pdf" download="المراقبة الطبية.pdf">📄 ملف PDF (21 ص)</a>
             </div>
             <button class="btn-primary med-grad" style="margin-top:auto;" data-go-view="med">دخول المقياس ←</button>
           </article>
@@ -1986,7 +2172,7 @@
               <div>
                 <span class="badge badge-psy">المقياس الثاني</span>
                 <h2 class="course-title">علم النفس النمو</h2>
-                <div class="course-meta">4 محاضرات (24 محوراً) • خرائط ذهنية • TTS • 30 بطاقة + 30 سؤالاً</div>
+                <div class="course-meta">4 محاضرات (24 محوراً) • خرائط ذهنية • TTS • 30 بطاقة + 30 سؤالاً + PDF</div>
               </div>
               <div class="course-icon-box" aria-hidden="true">🧠</div>
             </div>
@@ -2002,6 +2188,7 @@
               <button class="pill-btn" data-psy-jump="notes">ملاحظاتي</button>
               <button class="pill-btn" data-practice-jump="psy:fc">البطاقات 3D (30)</button>
               <button class="pill-btn warn-accent" data-practice-jump="psy:quiz">الاختبار (30)</button>
+              <a class="pill-btn" href="./%D8%B9%D9%84%D9%85%20%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D9%86%D9%85%D9%88.pdf" download="علم نفس النمو.pdf">📄 ملف PDF (24 ص)</a>
             </div>
             <button class="btn-primary psy-grad" style="margin-top:auto;" data-go-view="psy">دخول المقياس ←</button>
           </article>
@@ -2012,7 +2199,7 @@
               <div>
                 <span class="badge badge-edu">المقياس الثالث</span>
                 <h2 class="course-title">النظريات التربوية</h2>
-                <div class="course-meta">5 مخططات مصحّحة • 30 بطاقة 3D • 30 سؤال اختبار تفاعلي</div>
+                <div class="course-meta">5 مخططات مصحّحة • 30 بطاقة 3D • 30 سؤالاً + ملف PDF</div>
               </div>
               <div class="course-icon-box" aria-hidden="true">📚</div>
             </div>
@@ -2028,6 +2215,7 @@
               <button class="pill-btn" data-edu-jump="d5">5. المعرفية والجامعة</button>
               <button class="pill-btn" data-practice-jump="edu:fc">البطاقات 3D (30)</button>
               <button class="pill-btn warn-accent" data-practice-jump="edu:quiz">الاختبار (30)</button>
+              <a class="pill-btn" href="./%D8%A7%D9%84%D9%86%D8%B8%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A%D8%A9.pdf" download="النظريات التربوية والنفسية.pdf">📄 ملف PDF (3 ص)</a>
             </div>
             <button class="btn-primary edu-grad" style="margin-top:auto;" data-go-view="edu">دخول المقياس ←</button>
           </article>
@@ -2055,6 +2243,95 @@
             </div>
           </div>
           <button type="button" class="btn-primary prac-grad" data-go-view="practice">فتح قسم البطاقات والأسئلة ←</button>
+        </article>
+
+        <!-- Home PDF Library Card -->
+        <article class="card pdf-library-card no-print">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <span class="badge badge-prac">📂 مكتبة المراجع الأصلية</span>
+              <h2 style="margin:7px 0 3px; font-size:1.22rem; font-weight:700; color:var(--ens-navy);" class="pdf-lib-heading">تحميل ملفات المحاضرات الأصلية (PDF)</h2>
+              <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+                يمكن للطلبة تحميل الملفات الثلاثة بصيغة PDF مباشرةً من هنا أو من داخل كل مقياس، مع إمكانية المعاينة والطباعة.
+              </p>
+            </div>
+            <span class="pdf-meta-chip" style="padding:5px 12px; font-size:0.78rem;">3 ملفات • 48 صفحة • 8.70 MB</span>
+          </div>
+          <div class="pdf-lib-grid">
+            
+            <div class="pdf-lib-item is-med">
+              <div style="display:flex; align-items:flex-start; gap:11px;">
+                <div class="pdf-icon-badge" style="width:44px; height:52px;" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                  <span>PDF</span>
+                </div>
+                <div style="min-width:0; flex:1;">
+                  <span class="badge badge-med" style="font-size:0.68rem; padding:2px 8px;">المقياس الأول</span>
+                  <h3 style="margin:5px 0 2px; font-family:var(--font-display); font-size:1.05rem; font-weight:700; line-height:1.35; color:var(--text);">المراقبة الطبية.pdf</h3>
+                  <div style="font-size:0.74rem; color:var(--text-muted); font-weight:600;">21 صفحة • 1.87 MB</div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.8rem; color:var(--text-muted); line-height:1.6;">يتضمّن واجبات الطب الرياضي ومهام المراقبة الطبية، التقييم الطبي والفحوصات، التربية الصحية، الإصابات الرياضية وعواملها، والإسعافات الأولية.</p>
+              <div class="pdf-lib-actions">
+                <a class="pdf-btn-dl" href="./%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9.pdf" download="المراقبة الطبية.pdf">
+                  <svg viewBox="0 0 24 24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>تحميل</span>
+                </a>
+                <a class="pdf-btn-view" href="./%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>معاينة</span>
+                </a>
+              </div>
+            </div>
+            <div class="pdf-lib-item is-psy">
+              <div style="display:flex; align-items:flex-start; gap:11px;">
+                <div class="pdf-icon-badge" style="width:44px; height:52px;" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                  <span>PDF</span>
+                </div>
+                <div style="min-width:0; flex:1;">
+                  <span class="badge badge-psy" style="font-size:0.68rem; padding:2px 8px;">المقياس الثاني</span>
+                  <h3 style="margin:5px 0 2px; font-family:var(--font-display); font-size:1.05rem; font-weight:700; line-height:1.35; color:var(--text);">علم نفس النمو.pdf</h3>
+                  <div style="font-size:0.74rem; color:var(--text-muted); font-weight:600;">24 صفحة • 6.63 MB</div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.8rem; color:var(--text-muted); line-height:1.6;">نسخة PDF الكاملة للمحاضرات المصوّرة الخاصة بمقياس علم النفس النمو، جاهزة للتحميل والمراجعة المباشرة أو الطباعة.</p>
+              <div class="pdf-lib-actions">
+                <a class="pdf-btn-dl" href="./%D8%B9%D9%84%D9%85%20%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D9%86%D9%85%D9%88.pdf" download="علم نفس النمو.pdf">
+                  <svg viewBox="0 0 24 24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>تحميل</span>
+                </a>
+                <a class="pdf-btn-view" href="./%D8%B9%D9%84%D9%85%20%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D9%86%D9%85%D9%88.pdf" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>معاينة</span>
+                </a>
+              </div>
+            </div>
+            <div class="pdf-lib-item is-edu">
+              <div style="display:flex; align-items:flex-start; gap:11px;">
+                <div class="pdf-icon-badge" style="width:44px; height:52px;" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                  <span>PDF</span>
+                </div>
+                <div style="min-width:0; flex:1;">
+                  <span class="badge badge-edu" style="font-size:0.68rem; padding:2px 8px;">المقياس الثالث</span>
+                  <h3 style="margin:5px 0 2px; font-family:var(--font-display); font-size:1.05rem; font-weight:700; line-height:1.35; color:var(--text);">النظريات التربوية والنفسية.pdf</h3>
+                  <div style="font-size:0.74rem; color:var(--text-muted); font-weight:600;">3 صفحات • 203 KB</div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.8rem; color:var(--text-muted); line-height:1.6;">ملخص شامل يتناول تعريف النظرية التربوية، النظرية النفسية المعرفية، البنائية الفردية، الجشطالتية، ومقارنة السلوكية بالبنائية.</p>
+              <div class="pdf-lib-actions">
+                <a class="pdf-btn-dl" href="./%D8%A7%D9%84%D9%86%D8%B8%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A%D8%A9.pdf" download="النظريات التربوية والنفسية.pdf">
+                  <svg viewBox="0 0 24 24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>تحميل</span>
+                </a>
+                <a class="pdf-btn-view" href="./%D8%A7%D9%84%D9%86%D8%B8%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>معاينة</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -2084,7 +2361,38 @@
           <button class="pill-btn" data-scroll="med-board">لوحة الرسم الحرة</button>
           <button type="button" class="pill-btn" data-practice-jump="med:fc">🗂️ البطاقات 3D (30)</button>
           <button type="button" class="pill-btn warn-accent" data-practice-jump="med:quiz">📝 الاختبار (30)</button>
+          <button type="button" class="pill-btn" data-scroll="med-pdf">📄 تحميل الملف (PDF)</button>
         </nav>
+
+        <!-- PDF Download Card (med) -->
+        <section id="med-pdf" class="card pdf-dl-card is-med searchable no-print" data-board="med" data-title="تحميل ملف PDF: المراقبة الطبية.pdf">
+          <div class="pdf-dl-main">
+            <div class="pdf-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              <span>PDF</span>
+            </div>
+            <div class="pdf-dl-info">
+              <span class="badge badge-med">ملف PDF • المقياس الأول</span>
+              <h2 class="pdf-dl-title">المراقبة الطبية الرياضية — ملف المحاضرات الأصلي</h2>
+              <p class="pdf-dl-desc">يتضمّن واجبات الطب الرياضي ومهام المراقبة الطبية، التقييم الطبي والفحوصات، التربية الصحية، الإصابات الرياضية وعواملها، والإسعافات الأولية.</p>
+              <div class="pdf-meta-row">
+                <span class="pdf-meta-chip">📎 المراقبة الطبية.pdf</span>
+                <span class="pdf-meta-chip">📄 21 صفحة</span>
+                <span class="pdf-meta-chip">💾 1.87 MB</span>
+              </div>
+            </div>
+          </div>
+          <div class="pdf-dl-actions">
+            <a class="pdf-btn-dl" href="./%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9.pdf" download="المراقبة الطبية.pdf">
+              <svg viewBox="0 0 24 24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>تحميل الملف (PDF)</span>
+            </a>
+            <a class="pdf-btn-view" href="./%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>معاينة</span>
+            </a>
+          </div>
+        </section>
 
         <!-- Section 1 -->
         <article id="med-s1" class="card searchable" data-board="med" data-title="القسم 1: تعريف المرافقة الطبية الرياضية">
@@ -2664,7 +2972,38 @@
           <button type="button" class="pill-btn" data-psy-filter="lec6">م6: ليف فيجوتسكي</button>
           <button type="button" class="pill-btn" data-scroll="psy-notes">ملاحظاتي اللاصقة</button>
           <button type="button" class="pill-btn warn-accent" data-scroll="psy-quiz">الاختبار السريع (10 أسئلة)</button>
+          <button type="button" class="pill-btn" data-scroll="psy-pdf">📄 تحميل الملف (PDF)</button>
         </nav>
+
+        <!-- PDF Download Card (psy) -->
+        <section id="psy-pdf" class="card pdf-dl-card is-psy searchable no-print" data-board="psy" data-title="تحميل ملف PDF: علم نفس النمو.pdf">
+          <div class="pdf-dl-main">
+            <div class="pdf-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              <span>PDF</span>
+            </div>
+            <div class="pdf-dl-info">
+              <span class="badge badge-psy">ملف PDF • المقياس الثاني</span>
+              <h2 class="pdf-dl-title">علم النفس النمو — ملف المحاضرات الأصلي (مصوّر)</h2>
+              <p class="pdf-dl-desc">نسخة PDF الكاملة للمحاضرات المصوّرة الخاصة بمقياس علم النفس النمو، جاهزة للتحميل والمراجعة المباشرة أو الطباعة.</p>
+              <div class="pdf-meta-row">
+                <span class="pdf-meta-chip">📎 علم نفس النمو.pdf</span>
+                <span class="pdf-meta-chip">📄 24 صفحة</span>
+                <span class="pdf-meta-chip">💾 6.63 MB</span>
+              </div>
+            </div>
+          </div>
+          <div class="pdf-dl-actions">
+            <a class="pdf-btn-dl" href="./%D8%B9%D9%84%D9%85%20%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D9%86%D9%85%D9%88.pdf" download="علم نفس النمو.pdf">
+              <svg viewBox="0 0 24 24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>تحميل الملف (PDF)</span>
+            </a>
+            <a class="pdf-btn-view" href="./%D8%B9%D9%84%D9%85%20%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D9%86%D9%85%D9%88.pdf" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>معاينة</span>
+            </a>
+          </div>
+        </section>
 
         <div id="psyLecturesContainer" class="stack"></div>
 
@@ -2721,7 +3060,38 @@
           <button type="button" class="pill-btn" data-practice-jump="edu:fc">🗂️ البطاقات 3D (30)</button>
           <button type="button" class="pill-btn warn-accent" data-practice-jump="edu:quiz">📝 الاختبار (30)</button>
           <button type="button" class="pill-btn med-accent" id="eduPrintBtn">🖨️ طباعة / PDF</button>
+          <button type="button" class="pill-btn" data-scroll="edu-pdf">📄 تحميل الملف (PDF)</button>
         </nav>
+
+        <!-- PDF Download Card (edu) -->
+        <section id="edu-pdf" class="card pdf-dl-card is-edu searchable no-print" data-board="edu" data-title="تحميل ملف PDF: النظريات التربوية والنفسية.pdf">
+          <div class="pdf-dl-main">
+            <div class="pdf-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              <span>PDF</span>
+            </div>
+            <div class="pdf-dl-info">
+              <span class="badge badge-edu">ملف PDF • المقياس الثالث</span>
+              <h2 class="pdf-dl-title">النظريات التربوية والنفسية — ملخص المحاضرات</h2>
+              <p class="pdf-dl-desc">ملخص شامل يتناول تعريف النظرية التربوية، النظرية النفسية المعرفية، البنائية الفردية، الجشطالتية، ومقارنة السلوكية بالبنائية.</p>
+              <div class="pdf-meta-row">
+                <span class="pdf-meta-chip">📎 النظريات التربوية والنفسية.pdf</span>
+                <span class="pdf-meta-chip">📄 3 صفحات</span>
+                <span class="pdf-meta-chip">💾 203 KB</span>
+              </div>
+            </div>
+          </div>
+          <div class="pdf-dl-actions">
+            <a class="pdf-btn-dl" href="./%D8%A7%D9%84%D9%86%D8%B8%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A%D8%A9.pdf" download="النظريات التربوية والنفسية.pdf">
+              <svg viewBox="0 0 24 24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>تحميل الملف (PDF)</span>
+            </a>
+            <a class="pdf-btn-view" href="./%D8%A7%D9%84%D9%86%D8%B8%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>معاينة</span>
+            </a>
+          </div>
+        </section>
 
         <div class="card no-print" style="padding:12px 16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
           <span style="font-size:0.8rem; font-weight:800;">مفتاح الألوان:</span>
