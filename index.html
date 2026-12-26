@@ -2007,6 +2007,336 @@
       .pdf-dl-actions .pdf-btn-dl,
       .pdf-dl-actions .pdf-btn-view { width: 100%; }
     }
+
+    /* ============================================================
+       7. QUIET HOME POLISH, NOTIFICATIONS & INTERACTIVE PSY CONCEPTS
+       ============================================================ */
+    .topbar-utils { max-width: 455px; }
+    .search-box { min-width: 138px; }
+
+    /* Notifications Bell (Top-Left in RTL Header) */
+    .notif-wrap { position: relative; flex-shrink: 0; }
+    .notif-btn {
+      position: relative;
+      min-width: 38px;
+      min-height: 38px;
+      padding: 0 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ens-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s var(--ease);
+    }
+    body.theme-dark .notif-btn { color: var(--ens-gold-bright); }
+    .notif-btn:hover { background: var(--surface); border-color: var(--ens-gold); }
+    .notif-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; }
+
+    .notif-badge {
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #992235;
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--surface);
+      line-height: 1;
+    }
+    .notif-badge.is-hidden { display: none; }
+
+    .notif-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: min(92vw, 370px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-top: 3.5px solid var(--ens-gold);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 13px;
+      z-index: 80;
+      text-align: right;
+    }
+    .notif-dropdown.is-open { display: block; animation: viewFadeIn 0.2s var(--ease); }
+    .notif-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .notif-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--ens-gold);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .notif-item.is-read { border-right-color: var(--border-strong); opacity: 0.92; }
+    .notif-item-title {
+      font-weight: 800;
+      color: var(--ens-navy);
+      margin-bottom: 3px;
+      font-size: 0.86rem;
+    }
+    body.theme-dark .notif-item-title { color: var(--ens-gold-bright); }
+    .notif-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .notif-links a,
+    .notif-jump-btn {
+      width: 100%;
+      text-align: right;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ens-navy);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    body.theme-dark .notif-links a,
+    body.theme-dark .notif-jump-btn { color: var(--ens-gold-bright); }
+    .notif-links a:hover,
+    .notif-jump-btn:hover { border-color: var(--ens-gold); background: var(--surface-2); }
+    .notif-mark-btn {
+      border: 0;
+      background: transparent;
+      color: var(--brand-psy);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .notif-mark-btn:hover { background: var(--surface-2); }
+    body.theme-dark .notif-mark-btn { color: #7ad3b5; }
+
+    /* Calm Home Cards spacing balance */
+    .course-card .btn-primary { width: 100%; }
+
+    /* Psychology Organized Overview & Interactive Concept Cards */
+    .psy-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .psy-lec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--lec-c, #154c3b);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s;
+    }
+    .psy-lec-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--ens-gold-line);
+    }
+    .psy-lec-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .psy-lec-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+    .psy-lec-title {
+      margin: 6px 0 3px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .psy-lec-sub {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .psy-lec-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .psy-lec-meta span {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+    .psy-lec-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .psy-lec-actions .psy-enter-btn {
+      flex: 1;
+      min-height: 42px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.87rem;
+      padding: 8px 14px;
+      transition: filter 0.18s, transform 0.18s;
+    }
+    .psy-lec-actions .psy-enter-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .psy-concepts-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .psy-concepts-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .psy-concepts-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .psy-concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+    }
+    .psy-concept-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 3.5px solid var(--lec-c, #154c3b);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.16s var(--ease);
+    }
+    .psy-concept-btn:hover {
+      border-color: var(--ens-gold);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .psy-concept-type {
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--lec-c, #154c3b);
+    }
+    body.theme-dark .psy-concept-type { color: var(--ens-gold-bright); }
+    .psy-concept-name {
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .psy-concept-hint {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .psy-axes-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px 0;
+    }
+    .psy-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .psy-back-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.18s;
+    }
+    .psy-back-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    body.theme-dark .psy-concepts-title,
+    body.theme-dark .psy-lec-title { color: #f2ead7; }
+    body.theme-dark .psy-concept-btn { border-right-color: var(--ens-gold); }
+
+    @media (max-width: 768px) {
+      .topbar-utils { max-width: 100%; width: 100%; flex-wrap: nowrap; }
+      .search-box { min-width: 0; }
+      .notif-dropdown {
+        position: fixed;
+        top: 66px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+      }
+      .psy-overview-grid { grid-template-columns: 1fr; }
+      .psy-concept-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .psy-concept-grid { grid-template-columns: 1fr; }
+      .psy-lec-actions { flex-direction: column; }
+    }
   </style>
 </head>
 <body class="theme-light">
@@ -2076,6 +2406,39 @@
             <option value="theme-warm">قاعة المطالعة</option>
             <option value="theme-dark">المكتبة المسائية</option>
           </select>
+          <div class="notif-wrap" id="notifWrap">
+            <button type="button" id="notifBtn" class="notif-btn" aria-label="الإشعارات" aria-expanded="false" aria-controls="notifDropdown" title="الإشعارات">
+              <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span id="notifBadge" class="notif-badge">1</span>
+            </button>
+            <div id="notifDropdown" class="notif-dropdown" role="region" aria-label="قسم الإشعارات">
+              <div class="notif-head">
+                <span>🔔 الإشعارات</span>
+                <button type="button" id="notifMarkRead" class="notif-mark-btn">تحديد كمقروء</button>
+              </div>
+              <div class="notif-item" id="notifItem1">
+                <div class="notif-item-title">تحديث جديد — إضافة دروس PDF</div>
+                <div>تمت إضافة الدروس للتحميل PDF من نفس دروس الأساتذة منظّمة ومرتّبة.</div>
+                <div class="notif-links">
+                  <a href="./%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9.pdf" download="المراقبة الطبية.pdf">
+                    <span>📄 المراقبة الطبية.pdf</span><span>21 ص</span>
+                  </a>
+                  <a href="./%D8%B9%D9%84%D9%85%20%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D9%86%D9%85%D9%88.pdf" download="علم نفس النمو.pdf">
+                    <span>📄 علم نفس النمو.pdf</span><span>24 ص</span>
+                  </a>
+                  <a href="./%D8%A7%D9%84%D9%86%D8%B8%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A%D8%A9.pdf" download="النظريات التربوية والنفسية.pdf">
+                    <span>📄 النظريات التربوية والنفسية.pdf</span><span>3 ص</span>
+                  </a>
+                  <button type="button" class="notif-jump-btn" id="notifGoPdfLib">
+                    <span>📂 فتح مكتبة التحميل في الرئيسية</span><span>←</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2142,26 +2505,13 @@
               <div>
                 <span class="badge badge-med">المقياس الأول</span>
                 <h2 class="course-title">المراقبة الطبية الرياضية</h2>
-                <div class="course-meta">أ. محمد بشير • 6 محاضرات + CPR + تقرير + 30 بطاقة + 30 سؤالاً + PDF</div>
+                <div class="course-meta">أ. محمد بشير • 6 محاضرات • مترونوم CPR • بطاقات واختبار • PDF</div>
               </div>
               <div class="course-icon-box" aria-hidden="true">🩺</div>
             </div>
             <div>
               <div style="display:flex; justify-content:space-between; font-size:0.76rem; font-weight:800; margin-bottom:4px;"><span>التقدم</span><span id="hubMedStat">0 / 6</span></div>
               <div class="progress-wrap"><div id="hubMedBar" class="progress-fill" style="background:var(--brand-med);"></div></div>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
-              <button class="pill-btn" data-jump="med:med-s1">1. التعريف</button>
-              <button class="pill-btn" data-jump="med:med-s2">2. الأهمية (م3)</button>
-              <button class="pill-btn" data-jump="med:med-s3">3. التقييم (م4)</button>
-              <button class="pill-btn" data-jump="med:med-s4">4. الصحة والإصابات (م5)</button>
-              <button class="pill-btn" data-jump="med:med-s5">5. الإسعاف (م8)</button>
-              <button class="pill-btn" data-jump="med:med-s6">6. الطرق (م9)</button>
-              <button class="pill-btn" data-jump="med:med-cpr">مترونوم CPR</button>
-              <button class="pill-btn" data-jump="med:med-board">لوحة الرسم</button>
-              <button class="pill-btn" data-practice-jump="med:fc">البطاقات 3D (30)</button>
-              <button class="pill-btn warn-accent" data-practice-jump="med:quiz">الاختبار (30)</button>
-              <a class="pill-btn" href="./%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9.pdf" download="المراقبة الطبية.pdf">📄 ملف PDF (21 ص)</a>
             </div>
             <button class="btn-primary med-grad" style="margin-top:auto;" data-go-view="med">دخول المقياس ←</button>
           </article>
@@ -2172,23 +2522,13 @@
               <div>
                 <span class="badge badge-psy">المقياس الثاني</span>
                 <h2 class="course-title">علم النفس النمو</h2>
-                <div class="course-meta">4 محاضرات (24 محوراً) • خرائط ذهنية • TTS • 30 بطاقة + 30 سؤالاً + PDF</div>
+                <div class="course-meta">4 محاضرات منظّمة • تعريفات تفاعلية • TTS • بطاقات واختبار • PDF</div>
               </div>
               <div class="course-icon-box" aria-hidden="true">🧠</div>
             </div>
             <div>
               <div style="display:flex; justify-content:space-between; font-size:0.76rem; font-weight:800; margin-bottom:4px;"><span>التقدم</span><span id="hubPsyStat">0 / 24</span></div>
               <div class="progress-wrap"><div id="hubPsyBar" class="progress-fill" style="background:var(--brand-psy);"></div></div>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
-              <button class="pill-btn" data-psy-jump="lec2">م2: علم النفس النمو</button>
-              <button class="pill-btn" data-psy-jump="lec4">م4: إريك إريكسون</button>
-              <button class="pill-btn" data-psy-jump="lec5">م5: جان بياجيه</button>
-              <button class="pill-btn" data-psy-jump="lec6">م6: ليف فيجوتسكي</button>
-              <button class="pill-btn" data-psy-jump="notes">ملاحظاتي</button>
-              <button class="pill-btn" data-practice-jump="psy:fc">البطاقات 3D (30)</button>
-              <button class="pill-btn warn-accent" data-practice-jump="psy:quiz">الاختبار (30)</button>
-              <a class="pill-btn" href="./%D8%B9%D9%84%D9%85%20%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D9%86%D9%85%D9%88.pdf" download="علم نفس النمو.pdf">📄 ملف PDF (24 ص)</a>
             </div>
             <button class="btn-primary psy-grad" style="margin-top:auto;" data-go-view="psy">دخول المقياس ←</button>
           </article>
@@ -2199,23 +2539,13 @@
               <div>
                 <span class="badge badge-edu">المقياس الثالث</span>
                 <h2 class="course-title">النظريات التربوية</h2>
-                <div class="course-meta">5 مخططات مصحّحة • 30 بطاقة 3D • 30 سؤالاً + ملف PDF</div>
+                <div class="course-meta">5 مخططات مصحّحة • 30 بطاقة 3D • 30 سؤالاً • PDF</div>
               </div>
               <div class="course-icon-box" aria-hidden="true">📚</div>
             </div>
             <div>
               <div style="display:flex; justify-content:space-between; font-size:0.76rem; font-weight:800; margin-bottom:4px;"><span>التقدم</span><span id="hubEduStat">0 / 5</span></div>
               <div class="progress-wrap"><div id="hubEduBar" class="progress-fill" style="background:var(--brand-edu);"></div></div>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
-              <button class="pill-btn" data-edu-jump="d1">1. مدخل وأهداف</button>
-              <button class="pill-btn" data-edu-jump="d2">2. الغربية</button>
-              <button class="pill-btn" data-edu-jump="d3">3. البنائية</button>
-              <button class="pill-btn" data-edu-jump="d4">4. السلوكية والجشطالت</button>
-              <button class="pill-btn" data-edu-jump="d5">5. المعرفية والجامعة</button>
-              <button class="pill-btn" data-practice-jump="edu:fc">البطاقات 3D (30)</button>
-              <button class="pill-btn warn-accent" data-practice-jump="edu:quiz">الاختبار (30)</button>
-              <a class="pill-btn" href="./%D8%A7%D9%84%D9%86%D8%B8%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A%D8%A9.pdf" download="النظريات التربوية والنفسية.pdf">📄 ملف PDF (3 ص)</a>
             </div>
             <button class="btn-primary edu-grad" style="margin-top:auto;" data-go-view="edu">دخول المقياس ←</button>
           </article>
@@ -2233,20 +2563,12 @@
               <span class="prac-mini-stat">📝 الاختبارات المجابة: <span id="homeQuizStat">0 / 90</span></span>
               <span class="prac-mini-stat">⭐ الدرجة الكلية: <span id="homeScoreStat">0 / 90</span></span>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
-              <button type="button" class="pill-btn" data-practice-jump="med:fc">🩺 بطاقات الطبية (30)</button>
-              <button type="button" class="pill-btn" data-practice-jump="med:quiz">🩺 اختبار الطبية (30)</button>
-              <button type="button" class="pill-btn" data-practice-jump="psy:fc">🧠 بطاقات النمو (30)</button>
-              <button type="button" class="pill-btn" data-practice-jump="psy:quiz">🧠 اختبار النمو (30)</button>
-              <button type="button" class="pill-btn" data-practice-jump="edu:fc">📚 بطاقات التربوية (30)</button>
-              <button type="button" class="pill-btn" data-practice-jump="edu:quiz">📚 اختبار التربوية (30)</button>
-            </div>
           </div>
           <button type="button" class="btn-primary prac-grad" data-go-view="practice">فتح قسم البطاقات والأسئلة ←</button>
         </article>
 
         <!-- Home PDF Library Card -->
-        <article class="card pdf-library-card no-print">
+        <article id="home-pdf-library" class="card pdf-library-card no-print">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
             <div>
               <span class="badge badge-prac">📂 مكتبة المراجع الأصلية</span>
@@ -2956,7 +3278,7 @@
       <div class="stack">
         <div class="view-banner banner-psy">
           <h1>🧠 مقياس علم النفس النمو</h1>
-          <p>4 محاضرات أكاديمية كاملة (24 محوراً) • مخططات SVG • قراءة صوتية عربية (TTS) • ملاحظات لاصقة • اختبار 10 أسئلة</p>
+          <p>4 محاضرات منظّمة (24 محوراً) • تعريفات وعناصر تفاعلية • قراءة صوتية (TTS) • 30 بطاقة 3D • 30 سؤالاً • PDF</p>
           <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700; margin-bottom:6px;">
             <span>إنجاز المحاور المقروءة</span>
             <span id="psyProgressText">0 / 24</span>
@@ -2965,13 +3287,14 @@
         </div>
 
         <nav class="subnav no-print" id="psySubnav" aria-label="تبويبات علم النفس النمو">
-          <button type="button" class="pill-btn psy-accent" data-psy-filter="all">عرض الكل (ملخص البطاقات)</button>
+          <button type="button" class="pill-btn psy-accent" data-psy-filter="all">المحاضرات (4)</button>
           <button type="button" class="pill-btn" data-psy-filter="lec2">م2: علم النفس النمو</button>
           <button type="button" class="pill-btn" data-psy-filter="lec4">م4: إريك إريكسون</button>
           <button type="button" class="pill-btn" data-psy-filter="lec5">م5: جان بياجيه</button>
           <button type="button" class="pill-btn" data-psy-filter="lec6">م6: ليف فيجوتسكي</button>
           <button type="button" class="pill-btn" data-scroll="psy-notes">ملاحظاتي اللاصقة</button>
-          <button type="button" class="pill-btn warn-accent" data-scroll="psy-quiz">الاختبار السريع (10 أسئلة)</button>
+          <button type="button" class="pill-btn" data-practice-jump="psy:fc">🗂️ البطاقات 3D (30)</button>
+          <button type="button" class="pill-btn warn-accent" data-practice-jump="psy:quiz">📝 الاختبار (30)</button>
           <button type="button" class="pill-btn" data-scroll="psy-pdf">📄 تحميل الملف (PDF)</button>
         </nav>
 
@@ -3276,6 +3599,32 @@
     </div>
   </div>
 
+  <!-- Modal for Interactive Psychology Concepts & Properties -->
+  <div id="conceptModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="conceptModalTitle">
+    <div class="modal-box stack-sm">
+      <div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+        <div>
+          <span id="conceptModalBadge" class="badge badge-psy"></span>
+          <h3 id="conceptModalTitle" style="margin:6px 0 0; font-size:1.18rem; font-weight:700;"></h3>
+        </div>
+        <button type="button" class="util-btn" id="conceptModalClose" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="conceptModalSummary" class="soft-box" style="font-size:0.9rem; font-weight:600; line-height:1.7;"></div>
+      <div>
+        <strong style="font-size:0.86rem; color:var(--brand-psy);">الخصائص والعناصر المميّزة:</strong>
+        <ul id="conceptModalProps" style="margin:6px 0 0; padding-right:19px; font-size:0.88rem; line-height:1.85;"></ul>
+      </div>
+      <div id="conceptModalExtra" class="callout-ok" style="display:none; font-size:0.84rem; line-height:1.7;"></div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-top:10px; border-top:1px solid var(--border);">
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="pill-btn" id="conceptPrevBtn">→ السابق</button>
+          <button type="button" class="pill-btn" id="conceptNextBtn">التالي ←</button>
+        </div>
+        <button type="button" class="pill-btn psy-accent" id="conceptSpeakBtn">🔊 استماع</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Telegram Support Icon (Side of Page) -->
   <a class="tg-fab no-print" href="https://t.me/+213551633945" target="_blank" rel="noopener noreferrer" aria-label="للاستفسار تواصل مع صاحب المنصة عبر تيليجرام" title="تواصل مع صاحب المنصة عبر تيليجرام (+213 551 63 39 45)">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
@@ -3531,6 +3880,53 @@
           });
 
           this.initSearch();
+          this.initNotifications();
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              document.getElementById('notifDropdown')?.classList.remove('is-open');
+              document.getElementById('notifBtn')?.setAttribute('aria-expanded', 'false');
+              document.getElementById('testModal')?.classList.remove('is-open');
+              document.getElementById('conceptModal')?.classList.remove('is-open');
+            }
+          });
+        },
+
+        initNotifications() {
+          const notifBtn = document.getElementById('notifBtn');
+          const notifDd = document.getElementById('notifDropdown');
+          const notifBadge = document.getElementById('notifBadge');
+          const notifItem = document.getElementById('notifItem1');
+          const notifMark = document.getElementById('notifMarkRead');
+          const goPdfBtn = document.getElementById('notifGoPdfLib');
+
+          const syncNotif = (read) => {
+            if (notifBadge) notifBadge.classList.toggle('is-hidden', read);
+            if (notifItem) notifItem.classList.toggle('is-read', read);
+            if (notifMark) notifMark.textContent = read ? '✓ تمت القراءة' : 'تحديد كمقروء';
+          };
+          syncNotif(Store.get('unified_notif_read_v1', false));
+
+          notifBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = notifDd.classList.toggle('is-open');
+            notifBtn.setAttribute('aria-expanded', String(open));
+          });
+          notifMark?.addEventListener('click', () => {
+            Store.set('unified_notif_read_v1', true);
+            syncNotif(true);
+          });
+          goPdfBtn?.addEventListener('click', () => {
+            notifDd?.classList.remove('is-open');
+            notifBtn?.setAttribute('aria-expanded', 'false');
+            this.jumpTo('home', 'home-pdf-library');
+          });
+          document.addEventListener('click', (e) => {
+            if (!e.target.closest('#notifWrap')) {
+              notifDd?.classList.remove('is-open');
+              notifBtn?.setAttribute('aria-expanded', 'false');
+            }
+          });
         },
 
         setFont(delta) {
@@ -3565,11 +3961,29 @@
         buildSearchIndex() {
           this.searchIndex = [];
           document.querySelectorAll('.searchable').forEach(el => {
+            if (el.dataset.board === 'psy' && el.id && el.id.startsWith('psy-lec')) return;
             this.searchIndex.push({
               id: el.id,
               board: el.dataset.board,
               title: el.dataset.title || '',
               text: (el.textContent || '').replace(/\s+/g, ' ').trim()
+            });
+          });
+          PSY_LECTURES.forEach(lec => {
+            const fullText = lec.branches.map(b => b.title + ' ' + b.html.replace(/<[^>]+>/g, ' ')).join(' ');
+            this.searchIndex.push({
+              id: `psy-${lec.id}`,
+              board: 'psy',
+              title: lec.title,
+              text: `${lec.subtitle} ${fullText}`.replace(/\s+/g, ' ').trim()
+            });
+            (PSY_CONCEPTS[lec.id] || []).forEach((c, idx) => {
+              this.searchIndex.push({
+                id: `concept:${lec.id}:${idx}`,
+                board: 'psy',
+                title: `${c.type}: ${c.title}`,
+                text: `${lec.title} ${c.summary} ${c.props.join(' ')} ${c.extra || ''}`
+              });
             });
           });
           Object.keys(PRACTICE_DATA).forEach(ck => {
@@ -3630,7 +4044,21 @@
               PracticeHub.jumpToItem(ck, mode, Number(idxStr));
               return;
             }
-            if (b === 'psy') PsyBoard.filter('all');
+            if (b === 'psy') {
+              if (id.startsWith('concept:')) {
+                const [, lid, cIdx] = id.split(':');
+                this.showView('psy');
+                PsyBoard.filter(lid);
+                setTimeout(() => PsyBoard.openConcept(lid, Number(cIdx)), 60);
+                return;
+              }
+              if (id.startsWith('psy-lec')) {
+                this.showView('psy');
+                PsyBoard.filter(id.replace('psy-', ''));
+                return;
+              }
+              PsyBoard.filter('all');
+            }
             if (b === 'edu') EduBoard.filter('all');
             this.jumpTo(b, id);
           });
@@ -3979,17 +4407,415 @@
       /* ============================================================
          MODULE 3: PSYCHOLOGY BOARD (Mind-Map Flow + TTS + Notes + Quiz)
          ============================================================ */
+      const PSY_CONCEPTS = {
+        lec2: [
+          {
+            type: 'تعريف',
+            title: 'علم النفس النمو',
+            summary: 'فرع من فروع علم النفس يهتم بالانتظام الزمني للتحولات النمائية ودراسة التغيرات الجسمية والعقلية والانفعالية والاجتماعية عبر مراحل الحياة.',
+            props: [
+              'يدرس كيف ينشأ السلوك الإنساني ويتطور ويتفاعل مع البيئة.',
+              'المستخلصات الثلاثة: النمو عملية مستمرة، يشمل جميع جوانب الشخصية، ويتأثر بالوراثة والبيئة معاً.',
+              'العناصر الأربعة للتعريف: الدراسة العلمية، التغيرات المستمرة، التتابع والتكامل، وتعدد المجالات عبر العمر.'
+            ]
+          },
+          {
+            type: 'مصطلح',
+            title: 'النمو (تغيرات كمية ونوعية)',
+            summary: 'التغيرات الكمية والنوعية المتتابعة عبر الزمن.',
+            props: [
+              'تغيرات كمية: مثل الطول والوزن.',
+              'تغيرات نوعية: مثل تطور التفكير واللغة.',
+              'مفاهيم مرتبطة: مراحل النمو، مطالب النمو، الفروق الفردية، الفترات الحرجة، والثبات والتغير.'
+            ]
+          },
+          {
+            type: 'مصطلح',
+            title: 'التطور',
+            summary: 'التقدم نحو مستويات أرقى من التكيف والكفاءة الوظيفية.',
+            props: [
+              'يختلف عن الزيادة الكمية البحتة بالتركيز على الرقي الوظيفي وجودة التكيف.'
+            ]
+          },
+          {
+            type: 'مصطلح',
+            title: 'النضج',
+            summary: 'التغيرات البيولوجية الفطرية المبرمجة وراثياً.',
+            props: [
+              'يهيئ الإمكانية العضوية والعصبية لاكتساب المهارة.',
+              'مثال رياضي: نضج العضلات والأعصاب يتيح تعلم مهارة التصويب أو القفز.'
+            ]
+          },
+          {
+            type: 'مصطلح',
+            title: 'التعلم',
+            summary: 'التغير شبه الدائم في السلوك نتيجة الخبرة والتدريب.',
+            props: [
+              'يرتبط بالنضج بعلاقة تكاملية: النضج يهيئ الإمكانية والتعلم يفعّلها.'
+            ]
+          },
+          {
+            type: 'خط زمني',
+            title: 'نشأة علم النفس النمو وتطوره',
+            summary: 'تطوّر الدراسة العلمية للنمو من ملاحظات الأطفال إلى منظور مدى الحياة.',
+            props: [
+              '1877 داروين و1882 بريير: ملاحظات سيرة الطفل وبداية الدراسة العلمية للنمو.',
+              '1904 ستانلي هول: تأسيس دراسة المراهقة وتطوير أدوات المسح والاستبيان.',
+              'القرن العشرون: ظهور النظريات الكبرى (التحليلية، السلوكية، المعرفية البنائية، الاجتماعية الثقافية).',
+              'المرحلة المعاصرة: التوسع نحو منظور النمو مدى الحياة (Life-Span).'
+            ]
+          },
+          {
+            type: 'أهداف',
+            title: 'الأهداف الأربعة',
+            summary: 'الغايات العلمية الأساسية لمقياس علم النفس النمو.',
+            props: [
+              'الوصف: رصد خصائص كل مرحلة عمرية ومظاهرها بدقة.',
+              'التفسير: معرفة الأسباب والعوامل المفسرة للتغيرات النمائية.',
+              'التنبؤ: توقع المسار النمائي المستقبلي في ضوء المؤشرات الحالية.',
+              'الضبط والتأثير: توجيه البيئة والتربية لتحقيق أفضل نمو ممكن.'
+            ]
+          },
+          {
+            type: 'خصائص',
+            title: 'خصائص النمو الست',
+            summary: 'الصفات الجوهرية المشتركة لعملية النمو الإنساني.',
+            props: [
+              'مستمر',
+              'متدرج',
+              'شامل',
+              'متكامل',
+              'يخضع للفروق الفردية',
+              'يتأثر بالوراثة والبيئة'
+            ]
+          },
+          {
+            type: 'مبادئ',
+            title: 'المبادئ الثمانية واتجاهاته',
+            summary: 'القوانين التي تحكم مسار النمو واتجاهه عبر الجسم والزمن.',
+            props: [
+              'يسير من العام إلى الخاص، ومن البسيط إلى المركب.',
+              'الاتجاه الطولي: من الرأس إلى القدمين.',
+              'الاتجاه المستعرض: من الوسط إلى الأطراف.',
+              'يتباين في سرعته، وله فترات حرجة.',
+              'تتفاعل جوانبه المختلفة، وهو قابل للتوجيه.'
+            ]
+          },
+          {
+            type: 'مجالات وعوامل',
+            title: 'المجالات الستة والعوامل المؤثرة',
+            summary: 'الأبعاد المتداخلة للنمو الإنساني والعوامل المحددة له.',
+            props: [
+              'المجالات الستة: الجسمي، الحركي، العقلي المعرفي، اللغوي، الانفعالي، والاجتماعي.',
+              'العوامل المؤثرة: الوراثة، البيئة، الغدد الصماء، الغذاء المتوازن، وتفاعل الوراثة والبيئة.'
+            ]
+          },
+          {
+            type: 'مراحل',
+            title: 'المراحل السبع الكبرى',
+            summary: 'التتابع الزمني العام لمراحل حياة الإنسان.',
+            props: [
+              '1. ما قبل الميلاد',
+              '2. الرضاعة',
+              '3. الطفولة المبكرة',
+              '4. الطفولة الوسطى والمتأخرة',
+              '5. المراهقة',
+              '6. الرشد',
+              '7. الشيخوخة'
+            ]
+          },
+          {
+            type: 'مناهج وتطبيق',
+            title: 'مناهج البحث والتطبيق الرياضي',
+            summary: 'أدوات دراسة النمو واستثمارها في ميدان التربية البدنية والرياضة.',
+            props: [
+              'مناهج البحث السبعة: الملاحظة الطبيعية، دراسة الحالة، الدراسة المسحية، الطريقة التجريبية، المنهج الطولي، المنهج المستعرض، الاختبارات والمقاييس.',
+              'نتائج التدريب والنمو (4): تحسين الكفاءة القلبية التنفسية، تقوية الجهاز العضلي الهيكلي، تطوير التوافق الحركي، وتعزيز الثقة بالنفس.',
+              'الانتقاء الرياضي السليم يعتمد على النضج الحقيقي لا العمر الزمني وحده، مع تجنب الأحمال الزائدة.'
+            ],
+            extra: 'يرتبط علم النفس النمو وثيقاً بالطب والاجتماع والتربية والأنثروبولوجيا وعلوم الرياضة، ويُستفاد فيه من تقسيم عبد الرحمن عيسوي لدعم الفهم التربوي والنفسي.'
+          }
+        ],
+        lec4: [
+          {
+            type: 'منظّر',
+            title: 'إريك إريكسون (1902–1994)',
+            summary: 'عالم نفس ألماني-أمريكي طوّر نظرية التحليل النفسي لتشمل البعد الاجتماعي والثقافي ومدى الحياة بأكمله.',
+            props: [
+              'من أبرز مؤلفاته: الطفولة والمجتمع (1950)، والهوية: الشباب والأزمة (1968).',
+              'المرتكزات السبعة: استمرارية النمو مدى الحياة، دور الأنا الفاعل، التفاعل الاجتماعي والثقافي، المبدأ التخلقي (Epigenetic)، الأزمات النمائية، إمكانية التعويض اللاحق، وأهمية الهوية.',
+              'كل مرحلة تحمل أزمة قطبية يحقق التوازن فيها فضيلة نفسية اجتماعية محددة.'
+            ]
+          },
+          {
+            type: 'مرحلة 1',
+            title: 'الرضاعة (0–1): الثقة × عدم الثقة',
+            summary: 'أولى أزمات النمو النفسي الاجتماعي في حياة الطفل.',
+            props: [
+              'الفضيلة المكتسبة: الأمل.',
+              'المؤثرون الأساسيون: الأم / مقدم الرعاية.'
+            ]
+          },
+          {
+            type: 'مرحلة 2',
+            title: 'الطفولة المبكرة (1–3): الاستقلالية × الخجل والشك',
+            summary: 'تنمية القدرة على الاختيار والتحكم الذاتي المبكر.',
+            props: [
+              'الفضيلة المكتسبة: الإرادة.',
+              'المؤثرون الأساسيون: الوالدان.'
+            ]
+          },
+          {
+            type: 'مرحلة 3',
+            title: 'ما قبل المدرسة (3–6): المبادرة × الذنب',
+            summary: 'اكتساب الجرأة على التخطيط وتنفيذ المبادرات واللعب الموجّه.',
+            props: [
+              'الفضيلة المكتسبة: الهدف.',
+              'المؤثرون الأساسيون: الأسرة.'
+            ]
+          },
+          {
+            type: 'مرحلة 4',
+            title: 'المدرسة (6–12): الاجتهاد × الدونية',
+            summary: 'مرحلة الإنجاز المدرسي واكتساب المهارات والمقارنة بالأقران.',
+            props: [
+              'الفضيلة المكتسبة: الكفاءة.',
+              'المؤثرون الأساسيون: المدرسة والأقران.'
+            ]
+          },
+          {
+            type: 'مرحلة 5',
+            title: 'المراهقة (12–18): الهوية × غموض الدور',
+            summary: 'محور بناء الذات وتحديد الانتماء والأهداف المستقبلية.',
+            props: [
+              'الفضيلة المكتسبة: الإخلاص.',
+              'المؤثرون الأساسيون: الأقران والقدوة.'
+            ]
+          },
+          {
+            type: 'مرحلة 6',
+            title: 'الرشد المبكر (18–40): الألفة × العزلة',
+            summary: 'القدرة على إقامة علاقات عميقة ومتوازنة مع الآخرين.',
+            props: [
+              'الفضيلة المكتسبة: الحب.',
+              'المؤثرون الأساسيون: الشريك والأصدقاء.'
+            ]
+          },
+          {
+            type: 'مرحلة 7',
+            title: 'منتصف العمر (40–65): الإنتاجية × الركود',
+            summary: 'الإسهام المثمر في الأسرة والعمل ورعاية الأجيال الصاعدة.',
+            props: [
+              'الفضيلة المكتسبة: الرعاية.',
+              'المؤثرون الأساسيون: العمل والمجتمع.'
+            ]
+          },
+          {
+            type: 'مرحلة 8',
+            title: 'الشيخوخة (65+): التكامل × اليأس',
+            summary: 'مراجعة مسيرة الحياة بالرضا والقبول.',
+            props: [
+              'الفضيلة المكتسبة: الحكمة.',
+              'المؤثرون الأساسيون: الذات والإنسانية.'
+            ]
+          },
+          {
+            type: 'نموذج مكمل',
+            title: 'حالات الهوية الأربع لجيمس مارسيا (1966)',
+            summary: 'تصنيف حالات تشكّل الهوية عند المراهقين وفق بُعدَي الاستكشاف والالتزام.',
+            props: [
+              '1. تحقيق الهوية: استكشاف + التزام.',
+              '2. تعليق الهوية (الموراهاتوريوم): استكشاف دون التزام.',
+              '3. الانغلاق (الوراثة): التزام دون استكشاف.',
+              '4. تشتت الهوية: لا استكشاف ولا التزام.'
+            ]
+          },
+          {
+            type: 'تربية وتقييم',
+            title: 'الإسقاطات التربوية وتقييم النظرية',
+            summary: 'استخدامات نظرية إريكسون في الأسرة والمدرسة والإرشاد النفسي وأهم نقاط قوتها ونقدها.',
+            props: [
+              'الأسرة: توفير الأمان العاطفي وتشجيع الاستقلال التدريجي والمبادرة.',
+              'المدرسة: دعم الكفاءة بمهام واقعية وتعزيز الانتماء والاحترام.',
+              'الإرشاد النفسي: مساعدة المراهقين في استكشاف الهوية وبناء أهداف واضحة.',
+              'نقاط القوة (7): شمول مدى الحياة، إبراز البعد الاجتماعي، النظرة الإيجابية، القابلية للتطبيق التربوي، الاهتمام بأزمة الهوية، توسيع التحليل النفسي، ومرونة الإصلاح.',
+              'الانتقادات (8): غموض المفاهيم، صعوبة القياس التجريبي، محدودية التعميم الثقافي، الطابع الذكوري في الصياغات المبكرة، عدم وضوح آلية الانتقال، المثالية الزائدة، التبسيط الثنائي، والاعتماد على الملاحظات الإكلينيكية.'
+            ]
+          }
+        ],
+        lec5: [
+          {
+            type: 'منظّر',
+            title: 'جان بياجيه (1896–1980)',
+            summary: 'عالم نفس وإبستيمولوجيا سويسري، عمل في مختبر بينيه بباريس ولاحظ أن أخطاء الأطفال تتبع أنماطاً منطقية مميزة لكل عمر.',
+            props: [
+              'من أبرز مؤلفاته: لغة الطفل وتفكيره، وأصل الذكاء عند الطفل.',
+              'اعتمد المنهج الإكلينيكي والملاحظة الطبيعية.',
+              'يرى أن الطفل بنّاء نشط للمعرفة عبر تفاعله مع البيئة.'
+            ]
+          },
+          {
+            type: 'مفاهيم',
+            title: 'المرتكزات الثمانية وحلقة التوازن',
+            summary: 'آلية بناء المعرفة وتكيّف العقل مع الخبرات الجديدة.',
+            props: [
+              'المرتكزات الثمانية: الطفل بنّاء نشط، التفاعل مع البيئة، المخططات المعرفية، التمثل، المواءمة، التوازن، التنظيم، والتطور عبر مراحل نوعية متتابعة.',
+              'مسار حلقة التوازن: مخطط قائم ← اختلال التوازن ← تمثل ومواءمة ← توازن أرقى.',
+              'عوامل النمو الأربعة: النضج العصبي، الخبرة المادية، التفاعل الاجتماعي، والتوازن المعرفي.',
+              'أنواع المعرفة الثلاثة: الفيزيائية، المنطقية-الرياضية، والاجتماعية.'
+            ]
+          },
+          {
+            type: 'افتراضات',
+            title: 'الافتراضات السبعة',
+            summary: 'الأسس الفكرية التي تنطلق منها النظرية البنائية المعرفية.',
+            props: [
+              'الذكاء عملية تكيفية مستمرة.',
+              'التطور يمر بمراحل ثابتة الترتيب، وكل مرحلة تبني على سابقتها وتدمجها.',
+              'التفكير يتغير نوعياً لا كمياً فقط، والأخطاء تكشف بنية التفكير.',
+              'النشاط الذاتي شرط للتعلم الحقيقي، والعمر الزمني تقريبي ومرتبط بالفروق الفردية.'
+            ]
+          },
+          {
+            type: 'مرحلة 1',
+            title: 'الحسية الحركية (0–2 سنة)',
+            summary: 'بناء الفهم عبر الحواس والحركة الفعلية مع البيئة.',
+            props: [
+              'الإنجاز الأساسي: بقاء / ديمومة الشيء.',
+              'المهمة التجريبية: البحث عن اللعبة المخبأة.'
+            ]
+          },
+          {
+            type: 'مرحلة 2',
+            title: 'ما قبل العمليات (2–7 سنوات)',
+            summary: 'بزوغ التمثيل الرمزي واللغة مع استمرار التمركز حول الذات.',
+            props: [
+              'الإنجاز الأساسي: التفكير الرمزي واللغة، والتمركز حول الذات.',
+              'المهمة التجريبية: مهمة الجبال الثلاثة وكأسا الماء (الاحتفاظ).'
+            ]
+          },
+          {
+            type: 'مرحلة 3',
+            title: 'العمليات المادية (7–11 سنة)',
+            summary: 'تشكّل التفكير المنطقي المرتبط بالأشياء المحسوسة والواقعية.',
+            props: [
+              'الإنجاز الأساسي: الاحتفاظ، التصنيف، الترتيب، والعكسية.',
+              'المهمة التجريبية: ترتيب العصي حسب الطول.'
+            ]
+          },
+          {
+            type: 'مرحلة 4',
+            title: 'العمليات المجردة (11+ سنة)',
+            summary: 'القدرة على التفكير العقلي المجرد واختبار الفروض.',
+            props: [
+              'الإنجاز الأساسي: التفكير الافتراضي الاستنباطي.',
+              'المهمة التجريبية: تجربة البندول والسوائل.'
+            ]
+          },
+          {
+            type: 'تربية وتقييم',
+            title: 'الإسقاطات التربوية (8) والتقييم',
+            summary: 'أبرز التطبيقات الصفية لبياجيه وميزان القوة والنقد.',
+            props: [
+              'الإسقاطات الثمانية: التعلم النشط بالاكتشاف، مراعاة مستوى الاستعداد، التدرج من المحسوس إلى المجرد، توظيف الصراع المعرفي، تقبّل الأخطاء، التعلم التعاوني مع الأقران، التقويم التكويني، وتنويع الوسائل الحسية.',
+              'نقاط القوة (7): دقة الوصف، ثورة في التربية الحديثة، ربط المعرفة بالنشاط، مفاهيم التمثل والمواءمة، التجريب الإكلينيكي، التأكيد على دور الطفل، وتأثيرها العالمي.',
+              'الانتقادات (5): التقليل من قدرات الأطفال الصغار، إغفال الدور الثقافي والاجتماعي (فيجوتسكي)، صرامة المراحل، إهمال الدافعية والانفعال، وعدم شمول تطور الراشدين.'
+            ]
+          }
+        ],
+        lec6: [
+          {
+            type: 'منظّر',
+            title: 'ليف فيجوتسكي (1896–1934)',
+            summary: 'عالم نفس روسي بارز ركّز على الدور الحاسم للثقافة والتفاعل الاجتماعي واللغة في بناء العقل.',
+            props: [
+              'أبرز أعماله: التفكير واللغة، والعقل في المجتمع.',
+              'الفرضيات الخمس: المعرفة تُبنى اجتماعياً، الثقافة تحدد أدوات التفكير، اللغة أداة رئيسية للتطور المعرفي، التعلم يسبق النمو ويقوده، والتفاعل مع الأكثر خبرة (MKO) محور النمو.'
+            ]
+          },
+          {
+            type: 'مبدأ',
+            title: 'الوظائف الدنيا × العليا والقانون العام',
+            summary: 'تحوّل القدرات الفطرية إلى عمليات عقلية عليا عبر الوساطة الثقافية.',
+            props: [
+              'الوظائف الدنيا (الأولية): فطرية وبيولوجية كالانتباه غير الإرادي والذاكرة الحسية.',
+              'الوظائف العليا: ثقافية وإرادية كالانتباه الانتقائي والذاكرة المنطقية والتفكير المجرد.',
+              'القانون العام للنمو الثقافي: تظهر كل وظيفة مرتين — أولاً اجتماعياً (بين الأفراد)، ثم فردياً (داخل الذات) عبر الاستبطان.',
+              'الوسائط الثلاثة: الأدوات المادية، الرموز واللغة، والتفاعل البشري.'
+            ]
+          },
+          {
+            type: 'مفهوم محوري',
+            title: 'منطقة النمو القريب (ZPD)',
+            summary: 'المساحة الفاصلة بين ما ينجزه المتعلم بمفرده وما يمكنه إنجازه بمساعدة شخص أكثر خبرة (MKO).',
+            props: [
+              'ثلاث دوائر متداخلة: ما يُنجزه بمفرده ← ZPD (بمساعدة MKO) ← خارج القدرة الحالية.',
+              'التقييم الدينامي: قياس ما يمكن للمتعلم إنجازه بمساعدة وليس بمفرده فقط.'
+            ]
+          },
+          {
+            type: 'استراتيجية',
+            title: 'التسقيل التعليمي (Scaffolding)',
+            summary: 'الدعم المنظّم والمتدرج الذي يقدمه المرشد ثم يقلّصه حتى يصل المتعلم للاستقلال (برونر ورفاقه 1976).',
+            props: [
+              '1. جذب الانتباه.',
+              '2. تبسيط المهمة.',
+              '3. الحفاظ على التوجيه.',
+              '4. إبراز الفروق الأساسية.',
+              '5. تقليص الدعم تدريجياً حتى الاستقلال.'
+            ]
+          },
+          {
+            type: 'لغة ولعب',
+            title: 'الكلام والمفاهيم واللعب',
+            summary: 'تطور اللغة من التواصل الاجتماعي إلى أداة تفكير وتنظيم ذاتي.',
+            props: [
+              'مراحل الكلام الثلاث: الاجتماعي (الخارجي)، المتمركز حول الذات (الكلام الخاص)، والداخلي (الصامت).',
+              'مراحل تكوين المفاهيم الثلاث: الكوم العشوائية، التفكير المركّب (العقد)، والمفاهيم العلمية الحقيقية.',
+              'اللعب: يخلق منطقة نمو قريب افتراضية تساعد الطفل على ضبط سلوكه وفصل المعنى عن الشيء المادي.'
+            ]
+          },
+          {
+            type: 'مقارنة',
+            title: 'بياجيه مقابل فيجوتسكي (8 أوجه)',
+            summary: 'تكامل البناء الفردي (بياجيه) مع الدعم الثقافي الاجتماعي (فيجوتسكي).',
+            props: [
+              'مصدر المعرفة: بيئة مادية (بياجيه) مقابل تفاعل اجتماعي ثقافي (فيجوتسكي).',
+              'التعلم والنمو: النمو يسبق التعلم (بياجيه) مقابل التعلم يسبق النمو ويقوده (فيجوتسكي).',
+              'اللغة: نتاج للتطور المعرفي (بياجيه) مقابل أداة رئيسية ومحرك للتفكير (فيجوتسكي).',
+              'المراحل: ثابتة وعالمية (بياجيه) مقابل مسارات مرنة دون مراحل جامدة (فيجوتسكي).',
+              'الكلام الخاص: تمركز حول الذات يزول (بياجيه) مقابل أداة تنظيم ذاتي تتحول لكلام داخلي (فيجوتسكي).',
+              'التقويم: الإنجاز الفردي الحالي (بياجيه) مقابل التقييم الدينامي لمنطقة النمو القريب (فيجوتسكي).'
+            ],
+            extra: 'الخلاصة التكاملية: يتكامل المنظوران معاً في تفسير التعلم العميق.'
+          },
+          {
+            type: 'تطبيق',
+            title: 'التطبيقات التربوية (5) والرياضية (8)',
+            summary: 'تحويل نظرية فيجوتسكي إلى ممارسات صفية ورياضية فاعلة.',
+            props: [
+              'التربوية (5): التعلم التعاوني، التسقيل التعليمي، الحوار والمناقشة، التقييم الدينامي، والربط بالثقافة المحلية.',
+              'الرياضية (8): التعلم من الأقران المهرة، التغذية الراجعة المتدرجة، النمذجة الحركية، التوجيه اللفظي الداخلي، تقسيم المهارات المركبة، تقليل المساعدة تدريجياً، العمل الجماعي، واللعب التنافسي المنظم.'
+            ],
+            extra: 'التقييم: قدّمت النظرية فهماً ثورياً لدور المجتمع واللغة، رغم محدودية تفصيل دور النضج البيولوجي وموت فيجوتسكي المبكر.'
+          }
+        ]
+      };
+
       const PsyBoard = {
         reads: Store.get('unified_psy_reads', {}),
         notes: Store.get('unified_psy_notes', [{ text: 'اكتب ملاحظاتك السريعة هنا وستُحفظ تلقائياً.' }]),
         activeFilter: 'all',
         ttsChunks: [],
         ttsIdx: 0,
+        activeConceptLec: null,
+        activeConceptIdx: 0,
 
         init() {
           this.renderLectures();
           this.renderNotes();
           this.initTTS();
+          this.initConceptModal();
 
           document.getElementById('psySubnav')?.addEventListener('click', (e) => {
             const b = e.target.closest('[data-psy-filter]');
@@ -4003,44 +4829,170 @@
           this.syncReads();
         },
 
+        initConceptModal() {
+          const modal = document.getElementById('conceptModal');
+          if (!modal) return;
+          document.getElementById('conceptModalClose')?.addEventListener('click', () => modal.classList.remove('is-open'));
+          modal.addEventListener('click', (e) => { if (e.target.id === 'conceptModal') modal.classList.remove('is-open'); });
+          document.getElementById('conceptPrevBtn')?.addEventListener('click', () => {
+            const list = PSY_CONCEPTS[this.activeConceptLec] || [];
+            if (!list.length) return;
+            this.openConcept(this.activeConceptLec, (this.activeConceptIdx - 1 + list.length) % list.length);
+          });
+          document.getElementById('conceptNextBtn')?.addEventListener('click', () => {
+            const list = PSY_CONCEPTS[this.activeConceptLec] || [];
+            if (!list.length) return;
+            this.openConcept(this.activeConceptLec, (this.activeConceptIdx + 1) % list.length);
+          });
+          document.getElementById('conceptSpeakBtn')?.addEventListener('click', () => {
+            const c = (PSY_CONCEPTS[this.activeConceptLec] || [])[this.activeConceptIdx];
+            if (!c) return;
+            this.speak(`${c.title}. ${c.summary}. ${c.props.join('. ')}. ${c.extra || ''}`);
+          });
+        },
+
+        openConcept(lecId, idx) {
+          const list = PSY_CONCEPTS[lecId] || [];
+          const c = list[idx];
+          if (!c) return;
+          this.activeConceptLec = lecId;
+          this.activeConceptIdx = idx;
+          const lec = PSY_LECTURES.find(l => l.id === lecId);
+          document.getElementById('conceptModalBadge').textContent = `${lec ? lec.icon + ' ' : ''}${c.type} • ${idx + 1} / ${list.length}`;
+          document.getElementById('conceptModalTitle').textContent = c.title;
+          document.getElementById('conceptModalSummary').textContent = c.summary;
+          document.getElementById('conceptModalProps').innerHTML = c.props.map(p => `<li>${escapeHtml(p)}</li>`).join('');
+          const ex = document.getElementById('conceptModalExtra');
+          if (c.extra) {
+            ex.style.display = 'block';
+            ex.textContent = c.extra;
+          } else {
+            ex.style.display = 'none';
+          }
+          document.getElementById('conceptModal').classList.add('is-open');
+        },
+
         filter(id) {
           this.activeFilter = id;
           document.querySelectorAll('#psySubnav [data-psy-filter]').forEach(b => b.classList.toggle('psy-accent', b.dataset.psyFilter === id));
           this.renderLectures();
+          if (id !== 'all') {
+            setTimeout(() => {
+              document.getElementById(`psy-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 30);
+          }
         },
 
         renderLectures() {
           const box = document.getElementById('psyLecturesContainer');
-          const list = this.activeFilter === 'all' ? PSY_LECTURES : PSY_LECTURES.filter(l => l.id === this.activeFilter);
-          box.innerHTML = list.map(lec => `
-            <article id="psy-${lec.id}" class="card stack-sm searchable" data-board="psy" data-title="${lec.title}" style="border-top:5px solid ${lec.color};">
-              <div class="psy-banner" style="background:${lec.color};">
-                <div>
-                  <h2 style="margin:0;font-size:1.25rem;font-weight:700;">${lec.icon} ${lec.title}</h2>
-                  <div style="font-size:0.82rem;opacity:0.92;">${lec.subtitle}</div>
+          if (!box) return;
+
+          if (this.activeFilter === 'all') {
+            box.innerHTML = `<div class="psy-overview-grid">${PSY_LECTURES.map(lec => {
+              const total = lec.branches.length;
+              const doneCnt = lec.branches.filter((_, bi) => !!this.reads[`${lec.id}_${bi}`]).length;
+              const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+              const conceptsCount = (PSY_CONCEPTS[lec.id] || []).length;
+              return `
+                <article id="psy-${lec.id}" class="psy-lec-card searchable" data-board="psy" data-title="${escapeHtml(lec.title)}" style="--lec-c:${lec.color};">
+                  <div class="psy-lec-top">
+                    <div style="min-width:0; flex:1;">
+                      <span class="badge badge-psy">${total} محاور</span>
+                      <h2 class="psy-lec-title">${escapeHtml(lec.title)}</h2>
+                      <div class="psy-lec-sub">${escapeHtml(lec.subtitle)}</div>
+                    </div>
+                    <div class="psy-lec-icon" aria-hidden="true">${lec.icon}</div>
+                  </div>
+                  <div class="psy-lec-meta">
+                    <span>💡 ${conceptsCount} عنصر وتعريف تفاعلي</span>
+                    <span>✓ مقروء: ${doneCnt} / ${total}</span>
+                  </div>
+                  <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%; background:${lec.color};"></div></div>
+                  <div class="psy-lec-actions">
+                    <button type="button" class="psy-enter-btn" style="background:${lec.color};" data-psy-open="${lec.id}">دخول المحاضرة ←</button>
+                    <button type="button" class="pill-btn" data-tts-lec="${lec.id}" title="استماع صوتي للمحاضرة">🔊 استماع</button>
+                  </div>
+                </article>`;
+            }).join('')}</div>`;
+          } else {
+            const lec = PSY_LECTURES.find(l => l.id === this.activeFilter);
+            if (!lec) return;
+            const concepts = PSY_CONCEPTS[lec.id] || [];
+            box.innerHTML = `
+              <article id="psy-${lec.id}" class="card stack-sm searchable" data-board="psy" data-title="${escapeHtml(lec.title)}" style="border-top:5px solid ${lec.color}; --lec-c:${lec.color};">
+                <div class="psy-banner" style="background:${lec.color};">
+                  <div>
+                    <h2 style="margin:0;font-size:1.25rem;font-weight:700;">${lec.icon} ${escapeHtml(lec.title)}</h2>
+                    <div style="font-size:0.82rem;opacity:0.92;">${escapeHtml(lec.subtitle)}</div>
+                  </div>
+                  <div class="psy-banner-actions">
+                    <button type="button" class="psy-back-btn" data-psy-open="all">→ جميع المحاضرات</button>
+                    <button type="button" class="pill-btn" style="background:#fff;color:${lec.color};border:0;" data-tts-lec="${lec.id}">🔊 استماع للمحاضرة</button>
+                  </div>
                 </div>
-                <button type="button" class="pill-btn" style="background:#fff;color:${lec.color};border:0;" data-tts-lec="${lec.id}">🔊 استماع للمحاضرة</button>
-              </div>
-              <div class="grid-2">
-                ${lec.branches.map((br, bi) => {
-                  const key = `${lec.id}_${bi}`;
-                  const isDone = !!this.reads[key];
-                  return `
-                    <details class="acc" ${this.activeFilter !== 'all' ? 'open' : ''}>
-                      <summary>${br.title}</summary>
-                      <div class="acc-body">
-                        <div style="margin-top:8px;">${br.html}</div>
-                        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);">
-                          <button type="button" class="btn-done ${isDone ? 'is-done' : ''}" data-psy-read="${key}">${isDone ? '✓ مقروء' : '☐ تحديد كمقروء'}</button>
-                          <button type="button" class="pill-btn" style="min-height:36px;" data-tts-br="${lec.id}:${bi}">🔊 استماع</button>
+
+                ${concepts.length ? `
+                <div class="psy-concepts-panel">
+                  <div class="psy-concepts-head">
+                    <h3 class="psy-concepts-title">💡 التعريفات والعناصر التفاعلية (${concepts.length})</h3>
+                    <span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">اضغط على أي عنصر لعرض خصائصه</span>
+                  </div>
+                  <div class="psy-concept-grid">
+                    ${concepts.map((c, idx) => `
+                      <button type="button" class="psy-concept-btn" data-psy-concept="${lec.id}:${idx}">
+                        <span class="psy-concept-type">${escapeHtml(c.type)}</span>
+                        <span class="psy-concept-name">${escapeHtml(c.title)}</span>
+                        <span class="psy-concept-hint">عرض الخصائص ←</span>
+                      </button>`).join('')}
+                  </div>
+                </div>` : ''}
+
+                <div class="psy-axes-toolbar">
+                  <h3 style="margin:0;font-size:0.98rem;font-weight:700;color:var(--text);">📑 المحاور التفصيلية الكاملة (${lec.branches.length})</h3>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="pill-btn" style="min-height:34px;font-size:0.78rem;" data-psy-toggle="open">توسيع الكل</button>
+                    <button type="button" class="pill-btn" style="min-height:34px;font-size:0.78rem;" data-psy-toggle="close">طي الكل</button>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  ${lec.branches.map((br, bi) => {
+                    const key = `${lec.id}_${bi}`;
+                    const isDone = !!this.reads[key];
+                    return `
+                      <details class="acc">
+                        <summary>${br.title}</summary>
+                        <div class="acc-body">
+                          <div style="margin-top:8px;">${br.html}</div>
+                          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);">
+                            <button type="button" class="btn-done ${isDone ? 'is-done' : ''}" data-psy-read="${key}">${isDone ? '✓ مقروء' : '☐ تحديد كمقروء'}</button>
+                            <button type="button" class="pill-btn" style="min-height:36px;" data-tts-br="${lec.id}:${bi}">🔊 استماع</button>
+                          </div>
                         </div>
-                      </div>
-                    </details>`;
-                }).join('')}
-              </div>
-            </article>`).join('');
+                      </details>`;
+                  }).join('')}
+                </div>
+              </article>`;
+          }
 
           box.onclick = (e) => {
+            const op = e.target.closest('[data-psy-open]');
+            if (op) {
+              this.filter(op.dataset.psyOpen);
+              return;
+            }
+            const cb = e.target.closest('[data-psy-concept]');
+            if (cb) {
+              const [lid, ci] = cb.dataset.psyConcept.split(':');
+              this.openConcept(lid, Number(ci));
+              return;
+            }
+            const tg = e.target.closest('[data-psy-toggle]');
+            if (tg) {
+              const open = tg.dataset.psyToggle === 'open';
+              box.querySelectorAll('details.acc').forEach(d => { d.open = open; });
+              return;
+            }
             const rb = e.target.closest('[data-psy-read]');
             if (rb) {
               const k = rb.dataset.psyRead;
@@ -4177,7 +5129,7 @@
                   <button type="button" class="btn-done ${isDone ? 'is-done' : ''}" data-edu-done="${d.id}">${isDone ? '✓ تمت المراجعة' : '☐ تمّت المراجعة'}</button>
                 </div>
                 <div class="stack-sm">
-                  ${d.blocks.map(bl => `<details class="acc" open><summary><span>${bl.h}</span><span class="badge ${bl.cls}">${bl.tag}</span></summary><div class="acc-body"><div style="margin-top:8px;">${bl.b}</div></div></details>`).join('')}
+                  ${d.blocks.map(bl => `<details class="acc" ${this.activeFilter !== 'all' ? 'open' : ''}><summary><span>${bl.h}</span><span class="badge ${bl.cls}">${bl.tag}</span></summary><div class="acc-body"><div style="margin-top:8px;">${bl.b}</div></div></details>`).join('')}
                 </div>
               </article>`;
           }).join('');
